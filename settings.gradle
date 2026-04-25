@@ -6,7 +6,7 @@ pluginManagement {
 		maven { url = "https://maven.quiltmc.org/repository/release" }
 	}
 }
-rootProject.name = "create-ufoport"
+rootProject.name = "create-for-fabric-continued"
 
 for (File file in getFile("modules").listFiles()) {
 	if (isModuleDir(file)) {
