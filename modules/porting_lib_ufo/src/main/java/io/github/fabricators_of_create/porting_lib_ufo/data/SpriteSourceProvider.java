@@ -4,7 +4,7 @@ import com.mojang.serialization.JsonOps;
 import net.minecraft.client.renderer.texture.atlas.SpriteSource;
 import net.minecraft.client.renderer.texture.atlas.SpriteSources;
 import net.minecraft.data.PackOutput;
-import net.minecraft.resources.ResourceLocation;
+import net.minecraft.resources.Identifier;
 import net.minecraft.server.packs.PackType;
 
 import java.util.ArrayList;
@@ -21,25 +21,25 @@ import java.util.function.BiConsumer;
  * atlases used in vanilla Minecraft</p>
  */
 public abstract class SpriteSourceProvider extends JsonCodecProvider<List<SpriteSource>> {
-	protected static final ResourceLocation BLOCKS_ATLAS = ResourceLocation.parse("blocks");
-	protected static final ResourceLocation BANNER_PATTERNS_ATLAS = ResourceLocation.parse("banner_patterns");
-	protected static final ResourceLocation BEDS_ATLAS = ResourceLocation.parse("beds");
-	protected static final ResourceLocation CHESTS_ATLAS = ResourceLocation.parse("chests");
-	protected static final ResourceLocation SHIELD_PATTERNS_ATLAS = ResourceLocation.parse("shield_patterns");
-	protected static final ResourceLocation SHULKER_BOXES_ATLAS = ResourceLocation.parse("shulker_boxes");
-	protected static final ResourceLocation SIGNS_ATLAS = ResourceLocation.parse("signs");
-	protected static final ResourceLocation MOB_EFFECTS_ATLAS = ResourceLocation.parse("mob_effects");
-	protected static final ResourceLocation PAINTINGS_ATLAS = ResourceLocation.parse("paintings");
-	protected static final ResourceLocation PARTICLES_ATLAS = ResourceLocation.parse("particles");
+	protected static final Identifier BLOCKS_ATLAS = Identifier.parse("blocks");
+	protected static final Identifier BANNER_PATTERNS_ATLAS = Identifier.parse("banner_patterns");
+	protected static final Identifier BEDS_ATLAS = Identifier.parse("beds");
+	protected static final Identifier CHESTS_ATLAS = Identifier.parse("chests");
+	protected static final Identifier SHIELD_PATTERNS_ATLAS = Identifier.parse("shield_patterns");
+	protected static final Identifier SHULKER_BOXES_ATLAS = Identifier.parse("shulker_boxes");
+	protected static final Identifier SIGNS_ATLAS = Identifier.parse("signs");
+	protected static final Identifier MOB_EFFECTS_ATLAS = Identifier.parse("mob_effects");
+	protected static final Identifier PAINTINGS_ATLAS = Identifier.parse("paintings");
+	protected static final Identifier PARTICLES_ATLAS = Identifier.parse("particles");
 
-	private final Map<ResourceLocation, SourceList> atlases = new HashMap<>();
+	private final Map<Identifier, SourceList> atlases = new HashMap<>();
 
 	public SpriteSourceProvider(PackOutput output, String modid) {
 		super(output, modid, JsonOps.INSTANCE, PackType.CLIENT_RESOURCES, "atlases", SpriteSources.FILE_CODEC, Map.of());
 	}
 
 	@Override
-	protected final void gather(BiConsumer<ResourceLocation, List<SpriteSource>> consumer) {
+	protected final void gather(BiConsumer<Identifier, List<SpriteSource>> consumer) {
 		addSources();
 		atlases.forEach((atlas, srcList) -> consumer.accept(atlas, srcList.sources));
 	}
@@ -52,7 +52,7 @@ public abstract class SpriteSourceProvider extends JsonCodecProvider<List<Sprite
 	 *              and the vanilla atlases
 	 * @return an existing {@code SourceList} for the given atlas or a new one if not present yet
 	 */
-	protected final SourceList atlas(ResourceLocation atlas) {
+	protected final SourceList atlas(Identifier atlas) {
 		return atlases.computeIfAbsent(atlas, $ -> new SourceList());
 	}
 

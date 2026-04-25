@@ -12,7 +12,7 @@ import io.github.fabricators_of_create.porting_lib_ufo.models.generators.ModelFi
 import io.github.fabricators_of_create.porting_lib_ufo.models.generators.ModelFile.ExistingModelFile;
 import io.github.fabricators_of_create.porting_lib_ufo.models.generators.block.BlockModelProvider;
 import io.github.fabricators_of_create.porting_lib_ufo.models.generators.item.ItemModelBuilder;
-import net.minecraft.resources.ResourceLocation;
+import net.minecraft.resources.Identifier;
 import net.minecraft.world.item.BlockItem;
 import net.minecraft.world.item.Item;
 import net.minecraft.world.level.block.Block;
@@ -60,16 +60,16 @@ public abstract class AbstractDiodeGenerator extends SpecialBlockStateGen {
 		return prov.getExistingFile(existing(name));
 	}
 
-	protected ResourceLocation existing(String name) {
+	protected Identifier existing(String name) {
 		return Create.asResource("block/diodes/" + name);
 	}
 
-	protected <T extends Block> ResourceLocation texture(DataGenContext<Block, T> ctx, String name) {
+	protected <T extends Block> Identifier texture(DataGenContext<Block, T> ctx, String name) {
 		return Create.asResource("block/diodes/" + ctx.getName() + "/" + name);
 	}
 
-	protected ResourceLocation poweredTorch() {
-		return ResourceLocation.parse("block/redstone_torch");
+	protected Identifier poweredTorch() {
+		return Identifier.parse("block/redstone_torch");
 	}
 
 }

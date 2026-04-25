@@ -21,7 +21,7 @@ import com.simibubi.create.foundation.item.TooltipHelper.Palette;
 
 import io.github.fabricators_of_create.porting_lib_ufo.util.ItemStackUtil;
 import io.github.fabricators_of_create.porting_lib_ufo.util.PlayerEntityHelper;
-import net.minecraft.client.gui.GuiGraphics;
+import net.minecraft.client.gui.GuiGraphicsExtractor;
 import net.minecraft.client.renderer.Rect2i;
 import net.minecraft.network.chat.Component;
 import net.minecraft.network.chat.MutableComponent;

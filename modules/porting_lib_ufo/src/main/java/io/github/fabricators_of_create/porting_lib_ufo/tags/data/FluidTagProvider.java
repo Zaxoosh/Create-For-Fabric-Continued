@@ -13,8 +13,8 @@ public class FluidTagProvider extends FabricTagProvider.FluidTagProvider {
 
 	@Override
 	protected void addTags(HolderLookup.Provider arg) {
-//        if(BuiltInRegistries.FLUID.get(ResourceLocation.fromNamespaceAndPath("c:milk")) != null) {
-//            getOrCreateTagBuilder(Tags.Fluids.MILK).add(BuiltInRegistries.FLUID.get(ResourceLocation.fromNamespaceAndPath("c:milk")));
+//        if(BuiltInRegistries.FLUID.get(Identifier.fromNamespaceAndPath("c:milk")) != null) {
+//            getOrCreateTagBuilder(Tags.Fluids.MILK).add(BuiltInRegistries.FLUID.get(Identifier.fromNamespaceAndPath("c:milk")));
 //        }
 	}
 }

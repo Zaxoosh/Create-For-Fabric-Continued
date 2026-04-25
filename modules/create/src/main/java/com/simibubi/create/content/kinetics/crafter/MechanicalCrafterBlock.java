@@ -27,7 +27,7 @@ import net.minecraft.core.Direction.Axis;
 import net.minecraft.core.Direction.AxisDirection;
 import net.minecraft.world.InteractionHand;
 import net.minecraft.world.InteractionResult;
-import net.minecraft.world.ItemInteractionResult;
+import net.minecraft.world.InteractionResult;
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.context.BlockPlaceContext;
@@ -155,19 +155,19 @@ public class MechanicalCrafterBlock extends HorizontalKineticBlock
 	}
 
 	@Override
-	protected ItemInteractionResult useItemOn(ItemStack stack, BlockState state, Level worldIn, BlockPos pos,
+	protected InteractionResult useItemOn(ItemStack stack, BlockState state, Level worldIn, BlockPos pos,
 			Player player, InteractionHand handIn, BlockHitResult hit) {
 		
 		ItemStack heldItem = player.getItemInHand(handIn);
 		if(heldItem.isEmpty())
-			return ItemInteractionResult.PASS_TO_DEFAULT_BLOCK_INTERACTION;
+			return InteractionResult.PASS_TO_DEFAULT_BLOCK_INTERACTION;
 		
 		BlockEntity blockEntity = worldIn.getBlockEntity(pos);
 		if (!(blockEntity instanceof MechanicalCrafterBlockEntity crafter))
-			return ItemInteractionResult.SKIP_DEFAULT_BLOCK_INTERACTION;
+			return InteractionResult.SKIP_DEFAULT_BLOCK_INTERACTION;
 
 		if (AllBlocks.MECHANICAL_ARM.isIn(heldItem))
-			return ItemInteractionResult.SKIP_DEFAULT_BLOCK_INTERACTION;
+			return InteractionResult.SKIP_DEFAULT_BLOCK_INTERACTION;
 
 		boolean isHand = heldItem.isEmpty() && handIn == InteractionHand.MAIN_HAND;
 		boolean wrenched = AllItems.WRENCH.isIn(heldItem);
@@ -176,39 +176,39 @@ public class MechanicalCrafterBlock extends HorizontalKineticBlock
 
 			if (crafter.phase != Phase.IDLE && !wrenched) {
 				crafter.ejectWholeGrid();
-				return ItemInteractionResult.SUCCESS;
+				return InteractionResult.SUCCESS;
 			}
 
 			if (crafter.phase == Phase.IDLE && !isHand && !wrenched) {
 				if (worldIn.isClientSide)
-					return ItemInteractionResult.SUCCESS;
+					return InteractionResult.SUCCESS;
 
 				if (AllItems.CRAFTER_SLOT_COVER.isIn(heldItem)) {
 					if (crafter.covered)
-						return ItemInteractionResult.SKIP_DEFAULT_BLOCK_INTERACTION;
+						return InteractionResult.SKIP_DEFAULT_BLOCK_INTERACTION;
 					if (!crafter.inventory.isEmpty())
-						return ItemInteractionResult.SKIP_DEFAULT_BLOCK_INTERACTION;
+						return InteractionResult.SKIP_DEFAULT_BLOCK_INTERACTION;
 					crafter.covered = true;
 					crafter.setChanged();
 					crafter.sendData();
 					if (!player.isCreative())
 						heldItem.shrink(1);
-					return ItemInteractionResult.SUCCESS;
+					return InteractionResult.SUCCESS;
 				}
 
 				if (heldItem.isEmpty()) // fabric: can't insert empty
-					return ItemInteractionResult.SKIP_DEFAULT_BLOCK_INTERACTION;
+					return InteractionResult.SKIP_DEFAULT_BLOCK_INTERACTION;
 				Storage<ItemVariant> capability = crafter.getItemStorage(null);
 				if (capability == null)
-					return ItemInteractionResult.SKIP_DEFAULT_BLOCK_INTERACTION;
+					return InteractionResult.SKIP_DEFAULT_BLOCK_INTERACTION;
 				try (Transaction t = TransferUtil.getTransaction()) {
 					long inserted = capability.insert(ItemVariant.of(heldItem), heldItem.getCount(), t);
 					if (inserted <= 0)
-						return ItemInteractionResult.SKIP_DEFAULT_BLOCK_INTERACTION;
+						return InteractionResult.SKIP_DEFAULT_BLOCK_INTERACTION;
 
 					player.setItemInHand(handIn, ItemHandlerHelper.copyStackWithSize(heldItem, (int) (heldItem.getCount() - inserted)));
 					t.commit();
-					return ItemInteractionResult.SUCCESS;
+					return InteractionResult.SUCCESS;
 				}
 			}
 
@@ -217,30 +217,30 @@ public class MechanicalCrafterBlock extends HorizontalKineticBlock
 			if (inSlot.isEmpty()) {
 				if (crafter.covered && !wrenched) {
 					if (worldIn.isClientSide)
-						return ItemInteractionResult.SUCCESS;
+						return InteractionResult.SUCCESS;
 					crafter.covered = false;
 					crafter.setChanged();
 					crafter.sendData();
 					if (!player.isCreative())
 						player.getInventory()
 							.placeItemBackInInventory(AllItems.CRAFTER_SLOT_COVER.asStack());
-					return ItemInteractionResult.SUCCESS;
+					return InteractionResult.SUCCESS;
 				}
-				return ItemInteractionResult.SKIP_DEFAULT_BLOCK_INTERACTION;
+				return InteractionResult.SKIP_DEFAULT_BLOCK_INTERACTION;
 			}
 			if (!isHand && !ItemHandlerHelper.canItemStacksStack(heldItem, inSlot))
-				return ItemInteractionResult.SKIP_DEFAULT_BLOCK_INTERACTION;
+				return InteractionResult.SKIP_DEFAULT_BLOCK_INTERACTION;
 			if (worldIn.isClientSide)
-				return ItemInteractionResult.SUCCESS;
+				return InteractionResult.SUCCESS;
 			player.getInventory()
 				.placeItemBackInInventory(inSlot);
 			crafter.getInventory()
 				.setStackInSlot(0, ItemStack.EMPTY);
 			crafter.sendData();
-			return ItemInteractionResult.SUCCESS;
+			return InteractionResult.SUCCESS;
 		}
 
-		return ItemInteractionResult.SKIP_DEFAULT_BLOCK_INTERACTION;
+		return InteractionResult.SKIP_DEFAULT_BLOCK_INTERACTION;
 		
 	}
 	

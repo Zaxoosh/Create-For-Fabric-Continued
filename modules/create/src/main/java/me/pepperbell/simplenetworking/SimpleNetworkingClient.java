@@ -13,11 +13,11 @@ import net.minecraft.network.RegistryFriendlyByteBuf;
 import net.minecraft.network.codec.ByteBufCodecs;
 import net.minecraft.network.codec.StreamCodec;
 import net.minecraft.network.protocol.common.custom.CustomPacketPayload;
-import net.minecraft.resources.ResourceLocation;
+import net.minecraft.resources.Identifier;
 
 public class SimpleNetworkingClient implements ClientModInitializer {
 	
-	private final static ResourceLocation GLOBAL_S2C = ResourceLocation.fromNamespaceAndPath("simple_networking", "global_type_s2c");
+	private final static Identifier GLOBAL_S2C = Identifier.fromNamespaceAndPath("simple_networking", "global_type_s2c");
 
 	private S2CHandler s2cHandler;
 	
@@ -47,11 +47,11 @@ public class SimpleNetworkingClient implements ClientModInitializer {
 		}
 	}
 	
-	public record SimplePayloadS2C(ResourceLocation chanel, byte[] data) implements CustomPacketPayload{
+	public record SimplePayloadS2C(Identifier chanel, byte[] data) implements CustomPacketPayload{
 		
 		public static final Type<SimplePayloadS2C> PACKET_ID = new Type<>(GLOBAL_S2C);
 	    public static final StreamCodec<RegistryFriendlyByteBuf, SimplePayloadS2C> STREAM_CODEC = StreamCodec.composite(
-	    		ResourceLocation.STREAM_CODEC, SimplePayloadS2C::chanel,
+	    		Identifier.STREAM_CODEC, SimplePayloadS2C::chanel,
 	    		ByteBufCodecs.BYTE_ARRAY, SimplePayloadS2C::data, 
 	    		SimplePayloadS2C::new);
 		

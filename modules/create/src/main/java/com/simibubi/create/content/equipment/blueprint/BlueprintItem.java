@@ -19,7 +19,7 @@ import net.minecraft.core.component.DataComponents;
 import net.minecraft.core.registries.Registries;
 import net.minecraft.nbt.CompoundTag;
 import net.minecraft.nbt.ListTag;
-import net.minecraft.resources.ResourceLocation;
+import net.minecraft.resources.Identifier;
 import net.minecraft.tags.TagKey;
 import net.minecraft.util.GsonHelper;
 import net.minecraft.world.InteractionResult;
@@ -125,13 +125,13 @@ public class BlueprintItem extends Item {
 		}
 
 		if (itemList instanceof TagValue) {
-			ResourceLocation resourcelocation = ResourceLocation.parse(GsonHelper.getAsString(((MultiItemValue) itemList).serialize(), "tag"));
+			Identifier Identifier = Identifier.parse(GsonHelper.getAsString(((MultiItemValue) itemList).serialize(), "tag"));
 			ItemStack filterItem = AllItems.ATTRIBUTE_FILTER.asStack();
 			ItemHelper.getOrCreateComponent(filterItem, AllDataComponents.FILTER_DATA, new CompoundTag())
 			//filterItem.getOrCreateTag()
 					.putInt("WhitelistMode", WhitelistMode.WHITELIST_DISJ.ordinal());
 			ListTag attributes = new ListTag();
-			ItemAttribute at = new ItemAttribute.InTag(TagKey.create(Registries.ITEM, resourcelocation));
+			ItemAttribute at = new ItemAttribute.InTag(TagKey.create(Registries.ITEM, Identifier));
 			CompoundTag compoundNBT = new CompoundTag();
 			at.serializeNBT(compoundNBT);
 			compoundNBT.putBoolean("Inverted", false);

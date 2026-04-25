@@ -8,7 +8,7 @@ import com.simibubi.create.foundation.utility.Couple;
 import com.tterrag.registrate.builders.BlockBuilder;
 import com.tterrag.registrate.util.nullness.NonNullUnaryOperator;
 
-import net.minecraft.resources.ResourceLocation;
+import net.minecraft.resources.Identifier;
 import net.minecraft.world.level.block.Block;
 
 public class BlockStressDefaults {
@@ -20,19 +20,19 @@ public class BlockStressDefaults {
 	 */
 	public static final int FORCED_UPDATE_VERSION = 2;
 
-	public static final Map<ResourceLocation, Double> DEFAULT_IMPACTS = new HashMap<>();
-	public static final Map<ResourceLocation, Double> DEFAULT_CAPACITIES = new HashMap<>();
-	public static final Map<ResourceLocation, Supplier<Couple<Integer>>> GENERATOR_SPEEDS = new HashMap<>();
+	public static final Map<Identifier, Double> DEFAULT_IMPACTS = new HashMap<>();
+	public static final Map<Identifier, Double> DEFAULT_CAPACITIES = new HashMap<>();
+	public static final Map<Identifier, Supplier<Couple<Integer>>> GENERATOR_SPEEDS = new HashMap<>();
 
-	public static void setDefaultImpact(ResourceLocation blockId, double impact) {
+	public static void setDefaultImpact(Identifier blockId, double impact) {
 		DEFAULT_IMPACTS.put(blockId, impact);
 	}
 
-	public static void setDefaultCapacity(ResourceLocation blockId, double capacity) {
+	public static void setDefaultCapacity(Identifier blockId, double capacity) {
 		DEFAULT_CAPACITIES.put(blockId, capacity);
 	}
 
-	public static void setGeneratorSpeed(ResourceLocation blockId, Supplier<Couple<Integer>> provider) {
+	public static void setGeneratorSpeed(Identifier blockId, Supplier<Couple<Integer>> provider) {
 		GENERATOR_SPEEDS.put(blockId, provider);
 	}
 
@@ -42,7 +42,7 @@ public class BlockStressDefaults {
 
 	public static <B extends Block, P> NonNullUnaryOperator<BlockBuilder<B, P>> setImpact(double impact) {
 		return b -> {
-			setDefaultImpact(ResourceLocation.fromNamespaceAndPath(b.getOwner()
+			setDefaultImpact(Identifier.fromNamespaceAndPath(b.getOwner()
 				.getModid(), b.getName()), impact);
 			return b;
 		};
@@ -50,7 +50,7 @@ public class BlockStressDefaults {
 
 	public static <B extends Block, P> NonNullUnaryOperator<BlockBuilder<B, P>> setCapacity(double capacity) {
 		return b -> {
-			setDefaultCapacity(ResourceLocation.fromNamespaceAndPath(b.getOwner()
+			setDefaultCapacity(Identifier.fromNamespaceAndPath(b.getOwner()
 				.getModid(), b.getName()), capacity);
 			return b;
 		};
@@ -59,7 +59,7 @@ public class BlockStressDefaults {
 	public static <B extends Block, P> NonNullUnaryOperator<BlockBuilder<B, P>> setGeneratorSpeed(
 		Supplier<Couple<Integer>> provider) {
 		return b -> {
-			setGeneratorSpeed(ResourceLocation.fromNamespaceAndPath(b.getOwner()
+			setGeneratorSpeed(Identifier.fromNamespaceAndPath(b.getOwner()
 				.getModid(), b.getName()), provider);
 			return b;
 		};

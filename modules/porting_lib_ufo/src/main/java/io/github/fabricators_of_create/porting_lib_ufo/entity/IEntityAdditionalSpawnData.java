@@ -2,7 +2,7 @@ package io.github.fabricators_of_create.porting_lib_ufo.entity;
 
 import io.github.fabricators_of_create.porting_lib_ufo.core.PortingLib;
 import net.minecraft.network.FriendlyByteBuf;
-import net.minecraft.resources.ResourceLocation;
+import net.minecraft.resources.Identifier;
 
 /**
  * An interface to implement onto Entities to have custom data synced on spawn.
@@ -10,7 +10,7 @@ import net.minecraft.resources.ResourceLocation;
  * return createExtraDataSpawnPacket(this).
  */
 public interface IEntityAdditionalSpawnData {
-	ResourceLocation EXTRA_DATA_PACKET = PortingLib.id("extra_entity_spawn_data");
+	Identifier EXTRA_DATA_PACKET = PortingLib.id("extra_entity_spawn_data");
 
 	/**
 	 * Called by the client when it receives a Entity spawn packet. Data should be

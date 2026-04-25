@@ -14,7 +14,7 @@ import com.simibubi.create.foundation.render.AllInstanceFormats;
 import com.simibubi.create.foundation.render.AllProgramSpecs;
 import com.simibubi.create.foundation.utility.AnimationTickHolder;
 
-import net.minecraft.resources.ResourceLocation;
+import net.minecraft.resources.Identifier;
 
 public class BeltType implements Instanced<BeltData>, Batched<BeltData> {
 	@Override
@@ -33,7 +33,7 @@ public class BeltType implements Instanced<BeltData>, Batched<BeltData> {
 	}
 
 	@Override
-	public ResourceLocation getProgramSpec() {
+	public Identifier getProgramSpec() {
 		return AllProgramSpecs.BELT;
 	}
 

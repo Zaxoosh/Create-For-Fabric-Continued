@@ -2,7 +2,7 @@ package io.github.fabricators_of_create.porting_lib_ufo.client_events.event.clie
 
 import net.fabricmc.fabric.api.event.Event;
 import net.fabricmc.fabric.api.event.EventFactory;
-import net.minecraft.resources.ResourceLocation;
+import net.minecraft.resources.Identifier;
 import net.minecraft.world.entity.EntityType;
 
 import java.util.Map;
@@ -17,5 +17,5 @@ public interface RegisterEntitySpectatorShadersCallback {
 			e.registerCustomShaders(shaders);
 	});
 
-	void registerCustomShaders(Map<EntityType<?>, ResourceLocation> shaders);
+	void registerCustomShaders(Map<EntityType<?>, Identifier> shaders);
 }

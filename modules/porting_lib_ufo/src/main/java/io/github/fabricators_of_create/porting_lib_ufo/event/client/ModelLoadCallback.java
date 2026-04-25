@@ -6,7 +6,7 @@ import net.minecraft.client.color.block.BlockColors;
 import net.minecraft.client.renderer.block.model.BlockModel;
 import net.minecraft.client.resources.model.BlockStateModelLoader;
 import net.minecraft.client.resources.model.ModelBakery;
-import net.minecraft.resources.ResourceLocation;
+import net.minecraft.resources.Identifier;
 import net.minecraft.util.profiling.ProfilerFiller;
 
 import java.util.List;
@@ -19,5 +19,5 @@ public interface ModelLoadCallback {
 	});
 
 
-	void onModelsStartLoading(BlockColors colors, ProfilerFiller profiler, Map<ResourceLocation, BlockModel> modelResources, Map<ResourceLocation, List<BlockStateModelLoader.LoadedJson>> blockStateResources);
+	void onModelsStartLoading(BlockColors colors, ProfilerFiller profiler, Map<Identifier, BlockModel> modelResources, Map<Identifier, List<BlockStateModelLoader.LoadedJson>> blockStateResources);
 }

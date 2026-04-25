@@ -24,7 +24,7 @@ import net.minecraft.nbt.CompoundTag;
 import net.minecraft.nbt.NbtUtils;
 import net.minecraft.tags.BlockTags;
 import net.minecraft.util.Mth;
-import net.minecraft.world.ItemInteractionResult;
+import net.minecraft.world.InteractionResult;
 import net.minecraft.world.item.BlockItem;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.level.block.Block;
@@ -84,21 +84,21 @@ public class WaterWheelBlockEntity extends GeneratingKineticBlockEntity {
 		return (getSize() == 1 ? SMALL_OFFSETS : LARGE_OFFSETS).get(getAxis());
 	}
 
-	public ItemInteractionResult applyMaterialIfValid(ItemStack stack) {
+	public InteractionResult applyMaterialIfValid(ItemStack stack) {
 		if (!(stack.getItem()instanceof BlockItem blockItem))
-			return ItemInteractionResult.SKIP_DEFAULT_BLOCK_INTERACTION;
+			return InteractionResult.SKIP_DEFAULT_BLOCK_INTERACTION;
 		BlockState material = blockItem.getBlock()
 			.defaultBlockState();
 		if (material == this.material)
-			return ItemInteractionResult.SKIP_DEFAULT_BLOCK_INTERACTION;
+			return InteractionResult.SKIP_DEFAULT_BLOCK_INTERACTION;
 		if (!material.is(BlockTags.PLANKS))
-			return ItemInteractionResult.SKIP_DEFAULT_BLOCK_INTERACTION;
+			return InteractionResult.SKIP_DEFAULT_BLOCK_INTERACTION;
 		if (level.isClientSide() && !isVirtual())
-			return ItemInteractionResult.SUCCESS;
+			return InteractionResult.SUCCESS;
 		this.material = material;
 		notifyUpdate();
 		level.levelEvent(2001, worldPosition, Block.getId(material));
-		return ItemInteractionResult.SUCCESS;
+		return InteractionResult.SUCCESS;
 	}
 
 	protected Axis getAxis() {

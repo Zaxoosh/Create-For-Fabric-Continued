@@ -13,8 +13,8 @@ import com.simibubi.create.foundation.ponder.ui.PonderUI;
 import com.simibubi.create.foundation.utility.Pointing;
 
 import net.minecraft.client.gui.Font;
-import net.minecraft.client.gui.GuiGraphics;
-import net.minecraft.resources.ResourceLocation;
+import net.minecraft.client.gui.GuiGraphicsExtractor;
+import net.minecraft.resources.Identifier;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.phys.Vec2;
 import net.minecraft.world.phys.Vec3;
@@ -22,7 +22,7 @@ import net.minecraft.world.phys.Vec3;
 public class InputWindowElement extends AnimatedOverlayElement {
 
 	private Pointing direction;
-	ResourceLocation key;
+	Identifier key;
 	AllIcons icon;
 	ItemStack item = ItemStack.EMPTY;
 	private Vec3 sceneSpace;

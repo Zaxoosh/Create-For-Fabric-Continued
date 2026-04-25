@@ -13,7 +13,7 @@ import net.fabricmc.fabric.api.transfer.v1.fluid.FluidVariantAttributes;
 import net.minecraft.core.Registry;
 import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.nbt.CompoundTag;
-import net.minecraft.resources.ResourceLocation;
+import net.minecraft.resources.Identifier;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.level.material.Fluid;
 
@@ -53,7 +53,7 @@ public class FluidContentsAttribute implements ItemAttribute {
 	public void writeNBT(CompoundTag nbt) {
 		if (fluid == null)
 			return;
-		ResourceLocation id = BuiltInRegistries.FLUID.getKey(fluid);
+		Identifier id = BuiltInRegistries.FLUID.getKey(fluid);
 		if (id == null)
 			return;
 		nbt.putString("id", id.toString());
@@ -63,7 +63,7 @@ public class FluidContentsAttribute implements ItemAttribute {
 	public ItemAttribute readNBT(CompoundTag nbt) {
 		return nbt.contains("id")
 				? new FluidContentsAttribute(
-						BuiltInRegistries.FLUID.get(ResourceLocation.tryParse(nbt.getString("id"))))
+						BuiltInRegistries.FLUID.get(Identifier.tryParse(nbt.getString("id"))))
 				: EMPTY;
 	}
 

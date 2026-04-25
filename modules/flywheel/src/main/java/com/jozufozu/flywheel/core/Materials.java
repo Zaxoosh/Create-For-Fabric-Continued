@@ -7,7 +7,7 @@ import com.jozufozu.flywheel.core.materials.model.ModelType;
 import com.jozufozu.flywheel.core.materials.oriented.OrientedData;
 import com.jozufozu.flywheel.core.materials.oriented.OrientedType;
 
-import net.minecraft.resources.ResourceLocation;
+import net.minecraft.resources.Identifier;
 
 public class Materials {
 
@@ -15,8 +15,8 @@ public class Materials {
 	public static final StructType<ModelData> TRANSFORMED = new ModelType();
 
 	public static class Names {
-		public static final ResourceLocation MODEL = Flywheel.rl("model");
-		public static final ResourceLocation ORIENTED = Flywheel.rl("oriented");
-		public static final ResourceLocation PASSTHRU = Flywheel.rl("passthru");
+		public static final Identifier MODEL = Flywheel.rl("model");
+		public static final Identifier ORIENTED = Flywheel.rl("oriented");
+		public static final Identifier PASSTHRU = Flywheel.rl("passthru");
 	}
 }

@@ -14,10 +14,10 @@ import com.mojang.blaze3d.vertex.PoseStack;
 
 import io.github.fabricators_of_create.porting_lib_ufo.util.MaterialChest;
 import net.minecraft.client.renderer.MultiBufferSource;
-import net.minecraft.client.renderer.RenderType;
+import net.minecraft.client.renderer.rendertype.RenderType;
 import net.minecraft.client.renderer.blockentity.ChestRenderer;
 import net.minecraft.client.resources.model.Material;
-import net.minecraft.resources.ResourceLocation;
+import net.minecraft.resources.Identifier;
 import net.minecraft.world.level.Level;
 import net.minecraft.world.level.block.entity.BlockEntity;
 import net.minecraft.world.level.block.entity.LidBlockEntity;
@@ -44,7 +44,7 @@ public abstract class ChestRendererMixin<T extends BlockEntity & LidBlockEntity>
 			method = "render(Lnet/minecraft/world/level/block/entity/BlockEntity;FLcom/mojang/blaze3d/vertex/PoseStack;Lnet/minecraft/client/renderer/MultiBufferSource;II)V",
 			at = @At(value = "INVOKE", target = "Lnet/minecraft/client/resources/model/Material;buffer(Lnet/minecraft/client/renderer/MultiBufferSource;Ljava/util/function/Function;)Lcom/mojang/blaze3d/vertex/VertexConsumer;")
 	)
-	public Material port_lib$customMaterial(Material old, MultiBufferSource buffer, Function<ResourceLocation, RenderType> renderTypeGetter) {
+	public Material port_lib$customMaterial(Material old, MultiBufferSource buffer, Function<Identifier, RenderType> renderTypeGetter) {
 		return port_lib$customMaterial != null ? port_lib$customMaterial : old;
 	}
 }

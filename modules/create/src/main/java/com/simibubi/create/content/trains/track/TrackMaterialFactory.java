@@ -13,12 +13,12 @@ import io.github.fabricators_of_create.porting_lib_ufo.mixin.accessors.common.ac
 import io.github.fabricators_of_create.porting_lib_ufo.util.EnvExecutor;
 import net.fabricmc.api.EnvType;
 import net.fabricmc.api.Environment;
-import net.minecraft.resources.ResourceLocation;
+import net.minecraft.resources.Identifier;
 import net.minecraft.world.item.crafting.Ingredient;
 import net.minecraft.world.level.ItemLike;
 
 public class TrackMaterialFactory {
-	private final ResourceLocation id;
+	private final Identifier id;
 	private String langName;
 	private NonNullSupplier<NonNullSupplier<? extends TrackBlock>> trackBlock;
 	private Ingredient sleeperIngredient = Ingredient.EMPTY;
@@ -26,7 +26,7 @@ public class TrackMaterialFactory {
 			TagValueAccessor.createTagValue(AllTags.forgeItemTag("iron_nuggets")),
 			TagValueAccessor.createTagValue(AllTags.forgeItemTag("zinc_nuggets"))
 	));
-	private ResourceLocation particle;
+	private Identifier particle;
 	private TrackMaterial.TrackType trackType = TrackMaterial.TrackType.STANDARD;
 
 	@Nullable
@@ -41,11 +41,11 @@ public class TrackMaterialFactory {
 	@Environment(EnvType.CLIENT)
 	private PartialModel rightSegmentModel;
 
-	public TrackMaterialFactory(ResourceLocation id) {
+	public TrackMaterialFactory(Identifier id) {
 		this.id = id;
 	}
 
-	public static TrackMaterialFactory make(ResourceLocation id) {  // Convenience function for static import
+	public static TrackMaterialFactory make(Identifier id) {  // Convenience function for static import
 		return new TrackMaterialFactory(id);
 	}
 
@@ -90,7 +90,7 @@ public class TrackMaterialFactory {
 		return this;
 	}
 
-	public TrackMaterialFactory particle(ResourceLocation particle) {
+	public TrackMaterialFactory particle(Identifier particle) {
 		this.particle = particle;
 		return this;
 	}
@@ -104,9 +104,9 @@ public class TrackMaterialFactory {
 		EnvExecutor.runWhenOn(EnvType.CLIENT, () -> () -> {
 			String namespace = id.getNamespace();
 			String prefix = "block/track/" + id.getPath() + "/";
-			tieModel = new PartialModel(ResourceLocation.fromNamespaceAndPath(namespace, prefix + "tie"));
-			leftSegmentModel = new PartialModel(ResourceLocation.fromNamespaceAndPath(namespace, prefix + "segment_left"));
-			rightSegmentModel = new PartialModel(ResourceLocation.fromNamespaceAndPath(namespace, prefix + "segment_right"));
+			tieModel = new PartialModel(Identifier.fromNamespaceAndPath(namespace, prefix + "tie"));
+			leftSegmentModel = new PartialModel(Identifier.fromNamespaceAndPath(namespace, prefix + "segment_left"));
+			rightSegmentModel = new PartialModel(Identifier.fromNamespaceAndPath(namespace, prefix + "segment_right"));
 		});
 		return this;
 	}

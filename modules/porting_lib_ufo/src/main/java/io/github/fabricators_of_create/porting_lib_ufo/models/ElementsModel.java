@@ -20,7 +20,7 @@ import net.minecraft.client.resources.model.ModelBaker;
 import net.minecraft.client.resources.model.ModelState;
 import net.minecraft.client.resources.model.SimpleBakedModel;
 import net.minecraft.core.Direction;
-import net.minecraft.resources.ResourceLocation;
+import net.minecraft.resources.Identifier;
 import net.minecraft.util.GsonHelper;
 
 import java.util.ArrayList;
@@ -35,7 +35,7 @@ public class ElementsModel implements IUnbakedGeometry<ElementsModel> {
 	}
 
 	@Override
-	public BakedModel bake(BlockModel context, ModelBaker baker, Function<Material, TextureAtlasSprite> spriteGetter, ModelState modelState, ItemOverrides overrides, ResourceLocation modelLocation, boolean isGui3d) {
+	public BakedModel bake(BlockModel context, ModelBaker baker, Function<Material, TextureAtlasSprite> spriteGetter, ModelState modelState, ItemOverrides overrides, Identifier modelLocation, boolean isGui3d) {
 		// If there is a root transform, undo the ModelState transform, apply it, then re-apply the ModelState transform.
 		// This is necessary because of things like UV locking, which should only respond to the ModelState, and as such
 		// that is the only transform that should be applied during face bake.

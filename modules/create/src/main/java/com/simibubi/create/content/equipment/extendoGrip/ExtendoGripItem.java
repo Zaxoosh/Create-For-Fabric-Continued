@@ -20,7 +20,7 @@ import net.minecraft.client.Minecraft;
 import net.minecraft.client.player.LocalPlayer;
 import net.minecraft.core.Holder;
 import net.minecraft.nbt.CompoundTag;
-import net.minecraft.resources.ResourceLocation;
+import net.minecraft.resources.Identifier;
 import net.minecraft.world.InteractionHand;
 import net.minecraft.world.damagesource.DamageSource;
 import net.minecraft.world.entity.Entity;
@@ -46,10 +46,10 @@ public class ExtendoGripItem extends Item  {
 	public static final int MAX_DAMAGE = 200;
 
 	public static final AttributeModifier singleRangeAttributeModifier =
-		new AttributeModifier(ResourceLocation.parse("create:single_range_modifier")/*UUID.fromString("7f7dbdb2-0d0d-458a-aa40-ac7633691f66"), "Range modifier"*/, 3,
+		new AttributeModifier(Identifier.parse("create:single_range_modifier")/*UUID.fromString("7f7dbdb2-0d0d-458a-aa40-ac7633691f66"), "Range modifier"*/, 3,
 			AttributeModifier.Operation.ADD_VALUE);
 	public static final AttributeModifier doubleRangeAttributeModifier =
-		new AttributeModifier(ResourceLocation.parse("create:double_range_modifier")/*UUID.fromString("8f7dbdb2-0d0d-458a-aa40-ac7633691f66"), "Range modifier"*/, 5,
+		new AttributeModifier(Identifier.parse("create:double_range_modifier")/*UUID.fromString("8f7dbdb2-0d0d-458a-aa40-ac7633691f66"), "Range modifier"*/, 5,
 			AttributeModifier.Operation.ADD_VALUE);
 
 	private static final Supplier<Multimap<Holder<Attribute>, AttributeModifier>> rangeModifier = Suppliers.memoize(() ->

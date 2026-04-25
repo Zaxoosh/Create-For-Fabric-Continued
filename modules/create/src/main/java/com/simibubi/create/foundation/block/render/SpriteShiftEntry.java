@@ -3,22 +3,22 @@ package com.simibubi.create.foundation.block.render;
 import com.jozufozu.flywheel.core.StitchedSprite;
 
 import net.minecraft.client.renderer.texture.TextureAtlasSprite;
-import net.minecraft.resources.ResourceLocation;
+import net.minecraft.resources.Identifier;
 
 public class SpriteShiftEntry {
 	protected StitchedSprite original;
 	protected StitchedSprite target;
 
-	public void set(ResourceLocation originalTextureLocation, ResourceLocation targetTextureLocation) {
+	public void set(Identifier originalTextureLocation, Identifier targetTextureLocation) {
 		original = new StitchedSprite(originalTextureLocation);
 		target = new StitchedSprite(targetTextureLocation);
 	}
 
-	public ResourceLocation getOriginalResourceLocation() {
+	public Identifier getOriginalResourceLocation() {
 		return original.getLocation();
 	}
 
-	public ResourceLocation getTargetResourceLocation() {
+	public Identifier getTargetResourceLocation() {
 		return target.getLocation();
 	}
 

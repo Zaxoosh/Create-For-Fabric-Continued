@@ -15,7 +15,7 @@ import net.minecraft.core.Direction;
 import net.minecraft.core.Direction.Axis;
 import net.minecraft.world.InteractionHand;
 import net.minecraft.world.InteractionResult;
-import net.minecraft.world.ItemInteractionResult;
+import net.minecraft.world.InteractionResult;
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.context.BlockPlaceContext;
@@ -83,20 +83,20 @@ public class ArmBlock extends KineticBlock implements IBE<ArmBlockEntity>, ICogW
 	}
 	
 	@Override
-	protected ItemInteractionResult useItemOn(ItemStack stack, BlockState state, Level world, BlockPos pos,
+	protected InteractionResult useItemOn(ItemStack stack, BlockState state, Level world, BlockPos pos,
 			Player player, InteractionHand hand, BlockHitResult hitResult) {
 		
 		ItemStack heldItem = player.getItemInHand(hand);
 		if(heldItem.isEmpty())
-			return ItemInteractionResult.PASS_TO_DEFAULT_BLOCK_INTERACTION;
+			return InteractionResult.PASS_TO_DEFAULT_BLOCK_INTERACTION;
 
 		if (AllItems.GOGGLES.isIn(heldItem)) {
-			ItemInteractionResult gogglesResult = onBlockEntityUse(world, pos, ate -> {
+			InteractionResult gogglesResult = onBlockEntityUse(world, pos, ate -> {
 				if (ate.goggles)
-					return ItemInteractionResult.SKIP_DEFAULT_BLOCK_INTERACTION;
+					return InteractionResult.SKIP_DEFAULT_BLOCK_INTERACTION;
 				ate.goggles = true;
 				ate.notifyUpdate();
-				return ItemInteractionResult.SUCCESS;
+				return InteractionResult.SUCCESS;
 			});
 			if (gogglesResult.consumesAction())
 				return gogglesResult;
@@ -116,7 +116,7 @@ public class ArmBlock extends KineticBlock implements IBE<ArmBlockEntity>, ICogW
 			be.sendData();
 		});
 		
-		return success.booleanValue() ? ItemInteractionResult.SUCCESS : ItemInteractionResult.SKIP_DEFAULT_BLOCK_INTERACTION;
+		return success.booleanValue() ? InteractionResult.SUCCESS : InteractionResult.SKIP_DEFAULT_BLOCK_INTERACTION;
 		
 	}
 	
@@ -129,10 +129,10 @@ public class ArmBlock extends KineticBlock implements IBE<ArmBlockEntity>, ICogW
 		if (AllItems.GOGGLES.isIn(heldItem)) {
 			InteractionResult gogglesResult = onBlockEntityUse(world, pos, ate -> {
 				if (ate.goggles)
-					return ItemInteractionResult.SKIP_DEFAULT_BLOCK_INTERACTION;
+					return InteractionResult.SKIP_DEFAULT_BLOCK_INTERACTION;
 				ate.goggles = true;
 				ate.notifyUpdate();
-				return ItemInteractionResult.SUCCESS;
+				return InteractionResult.SUCCESS;
 			}).result();
 			if (gogglesResult.consumesAction())
 				return gogglesResult;

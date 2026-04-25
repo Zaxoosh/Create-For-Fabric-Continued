@@ -9,16 +9,16 @@ import com.simibubi.create.content.fluids.spout.SpoutBlockEntity;
 
 import io.github.fabricators_of_create.porting_lib_ufo.fluids.FluidStack;
 import net.minecraft.core.BlockPos;
-import net.minecraft.resources.ResourceLocation;
+import net.minecraft.resources.Identifier;
 import net.minecraft.world.level.Level;
 
 public abstract class BlockSpoutingBehaviour {
 
-	private static final Map<ResourceLocation, BlockSpoutingBehaviour> BLOCK_SPOUTING_BEHAVIOURS = new HashMap<>();
+	private static final Map<Identifier, BlockSpoutingBehaviour> BLOCK_SPOUTING_BEHAVIOURS = new HashMap<>();
 
-	public static void addCustomSpoutInteraction(ResourceLocation resourceLocation,
+	public static void addCustomSpoutInteraction(Identifier Identifier,
 		BlockSpoutingBehaviour movementBehaviour) {
-		BLOCK_SPOUTING_BEHAVIOURS.put(resourceLocation, movementBehaviour);
+		BLOCK_SPOUTING_BEHAVIOURS.put(Identifier, movementBehaviour);
 	}
 
 	public static void forEach(Consumer<? super BlockSpoutingBehaviour> accept) {

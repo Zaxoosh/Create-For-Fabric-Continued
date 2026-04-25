@@ -31,7 +31,7 @@ import net.minecraft.server.level.ServerLevel;
 import net.minecraft.util.RandomSource;
 import net.minecraft.world.InteractionHand;
 import net.minecraft.world.InteractionResult;
-import net.minecraft.world.ItemInteractionResult;
+import net.minecraft.world.InteractionResult;
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.item.DyeColor;
 import net.minecraft.world.item.ItemStack;
@@ -68,26 +68,26 @@ public class NixieTubeBlock extends DoubleFaceAttachedBlock
 	}
 	
 	@Override
-	protected ItemInteractionResult useItemOn(ItemStack stack, BlockState state, Level world, BlockPos pos,
+	protected InteractionResult useItemOn(ItemStack stack, BlockState state, Level world, BlockPos pos,
 			Player player, InteractionHand hand, BlockHitResult hitResult) {
 		
 		if(stack.isEmpty())
-			return ItemInteractionResult.PASS_TO_DEFAULT_BLOCK_INTERACTION;
+			return InteractionResult.PASS_TO_DEFAULT_BLOCK_INTERACTION;
 		if (player.isShiftKeyDown() || AdventureUtil.isAdventure(player))
-			return ItemInteractionResult.SKIP_DEFAULT_BLOCK_INTERACTION;
+			return InteractionResult.SKIP_DEFAULT_BLOCK_INTERACTION;
 
 		ItemStack heldItem = player.getItemInHand(hand);
 		NixieTubeBlockEntity nixie = getBlockEntity(world, pos);
 
 		if (nixie == null)
-			return ItemInteractionResult.SKIP_DEFAULT_BLOCK_INTERACTION;
+			return InteractionResult.SKIP_DEFAULT_BLOCK_INTERACTION;
 
 		boolean display =
 			heldItem.getItem() == Items.NAME_TAG && heldItem.has(DataComponents.CUSTOM_NAME) || AllBlocks.CLIPBOARD.isIn(heldItem);
 		DyeColor dye = TagUtil.getColorFromStack(heldItem);
 
 		if (!display && dye == null)
-			return ItemInteractionResult.SKIP_DEFAULT_BLOCK_INTERACTION;
+			return InteractionResult.SKIP_DEFAULT_BLOCK_INTERACTION;
 		
 		String tagElement = heldItem.has(DataComponents.CUSTOM_NAME) ? heldItem.get(DataComponents.CUSTOM_NAME).getString() : "";
 
@@ -100,7 +100,7 @@ public class NixieTubeBlock extends DoubleFaceAttachedBlock
 		}
 
 		if (world.isClientSide)
-			return ItemInteractionResult.SUCCESS;
+			return InteractionResult.SUCCESS;
 
 		String tagUsed = tagElement;
 		walkNixies(world, pos, (currentPos, rowPosition) -> {
@@ -110,7 +110,7 @@ public class NixieTubeBlock extends DoubleFaceAttachedBlock
 				world.setBlockAndUpdate(currentPos, withColor(state, dye));
 		});
 
-		return ItemInteractionResult.SUCCESS;
+		return InteractionResult.SUCCESS;
 		
 	}
 	

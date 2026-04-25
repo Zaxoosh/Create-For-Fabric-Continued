@@ -10,7 +10,7 @@ import net.fabricmc.fabric.api.datagen.v1.provider.FabricTagProvider;
 import net.fabricmc.fabric.api.datagen.v1.provider.FabricTagProvider.FabricTagBuilder;
 import net.minecraft.core.HolderLookup;
 import net.minecraft.core.registries.BuiltInRegistries;
-import net.minecraft.resources.ResourceLocation;
+import net.minecraft.resources.Identifier;
 import net.minecraft.tags.ItemTags;
 import net.minecraft.tags.TagKey;
 import net.minecraft.world.item.DyeColor;
@@ -246,8 +246,8 @@ public final class ItemTagProvider extends FabricTagProvider.ItemTagProvider {
 		// Backwards compat with pre-1.21 tags. Done after so optional tag is last for better readability.
 		// TODO: Remove backwards compat tag entries in 1.22
 //		tagWithOptionalLegacy(Tags.Items.BONES);
-		tag(Tags.Items.BRICKS_NORMAL).addOptionalTag(ResourceLocation.fromNamespaceAndPath("forge", "ingots/brick"));
-		tag(Tags.Items.BRICKS_NETHER).addOptionalTag(ResourceLocation.fromNamespaceAndPath("forge", "ingots/nether_brick"));
+		tag(Tags.Items.BRICKS_NORMAL).addOptionalTag(Identifier.fromNamespaceAndPath("forge", "ingots/brick"));
+		tag(Tags.Items.BRICKS_NETHER).addOptionalTag(Identifier.fromNamespaceAndPath("forge", "ingots/nether_brick"));
 //		tagWithOptionalLegacy(Tags.Items.CROPS);
 //		tagWithOptionalLegacy(Tags.Items.CROPS_BEETROOT);
 //		tagWithOptionalLegacy(Tags.Items.CROPS_CARROT);
@@ -259,56 +259,56 @@ public final class ItemTagProvider extends FabricTagProvider.ItemTagProvider {
 //		tagWithOptionalLegacy(Tags.Items.DUSTS_REDSTONE);
 //		tagColoredWithOptionalLegacy(Tags.Items.DYES);
 		tag(Tags.Items.DYED_BLACK)
-				.addOptionalTag(ResourceLocation.fromNamespaceAndPath("forge", "glass/black"))
-				.addOptionalTag(ResourceLocation.fromNamespaceAndPath("forge", "stained_glass/black"));
+				.addOptionalTag(Identifier.fromNamespaceAndPath("forge", "glass/black"))
+				.addOptionalTag(Identifier.fromNamespaceAndPath("forge", "stained_glass/black"));
 		tag(Tags.Items.DYED_BLUE)
-				.addOptionalTag(ResourceLocation.fromNamespaceAndPath("forge", "glass/blue"))
-				.addOptionalTag(ResourceLocation.fromNamespaceAndPath("forge", "stained_glass/blue"));
+				.addOptionalTag(Identifier.fromNamespaceAndPath("forge", "glass/blue"))
+				.addOptionalTag(Identifier.fromNamespaceAndPath("forge", "stained_glass/blue"));
 		tag(Tags.Items.DYED_BROWN)
-				.addOptionalTag(ResourceLocation.fromNamespaceAndPath("forge", "glass/brown"))
-				.addOptionalTag(ResourceLocation.fromNamespaceAndPath("forge", "stained_glass/brown"));
+				.addOptionalTag(Identifier.fromNamespaceAndPath("forge", "glass/brown"))
+				.addOptionalTag(Identifier.fromNamespaceAndPath("forge", "stained_glass/brown"));
 		tag(Tags.Items.DYED_CYAN)
-				.addOptionalTag(ResourceLocation.fromNamespaceAndPath("forge", "glass/cyan"))
-				.addOptionalTag(ResourceLocation.fromNamespaceAndPath("forge", "stained_glass/cyan"));
+				.addOptionalTag(Identifier.fromNamespaceAndPath("forge", "glass/cyan"))
+				.addOptionalTag(Identifier.fromNamespaceAndPath("forge", "stained_glass/cyan"));
 		tag(Tags.Items.DYED_GRAY)
-				.addOptionalTag(ResourceLocation.fromNamespaceAndPath("forge", "glass/gray"))
-				.addOptionalTag(ResourceLocation.fromNamespaceAndPath("forge", "stained_glass/gray"));
+				.addOptionalTag(Identifier.fromNamespaceAndPath("forge", "glass/gray"))
+				.addOptionalTag(Identifier.fromNamespaceAndPath("forge", "stained_glass/gray"));
 		tag(Tags.Items.DYED_GREEN)
-				.addOptionalTag(ResourceLocation.fromNamespaceAndPath("forge", "glass/green"))
-				.addOptionalTag(ResourceLocation.fromNamespaceAndPath("forge", "stained_glass/green"));
+				.addOptionalTag(Identifier.fromNamespaceAndPath("forge", "glass/green"))
+				.addOptionalTag(Identifier.fromNamespaceAndPath("forge", "stained_glass/green"));
 		tag(Tags.Items.DYED_LIGHT_BLUE)
-				.addOptionalTag(ResourceLocation.fromNamespaceAndPath("forge", "glass/light_blue"))
-				.addOptionalTag(ResourceLocation.fromNamespaceAndPath("forge", "stained_glass/light_blue"));
+				.addOptionalTag(Identifier.fromNamespaceAndPath("forge", "glass/light_blue"))
+				.addOptionalTag(Identifier.fromNamespaceAndPath("forge", "stained_glass/light_blue"));
 		tag(Tags.Items.DYED_LIGHT_GRAY)
-				.addOptionalTag(ResourceLocation.fromNamespaceAndPath("forge", "glass/light_gray"))
-				.addOptionalTag(ResourceLocation.fromNamespaceAndPath("forge", "stained_glass/light_gray"));
+				.addOptionalTag(Identifier.fromNamespaceAndPath("forge", "glass/light_gray"))
+				.addOptionalTag(Identifier.fromNamespaceAndPath("forge", "stained_glass/light_gray"));
 		tag(Tags.Items.DYED_LIME)
-				.addOptionalTag(ResourceLocation.fromNamespaceAndPath("forge", "glass/lime"))
-				.addOptionalTag(ResourceLocation.fromNamespaceAndPath("forge", "stained_glass/lime"));
+				.addOptionalTag(Identifier.fromNamespaceAndPath("forge", "glass/lime"))
+				.addOptionalTag(Identifier.fromNamespaceAndPath("forge", "stained_glass/lime"));
 		tag(Tags.Items.DYED_MAGENTA)
-				.addOptionalTag(ResourceLocation.fromNamespaceAndPath("forge", "glass/magenta"))
-				.addOptionalTag(ResourceLocation.fromNamespaceAndPath("forge", "stained_glass/magenta"));
+				.addOptionalTag(Identifier.fromNamespaceAndPath("forge", "glass/magenta"))
+				.addOptionalTag(Identifier.fromNamespaceAndPath("forge", "stained_glass/magenta"));
 		tag(Tags.Items.DYED_MAGENTA)
-				.addOptionalTag(ResourceLocation.fromNamespaceAndPath("forge", "glass/magenta"))
-				.addOptionalTag(ResourceLocation.fromNamespaceAndPath("forge", "stained_glass/magenta"));
+				.addOptionalTag(Identifier.fromNamespaceAndPath("forge", "glass/magenta"))
+				.addOptionalTag(Identifier.fromNamespaceAndPath("forge", "stained_glass/magenta"));
 		tag(Tags.Items.DYED_ORANGE)
-				.addOptionalTag(ResourceLocation.fromNamespaceAndPath("forge", "glass/orange"))
-				.addOptionalTag(ResourceLocation.fromNamespaceAndPath("forge", "stained_glass/orange"));
+				.addOptionalTag(Identifier.fromNamespaceAndPath("forge", "glass/orange"))
+				.addOptionalTag(Identifier.fromNamespaceAndPath("forge", "stained_glass/orange"));
 		tag(Tags.Items.DYED_PINK)
-				.addOptionalTag(ResourceLocation.fromNamespaceAndPath("forge", "glass/pink"))
-				.addOptionalTag(ResourceLocation.fromNamespaceAndPath("forge", "stained_glass/pink"));
+				.addOptionalTag(Identifier.fromNamespaceAndPath("forge", "glass/pink"))
+				.addOptionalTag(Identifier.fromNamespaceAndPath("forge", "stained_glass/pink"));
 		tag(Tags.Items.DYED_PURPLE)
-				.addOptionalTag(ResourceLocation.fromNamespaceAndPath("forge", "glass/purple"))
-				.addOptionalTag(ResourceLocation.fromNamespaceAndPath("forge", "stained_glass/purple"));
+				.addOptionalTag(Identifier.fromNamespaceAndPath("forge", "glass/purple"))
+				.addOptionalTag(Identifier.fromNamespaceAndPath("forge", "stained_glass/purple"));
 		tag(Tags.Items.DYED_RED)
-				.addOptionalTag(ResourceLocation.fromNamespaceAndPath("forge", "glass/red"))
-				.addOptionalTag(ResourceLocation.fromNamespaceAndPath("forge", "stained_glass/red"));
+				.addOptionalTag(Identifier.fromNamespaceAndPath("forge", "glass/red"))
+				.addOptionalTag(Identifier.fromNamespaceAndPath("forge", "stained_glass/red"));
 		tag(Tags.Items.DYED_WHITE)
-				.addOptionalTag(ResourceLocation.fromNamespaceAndPath("forge", "glass/white"))
-				.addOptionalTag(ResourceLocation.fromNamespaceAndPath("forge", "stained_glass/white"));
+				.addOptionalTag(Identifier.fromNamespaceAndPath("forge", "glass/white"))
+				.addOptionalTag(Identifier.fromNamespaceAndPath("forge", "stained_glass/white"));
 		tag(Tags.Items.DYED_YELLOW)
-				.addOptionalTag(ResourceLocation.fromNamespaceAndPath("forge", "glass/yellow"))
-				.addOptionalTag(ResourceLocation.fromNamespaceAndPath("forge", "stained_glass/yellow"));
+				.addOptionalTag(Identifier.fromNamespaceAndPath("forge", "glass/yellow"))
+				.addOptionalTag(Identifier.fromNamespaceAndPath("forge", "stained_glass/yellow"));
 //		tagWithOptionalLegacy(Tags.Items.ENDER_PEARLS);
 //		tagWithOptionalLegacy(Tags.Items.FEATHERS);
 //		tagWithOptionalLegacy(Tags.Items.GEMS);
@@ -318,13 +318,13 @@ public final class ItemTagProvider extends FabricTagProvider.ItemTagProvider {
 //		tagWithOptionalLegacy(Tags.Items.GEMS_LAPIS);
 //		tagWithOptionalLegacy(Tags.Items.GEMS_PRISMARINE);
 //		tagWithOptionalLegacy(Tags.Items.GEMS_QUARTZ);
-		tag(Tags.Items.GUNPOWDERS).addOptionalTag(ResourceLocation.fromNamespaceAndPath("forge", "gunpowder"));
+		tag(Tags.Items.GUNPOWDERS).addOptionalTag(Identifier.fromNamespaceAndPath("forge", "gunpowder"));
 //		tagWithOptionalLegacy(Tags.Items.INGOTS);
 //		tagWithOptionalLegacy(Tags.Items.INGOTS_COPPER);
 //		tagWithOptionalLegacy(Tags.Items.INGOTS_GOLD);
 //		tagWithOptionalLegacy(Tags.Items.INGOTS_IRON);
 //		tagWithOptionalLegacy(Tags.Items.INGOTS_NETHERITE);
-		tag(Tags.Items.LEATHERS).addOptionalTag(ResourceLocation.fromNamespaceAndPath("forge", "leather"));
+		tag(Tags.Items.LEATHERS).addOptionalTag(Identifier.fromNamespaceAndPath("forge", "leather"));
 //		tagWithOptionalLegacy(Tags.Items.MUSHROOMS);
 //		tagWithOptionalLegacy(Tags.Items.NETHER_STARS);
 //		tagWithOptionalLegacy(Tags.Items.NUGGETS);
@@ -344,29 +344,29 @@ public final class ItemTagProvider extends FabricTagProvider.ItemTagProvider {
 //		tagWithOptionalLegacy(Tags.Items.SEEDS_WHEAT);
 //		tagWithOptionalLegacy(Tags.Items.SLIMEBALLS);
 //		tagWithOptionalLegacy(Tags.Items.STRINGS);
-		tag(Tags.Items.TOOLS_SHEAR).addOptionalTag(ResourceLocation.fromNamespaceAndPath("forge", "shears"));
-		tag(Tags.Items.TOOLS_SPEAR).addOptionalTag(ResourceLocation.fromNamespaceAndPath("forge", "tools/tridents"));
+		tag(Tags.Items.TOOLS_SHEAR).addOptionalTag(Identifier.fromNamespaceAndPath("forge", "shears"));
+		tag(Tags.Items.TOOLS_SPEAR).addOptionalTag(Identifier.fromNamespaceAndPath("forge", "tools/tridents"));
 //		tagWithOptionalLegacy(Tags.Items.TOOLS);
 //		tagWithOptionalLegacy(Tags.Items.ARMORS);
-		tag(Tags.Items.TOOLS_SHIELD).addOptionalTag(ResourceLocation.fromNamespaceAndPath("forge", "tools/shields"));
-		tag(Tags.Items.TOOLS_BOW).addOptionalTag(ResourceLocation.fromNamespaceAndPath("forge", "tools/bows"));
-		tag(Tags.Items.TOOLS_BRUSH).addOptionalTag(ResourceLocation.fromNamespaceAndPath("forge", "tools/brushes"));
-		tag(Tags.Items.TOOLS_CROSSBOW).addOptionalTag(ResourceLocation.fromNamespaceAndPath("forge", "tools/crossbows"));
-		tag(Tags.Items.TOOLS_FISHING_ROD).addOptionalTag(ResourceLocation.fromNamespaceAndPath("forge", "tools/fishing_rods"));
-		tag(Tags.Items.TOOLS_SHEAR).addOptionalTag(ResourceLocation.fromNamespaceAndPath("forge", "tools/shears"));
-		tag(Tags.Items.TOOLS_SPEAR).addOptionalTag(ResourceLocation.fromNamespaceAndPath("forge", "tools/tridents"));
-		tag(Tags.Items.TOOLS_SHIELD).addOptionalTag(ResourceLocation.fromNamespaceAndPath("c", "tools/shields"));
-		tag(Tags.Items.TOOLS_BOW).addOptionalTag(ResourceLocation.fromNamespaceAndPath("c", "tools/bows"));
-		tag(Tags.Items.TOOLS_BRUSH).addOptionalTag(ResourceLocation.fromNamespaceAndPath("c", "tools/brushes"));
-		tag(Tags.Items.TOOLS_CROSSBOW).addOptionalTag(ResourceLocation.fromNamespaceAndPath("c", "tools/crossbows"));
-		tag(Tags.Items.TOOLS_FISHING_ROD).addOptionalTag(ResourceLocation.fromNamespaceAndPath("c", "tools/fishing_rods"));
-		tag(Tags.Items.TOOLS_SHEAR).addOptionalTag(ResourceLocation.fromNamespaceAndPath("c", "tools/shears"));
-		tag(Tags.Items.TOOLS_SPEAR).addOptionalTag(ResourceLocation.fromNamespaceAndPath("c", "tools/tridents"));
+		tag(Tags.Items.TOOLS_SHIELD).addOptionalTag(Identifier.fromNamespaceAndPath("forge", "tools/shields"));
+		tag(Tags.Items.TOOLS_BOW).addOptionalTag(Identifier.fromNamespaceAndPath("forge", "tools/bows"));
+		tag(Tags.Items.TOOLS_BRUSH).addOptionalTag(Identifier.fromNamespaceAndPath("forge", "tools/brushes"));
+		tag(Tags.Items.TOOLS_CROSSBOW).addOptionalTag(Identifier.fromNamespaceAndPath("forge", "tools/crossbows"));
+		tag(Tags.Items.TOOLS_FISHING_ROD).addOptionalTag(Identifier.fromNamespaceAndPath("forge", "tools/fishing_rods"));
+		tag(Tags.Items.TOOLS_SHEAR).addOptionalTag(Identifier.fromNamespaceAndPath("forge", "tools/shears"));
+		tag(Tags.Items.TOOLS_SPEAR).addOptionalTag(Identifier.fromNamespaceAndPath("forge", "tools/tridents"));
+		tag(Tags.Items.TOOLS_SHIELD).addOptionalTag(Identifier.fromNamespaceAndPath("c", "tools/shields"));
+		tag(Tags.Items.TOOLS_BOW).addOptionalTag(Identifier.fromNamespaceAndPath("c", "tools/bows"));
+		tag(Tags.Items.TOOLS_BRUSH).addOptionalTag(Identifier.fromNamespaceAndPath("c", "tools/brushes"));
+		tag(Tags.Items.TOOLS_CROSSBOW).addOptionalTag(Identifier.fromNamespaceAndPath("c", "tools/crossbows"));
+		tag(Tags.Items.TOOLS_FISHING_ROD).addOptionalTag(Identifier.fromNamespaceAndPath("c", "tools/fishing_rods"));
+		tag(Tags.Items.TOOLS_SHEAR).addOptionalTag(Identifier.fromNamespaceAndPath("c", "tools/shears"));
+		tag(Tags.Items.TOOLS_SPEAR).addOptionalTag(Identifier.fromNamespaceAndPath("c", "tools/tridents"));
 	}
 
 //	private FabricTagBuilder tagWithOptionalLegacy(TagKey<Item> tag) {
 //		FabricTagBuilder tagAppender = tag(tag);
-//		tagAppender.addOptionalTag(ResourceLocation.fromNamespaceAndPath("forge", tag.location().getPath()));
+//		tagAppender.addOptionalTag(Identifier.fromNamespaceAndPath("forge", tag.location().getPath()));
 //		return tagAppender;
 //	}
 
@@ -381,7 +381,7 @@ public final class ItemTagProvider extends FabricTagProvider.ItemTagProvider {
 	private void addColored(TagKey<Item> group, String pattern) {
 		String prefix = group.location().getPath().toUpperCase(Locale.ENGLISH) + '_';
 		for (DyeColor color : DyeColor.values()) {
-			ResourceLocation key = ResourceLocation.fromNamespaceAndPath("minecraft", pattern.replace("{color}", color.getName()));
+			Identifier key = Identifier.fromNamespaceAndPath("minecraft", pattern.replace("{color}", color.getName()));
 			TagKey<Item> tag = getForgeItemTag(prefix + color.getName());
 			Item item = BuiltInRegistries.ITEM.get(key);
 			if (item == null || item == Items.AIR)

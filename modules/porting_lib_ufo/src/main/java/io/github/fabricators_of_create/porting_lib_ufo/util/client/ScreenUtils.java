@@ -16,13 +16,13 @@ import com.mojang.blaze3d.vertex.Tesselator;
 import com.mojang.blaze3d.vertex.VertexFormat;
 
 import net.minecraft.client.gui.Font;
-import net.minecraft.client.gui.GuiGraphics;
+import net.minecraft.client.gui.GuiGraphicsExtractor;
 import net.minecraft.client.renderer.GameRenderer;
 import net.minecraft.client.renderer.MultiBufferSource;
 import net.minecraft.locale.Language;
 import net.minecraft.network.chat.FormattedText;
 import net.minecraft.network.chat.Style;
-import net.minecraft.resources.ResourceLocation;
+import net.minecraft.resources.Identifier;
 import net.minecraft.world.item.ItemStack;
 
 import org.joml.Matrix4f;
@@ -199,11 +199,11 @@ public class ScreenUtils {
 	/**
 	 * Draws a textured box of any size (smallest size is borderSize * 2 square)
 	 * based on a fixed size textured box with continuous borders and filler. The
-	 * provided ResourceLocation object will be bound using
-	 * Minecraft.getMinecraft().getTextureManager().bindTexture(resourceLocation).
+	 * provided Identifier object will be bound using
+	 * Minecraft.getMinecraft().getTextureManager().bindTexture(Identifier).
 	 *
 	 * @param guiGraphics   the gui pose stack
-	 * @param res           the ResourceLocation object that contains the desired
+	 * @param res           the Identifier object that contains the desired
 	 *                      image
 	 * @param x             x axis offset
 	 * @param y             y axis offset
@@ -221,7 +221,7 @@ public class ScreenUtils {
 	 * @param rightBorder   the size of the box's right border
 	 * @param zLevel        the zLevel to draw at
 	 */
-	public static void drawContinuousTexturedBox(GuiGraphics guiGraphics, ResourceLocation res, int x, int y, int u,
+	public static void drawContinuousTexturedBox(GuiGraphics guiGraphics, Identifier res, int x, int y, int u,
 			int v, int width, int height, int textureWidth, int textureHeight, int topBorder, int bottomBorder,
 			int leftBorder, int rightBorder, float zLevel) {
 		RenderSystem.setShader(GameRenderer::getPositionTexShader);
@@ -233,8 +233,8 @@ public class ScreenUtils {
 	/**
 	 * Draws a textured box of any size (smallest size is borderSize * 2 square)
 	 * based on a fixed size textured box with continuous borders and filler. It is
-	 * assumed that the desired texture ResourceLocation object has been bound using
-	 * Minecraft.getMinecraft().getTextureManager().bindTexture(resourceLocation).
+	 * assumed that the desired texture Identifier object has been bound using
+	 * Minecraft.getMinecraft().getTextureManager().bindTexture(Identifier).
 	 *
 	 * @param guiGraphics   the gui pose stack
 	 * @param x             x axis offset

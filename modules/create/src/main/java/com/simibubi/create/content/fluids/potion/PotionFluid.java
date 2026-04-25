@@ -15,7 +15,7 @@ import net.minecraft.core.component.DataComponents;
 import net.minecraft.core.component.PatchedDataComponentMap;
 import net.minecraft.nbt.CompoundTag;
 import net.minecraft.nbt.ListTag;
-import net.minecraft.resources.ResourceLocation;
+import net.minecraft.resources.Identifier;
 import net.minecraft.world.effect.MobEffectInstance;
 import net.minecraft.world.item.alchemy.Potion;
 import net.minecraft.world.item.alchemy.PotionContents;
@@ -43,7 +43,7 @@ public class PotionFluid extends VirtualFluid {
 			return new FluidStack(fs.getFluid(), fs.getAmount(), (PatchedDataComponentMap)fs.getComponents());
 		}
 		
-		ResourceLocation resourcelocation = RegisteredObjects.getKeyOrThrow(potion.value());
+		Identifier Identifier = RegisteredObjects.getKeyOrThrow(potion.value());
 		fs.set(DataComponents.POTION_CONTENTS, new PotionContents(potion));
 		return new FluidStack(fs.getFluid(), fs.getAmount(), (PatchedDataComponentMap)fs.getComponents());
 	}

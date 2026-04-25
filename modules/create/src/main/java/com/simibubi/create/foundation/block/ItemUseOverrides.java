@@ -10,10 +10,10 @@ import com.simibubi.create.foundation.utility.VecHelper;
 
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Registry;
-import net.minecraft.resources.ResourceLocation;
+import net.minecraft.resources.Identifier;
 import net.minecraft.world.InteractionHand;
 import net.minecraft.world.InteractionResult;
-import net.minecraft.world.ItemInteractionResult;
+import net.minecraft.world.InteractionResult;
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.level.Level;
 import net.minecraft.world.level.block.Block;
@@ -22,7 +22,7 @@ import net.minecraft.world.phys.BlockHitResult;
 
 public class ItemUseOverrides {
 
-	private static final Set<ResourceLocation> OVERRIDES = new HashSet<>();
+	private static final Set<Identifier> OVERRIDES = new HashSet<>();
 
 	public static void addBlock(Block block) {
 		OVERRIDES.add(RegisteredObjects.getKeyOrThrow(block));
@@ -39,14 +39,14 @@ public class ItemUseOverrides {
 
 		BlockState state = world
 				.getBlockState(pos);
-		ResourceLocation id = RegisteredObjects.getKeyOrThrow(state.getBlock());
+		Identifier id = RegisteredObjects.getKeyOrThrow(state.getBlock());
 
 		if (!OVERRIDES.contains(id))
 			return InteractionResult.PASS;
 
 		BlockHitResult blockTrace =
 				new BlockHitResult(VecHelper.getCenterOf(pos), traceResult.getDirection(), pos, true);
-		ItemInteractionResult result = state.useItemOn(player.getItemInHand(hand), world, player, hand, blockTrace); //.use(world, player, hand, blockTrace);
+		InteractionResult result = state.useItemOn(player.getItemInHand(hand), world, player, hand, blockTrace); //.use(world, player, hand, blockTrace);
 
 		if (!result.consumesAction())
 			return InteractionResult.PASS;

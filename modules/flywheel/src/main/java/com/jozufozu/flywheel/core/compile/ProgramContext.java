@@ -11,7 +11,7 @@ import com.jozufozu.flywheel.core.GameStateRegistry;
 import com.jozufozu.flywheel.core.shader.ProgramSpec;
 import com.jozufozu.flywheel.core.shader.StateSnapshot;
 
-import net.minecraft.resources.ResourceLocation;
+import net.minecraft.resources.Identifier;
 
 /**
  * Represents the entire context of a program's usage.
@@ -25,7 +25,7 @@ public final class ProgramContext {
 	 * @param layer       If cutout, the alpha discard threshold is 0.1, otherwise 0.
 	 * @return A compilation context.
 	 */
-	public static ProgramContext create(ResourceLocation programName, VertexType vertexType, @Nullable RenderLayer layer) {
+	public static ProgramContext create(Identifier programName, VertexType vertexType, @Nullable RenderLayer layer) {
 		ProgramSpec spec = Backend.getSpec(programName);
 
 		if (spec == null) {

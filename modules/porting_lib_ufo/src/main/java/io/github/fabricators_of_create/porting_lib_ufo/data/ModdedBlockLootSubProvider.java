@@ -11,7 +11,7 @@ import net.minecraft.core.HolderLookup.Provider;
 import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.data.loot.BlockLootSubProvider;
 import net.minecraft.resources.ResourceKey;
-import net.minecraft.resources.ResourceLocation;
+import net.minecraft.resources.Identifier;
 import net.minecraft.world.flag.FeatureFlagSet;
 import net.minecraft.world.item.Item;
 import net.minecraft.world.level.block.Block;
@@ -28,17 +28,17 @@ public abstract class ModdedBlockLootSubProvider extends BlockLootSubProvider {
 	@Override
 	public void generate(BiConsumer<ResourceKey<LootTable>, LootTable.Builder> biConsumer) {
 		this.generate();
-		Set<ResourceLocation> set = Sets.<ResourceLocation>newHashSet();
+		Set<Identifier> set = Sets.<Identifier>newHashSet();
 
 		for(Block block : getKnownBlocks()) {
-			ResourceKey<LootTable> resourceLocation = block.getLootTable();
-			if (resourceLocation != BuiltInLootTables.EMPTY && set.add(resourceLocation.location())) {
-				LootTable.Builder builder6 = map.remove(resourceLocation);
+			ResourceKey<LootTable> Identifier = block.getLootTable();
+			if (Identifier != BuiltInLootTables.EMPTY && set.add(Identifier.location())) {
+				LootTable.Builder builder6 = map.remove(Identifier);
 				if (builder6 == null) {
-					throw new IllegalStateException(String.format("Missing loottable '%s' for '%s'", resourceLocation, BuiltInRegistries.BLOCK.getKey(block)));
+					throw new IllegalStateException(String.format("Missing loottable '%s' for '%s'", Identifier, BuiltInRegistries.BLOCK.getKey(block)));
 				}
 
-				biConsumer.accept(resourceLocation, builder6);
+				biConsumer.accept(Identifier, builder6);
 			}
 		}
 

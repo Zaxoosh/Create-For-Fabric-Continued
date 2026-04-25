@@ -31,7 +31,7 @@ import net.minecraft.client.renderer.block.model.BlockElementRotation;
 import net.minecraft.client.renderer.block.model.ItemTransform;
 import net.minecraft.client.renderer.texture.MissingTextureAtlasSprite;
 import net.minecraft.core.Direction;
-import net.minecraft.resources.ResourceLocation;
+import net.minecraft.resources.Identifier;
 import net.minecraft.util.Mth;
 import net.minecraft.world.item.ItemDisplayContext;
 
@@ -64,7 +64,7 @@ public class ModelBuilder<T extends ModelBuilder<T>> extends ModelFile {
 
 	protected CustomLoaderBuilder<T> customLoader = null;
 
-	protected ModelBuilder(ResourceLocation outputLocation, ExistingFileHelper existingFileHelper) {
+	protected ModelBuilder(Identifier outputLocation, ExistingFileHelper existingFileHelper) {
 		super(outputLocation);
 		this.existingFileHelper = existingFileHelper;
 	}
@@ -111,11 +111,11 @@ public class ModelBuilder<T extends ModelBuilder<T>> extends ModelFile {
 			this.textures.put(key, texture);
 			return self();
 		} else {
-			ResourceLocation asLoc;
+			Identifier asLoc;
 			if (texture.contains(":")) {
-				asLoc = ResourceLocation.parse(texture);
+				asLoc = Identifier.parse(texture);
 			} else {
-				asLoc = ResourceLocation.fromNamespaceAndPath(getLocation().getNamespace(), texture);
+				asLoc = Identifier.fromNamespaceAndPath(getLocation().getNamespace(), texture);
 			}
 			return texture(key, asLoc);
 		}
@@ -133,7 +133,7 @@ public class ModelBuilder<T extends ModelBuilder<T>> extends ModelFile {
 	 *                               with {@code '#'}) and does not exist in any
 	 *                               known resource pack
 	 */
-	public T texture(String key, ResourceLocation texture) {
+	public T texture(String key, Identifier texture) {
 		Preconditions.checkNotNull(key, "Key must not be null");
 		Preconditions.checkNotNull(texture, "Texture must not be null");
 		Preconditions.checkArgument(existingFileHelper.exists(texture, ModelProvider.TEXTURE),
@@ -151,7 +151,7 @@ public class ModelBuilder<T extends ModelBuilder<T>> extends ModelFile {
 	 */
 	public T renderType(String renderType) {
 		Preconditions.checkNotNull(renderType, "Render type must not be null");
-		return renderType(ResourceLocation.parse(renderType));
+		return renderType(Identifier.parse(renderType));
 	}
 
 	/**
@@ -161,7 +161,7 @@ public class ModelBuilder<T extends ModelBuilder<T>> extends ModelFile {
 	 * @return this builder
 	 * @throws NullPointerException  if {@code renderType} is {@code null}
 	 */
-	public T renderType(ResourceLocation renderType) {
+	public T renderType(Identifier renderType) {
 		Preconditions.checkNotNull(renderType, "Render type must not be null");
 		this.renderType = renderType.toString();
 		return self();
@@ -340,7 +340,7 @@ public class ModelBuilder<T extends ModelBuilder<T>> extends ModelFile {
 		if (tex.charAt(0) == '#') {
 			return tex;
 		}
-		return ResourceLocation.parse(tex).toString();
+		return Identifier.parse(tex).toString();
 	}
 
 	private JsonArray serializeVector3f(Vector3f vec) {

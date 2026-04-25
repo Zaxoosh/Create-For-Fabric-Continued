@@ -26,10 +26,7 @@ public abstract class PortingLibExtension {
 		Project project = this.getProject();
 		DependencyHandler dependencies = project.getDependencies();
 
-		Dependency dependency = dependencies.project(Map.of(
-				"path", ":" + name,
-				"configuration", "namedElements"
-		));
+		Dependency dependency = dependencies.project(Map.of("path", ":" + name));
 		dependencies.add("api", dependency);
 		dependencies.add("include", dependency);
 

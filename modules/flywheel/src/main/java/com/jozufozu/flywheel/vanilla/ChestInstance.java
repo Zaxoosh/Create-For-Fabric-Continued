@@ -17,7 +17,7 @@ import com.jozufozu.flywheel.util.AnimationTickHolder;
 import com.mojang.math.Axis;
 
 import it.unimi.dsi.fastutil.floats.Float2FloatFunction;
-import net.minecraft.client.renderer.RenderType;
+import net.minecraft.client.renderer.rendertype.RenderType;
 import net.minecraft.client.renderer.Sheets;
 import net.minecraft.client.resources.model.Material;
 import net.minecraft.world.level.block.AbstractChestBlock;

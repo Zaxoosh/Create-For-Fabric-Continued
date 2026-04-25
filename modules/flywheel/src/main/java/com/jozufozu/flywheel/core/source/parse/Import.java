@@ -12,7 +12,7 @@ import com.jozufozu.flywheel.core.source.SourceFile;
 import com.jozufozu.flywheel.core.source.error.ErrorReporter;
 import com.jozufozu.flywheel.core.source.span.Span;
 
-import net.minecraft.resources.ResourceLocation;
+import net.minecraft.resources.Identifier;
 
 public class Import extends AbstractShaderElement {
 
@@ -32,14 +32,14 @@ public class Import extends AbstractShaderElement {
 		IMPORTS.add(this);
 	}
 
-	private ResourceLocation toRL(Span file) {
+	private Identifier toRL(Span file) {
 		try {
-			return ResourceLocation.parse(file.get());
+			return Identifier.parse(file.get());
 		} catch (RuntimeException error) {
 			ErrorReporter.generateSpanError(file, "malformed source name");
 		}
 
-		return ResourceLocation.parse("");
+		return Identifier.parse("");
 	}
 
 	public FileResolution getResolution() {
@@ -55,7 +55,7 @@ public class Import extends AbstractShaderElement {
 		return resolution.getFile();
 	}
 
-	public ResourceLocation getFileLoc() {
+	public Identifier getFileLoc() {
 		return resolution.getFileLoc();
 	}
 }

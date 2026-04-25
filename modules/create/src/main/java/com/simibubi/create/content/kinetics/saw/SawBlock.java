@@ -23,7 +23,7 @@ import net.minecraft.core.Direction.Axis;
 import net.minecraft.core.Direction.AxisDirection;
 import net.minecraft.world.InteractionHand;
 import net.minecraft.world.InteractionResult;
-import net.minecraft.world.ItemInteractionResult;
+import net.minecraft.world.InteractionResult;
 import net.minecraft.world.entity.Entity;
 import net.minecraft.world.entity.item.ItemEntity;
 import net.minecraft.world.entity.player.Player;
@@ -121,22 +121,22 @@ public class SawBlock extends DirectionalAxisKineticBlock implements IBE<SawBloc
 	}
 	
 	@Override
-	protected ItemInteractionResult useItemOn(ItemStack stack, BlockState state, Level worldIn, BlockPos pos,
+	protected InteractionResult useItemOn(ItemStack stack, BlockState state, Level worldIn, BlockPos pos,
 			Player player, InteractionHand handIn, BlockHitResult hit) {
 		
 		ItemStack heldItem = player.getItemInHand(handIn);
 		if(heldItem.isEmpty())
-			return ItemInteractionResult.PASS_TO_DEFAULT_BLOCK_INTERACTION;
+			return InteractionResult.PASS_TO_DEFAULT_BLOCK_INTERACTION;
 		
 		IPlacementHelper placementHelper = PlacementHelpers.get(placementHelperId);
 		if (!player.isShiftKeyDown() && player.mayBuild()) {
 			if (placementHelper.matchesItem(heldItem) && placementHelper.getOffset(player, worldIn, state, pos, hit)
 				.placeInWorld(worldIn, (BlockItem) heldItem.getItem(), player, handIn, hit)
 				.consumesAction())
-				return ItemInteractionResult.SUCCESS;
+				return InteractionResult.SUCCESS;
 		}
 
-		return ItemInteractionResult.SKIP_DEFAULT_BLOCK_INTERACTION;
+		return InteractionResult.SKIP_DEFAULT_BLOCK_INTERACTION;
 		
 	}
 	
@@ -168,7 +168,7 @@ public class SawBlock extends DirectionalAxisKineticBlock implements IBE<SawBloc
 			}
 			be.inventory.clear();
 			be.notifyUpdate();
-			return ItemInteractionResult.SUCCESS;
+			return InteractionResult.SUCCESS;
 		}).result();
 		
 	}

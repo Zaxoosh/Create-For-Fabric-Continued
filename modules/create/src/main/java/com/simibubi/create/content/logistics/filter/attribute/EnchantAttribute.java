@@ -14,7 +14,7 @@ import net.minecraft.core.Registry;
 import net.minecraft.core.component.DataComponents;
 import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.nbt.CompoundTag;
-import net.minecraft.resources.ResourceLocation;
+import net.minecraft.resources.Identifier;
 import net.minecraft.server.commands.data.DataCommands;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.enchantment.Enchantment;
@@ -64,7 +64,7 @@ public class EnchantAttribute implements ItemAttribute {
     public void writeNBT(CompoundTag nbt) {
         if (enchantment == null)
             return;
-        ResourceLocation id = enchantment.unwrapKey().get().location();
+        Identifier id = enchantment.unwrapKey().get().location();
         if (id == null)
             return;
         nbt.putString("id", id.toString());
@@ -72,7 +72,7 @@ public class EnchantAttribute implements ItemAttribute {
 
     @Override
     public ItemAttribute readNBT(CompoundTag nbt) {
-    	ResourceLocation loc = ResourceLocation.tryParse(nbt.getString("id"));
+    	Identifier loc = Identifier.tryParse(nbt.getString("id"));
         return nbt.contains("id") ? new EnchantAttribute(Create.getHolderForEnchantment(loc)) : EMPTY;
     }
 }

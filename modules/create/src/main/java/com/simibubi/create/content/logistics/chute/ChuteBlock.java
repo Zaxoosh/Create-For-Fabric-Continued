@@ -17,7 +17,7 @@ import net.minecraft.sounds.SoundSource;
 import net.minecraft.util.StringRepresentable;
 import net.minecraft.world.InteractionHand;
 import net.minecraft.world.InteractionResult;
-import net.minecraft.world.ItemInteractionResult;
+import net.minecraft.world.InteractionResult;
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.context.BlockPlaceContext;
@@ -103,11 +103,11 @@ public class ChuteBlock extends AbstractChuteBlock implements ProperWaterloggedB
 	}
 	
 	@Override
-	protected ItemInteractionResult useItemOn(ItemStack stack, BlockState state, Level level, BlockPos pos,
+	protected InteractionResult useItemOn(ItemStack stack, BlockState state, Level level, BlockPos pos,
 			Player player, InteractionHand hand, BlockHitResult hitResult) {
 		
 		if(stack.isEmpty())
-			return ItemInteractionResult.PASS_TO_DEFAULT_BLOCK_INTERACTION;
+			return InteractionResult.PASS_TO_DEFAULT_BLOCK_INTERACTION;
 		
 		Shape shape = state.getValue(SHAPE);
 		if (!AllBlocks.INDUSTRIAL_IRON_BLOCK.isIn(player.getItemInHand(hand)))
@@ -115,11 +115,11 @@ public class ChuteBlock extends AbstractChuteBlock implements ProperWaterloggedB
 		if (shape == Shape.INTERSECTION || shape == Shape.ENCASED)
 			return super.useItemOn(stack, state, level, pos, player, hand, hitResult);
 		if (player == null || level.isClientSide)
-			return ItemInteractionResult.SUCCESS;
+			return InteractionResult.SUCCESS;
 
 		level.setBlockAndUpdate(pos, state.setValue(SHAPE, Shape.ENCASED));
 		level.playSound(null, pos, SoundEvents.NETHERITE_BLOCK_HIT, SoundSource.BLOCKS, 0.5f, 1.05f);
-		return ItemInteractionResult.SUCCESS;
+		return InteractionResult.SUCCESS;
 		
 	}
 	

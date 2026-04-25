@@ -2,7 +2,7 @@ package com.jozufozu.flywheel.core.source;
 
 import javax.annotation.Nullable;
 
-import net.minecraft.resources.ResourceLocation;
+import net.minecraft.resources.Identifier;
 
 /**
  * A minimal source file lookup function.
@@ -11,5 +11,5 @@ import net.minecraft.resources.ResourceLocation;
 public interface SourceFinder {
 
 	@Nullable
-	SourceFile findSource(ResourceLocation name);
+	SourceFile findSource(Identifier name);
 }

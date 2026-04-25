@@ -6,12 +6,12 @@ import net.fabricmc.api.EnvType;
 import net.fabricmc.api.Environment;
 import net.minecraft.client.gui.Font;
 import net.minecraft.client.gui.font.FontSet;
-import net.minecraft.resources.ResourceLocation;
+import net.minecraft.resources.Identifier;
 
 @Environment(EnvType.CLIENT)
 public final class FontRenderUtil {
 
-	public static FontSet getFontStorage(Font renderer, ResourceLocation location) {
+	public static FontSet getFontStorage(Font renderer, Identifier location) {
 		return get(renderer).port_lib$getFontSet(location);
 	}
 

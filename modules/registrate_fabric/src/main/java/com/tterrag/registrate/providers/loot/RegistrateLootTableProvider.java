@@ -22,7 +22,7 @@ import net.minecraft.data.loot.LootTableProvider;
 import net.minecraft.data.loot.LootTableSubProvider;
 import net.minecraft.data.loot.packs.VanillaLootTableProvider;
 import net.minecraft.resources.ResourceKey;
-import net.minecraft.resources.ResourceLocation;
+import net.minecraft.resources.Identifier;
 import net.minecraft.world.level.storage.loot.LootTable;
 import net.minecraft.world.level.storage.loot.ValidationContext;
 import net.minecraft.world.level.storage.loot.parameters.LootContextParamSet;
@@ -105,7 +105,7 @@ public class RegistrateLootTableProvider extends LootTableProvider implements Re
         };
     }
 
-    private static final BiMap<ResourceLocation, LootContextParamSet> SET_REGISTRY = LootContextParamSetsAccessor.getREGISTRY();
+    private static final BiMap<Identifier, LootContextParamSet> SET_REGISTRY = LootContextParamSetsAccessor.getREGISTRY();
 
     public List<LootTableProvider.SubProviderEntry> getTables(FabricDataOutput output, CompletableFuture<HolderLookup.Provider> future) {
         parent.genData(ProviderType.LOOT, this);

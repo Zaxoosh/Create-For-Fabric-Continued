@@ -7,8 +7,8 @@ import com.simibubi.create.foundation.gui.element.ScreenElement;
 
 import net.fabricmc.api.EnvType;
 import net.fabricmc.api.Environment;
-import net.minecraft.client.gui.GuiGraphics;
-import net.minecraft.resources.ResourceLocation;
+import net.minecraft.client.gui.GuiGraphicsExtractor;
+import net.minecraft.resources.Identifier;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.level.ItemLike;
 
@@ -16,16 +16,16 @@ public class PonderTag implements ScreenElement {
 
 	public static final PonderTag HIGHLIGHT_ALL = new PonderTag(Create.asResource("_all"));
 
-	private final ResourceLocation id;
-	private ResourceLocation icon;
+	private final Identifier id;
+	private Identifier icon;
 	private ItemStack itemIcon = ItemStack.EMPTY;
 	private ItemStack mainItem = ItemStack.EMPTY;
 
-	public PonderTag(ResourceLocation id) {
+	public PonderTag(Identifier id) {
 		this.id = id;
 	}
 
-	public ResourceLocation getId() {
+	public Identifier getId() {
 		return id;
 	}
 
@@ -53,13 +53,13 @@ public class PonderTag implements ScreenElement {
 		return this;
 	}
 
-	public PonderTag icon(ResourceLocation location) {
-		this.icon = ResourceLocation.fromNamespaceAndPath(location.getNamespace(), "textures/ponder/tag/" + location.getPath() + ".png");
+	public PonderTag icon(Identifier location) {
+		this.icon = Identifier.fromNamespaceAndPath(location.getNamespace(), "textures/ponder/tag/" + location.getPath() + ".png");
 		return this;
 	}
 
 	public PonderTag icon(String location) {
-		this.icon = ResourceLocation.fromNamespaceAndPath(id.getNamespace(), "textures/ponder/tag/" + location + ".png");
+		this.icon = Identifier.fromNamespaceAndPath(id.getNamespace(), "textures/ponder/tag/" + location + ".png");
 		return this;
 	}
 

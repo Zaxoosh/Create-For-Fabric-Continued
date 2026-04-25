@@ -7,7 +7,7 @@ import com.tterrag.registrate.providers.DataGenContext;
 import com.tterrag.registrate.providers.RegistrateBlockstateProvider;
 
 import io.github.fabricators_of_create.porting_lib_ufo.models.generators.ModelFile;
-import net.minecraft.resources.ResourceLocation;
+import net.minecraft.resources.Identifier;
 import net.minecraft.world.level.block.Block;
 import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.level.block.state.properties.BlockStateProperties;
@@ -15,7 +15,7 @@ import net.minecraft.world.level.block.state.properties.BlockStateProperties;
 public class BeltFunnelGenerator extends SpecialBlockStateGen {
 
 	private String type;
-	private ResourceLocation materialBlockTexture;
+	private Identifier materialBlockTexture;
 
 	public BeltFunnelGenerator(String type) {
 		this.type = type;

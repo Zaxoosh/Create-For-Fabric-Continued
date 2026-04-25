@@ -23,7 +23,7 @@ import net.minecraft.sounds.SoundEvents;
 import net.minecraft.sounds.SoundSource;
 import net.minecraft.world.InteractionHand;
 import net.minecraft.world.InteractionResult;
-import net.minecraft.world.ItemInteractionResult;
+import net.minecraft.world.InteractionResult;
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.context.BlockPlaceContext;
@@ -117,16 +117,16 @@ public class PlacardBlock extends FaceAttachedHorizontalDirectionalBlock
 	}
 	
 	@Override
-	protected ItemInteractionResult useItemOn(ItemStack stack, BlockState pState, Level pLevel, BlockPos pPos,
+	protected InteractionResult useItemOn(ItemStack stack, BlockState pState, Level pLevel, BlockPos pPos,
 			Player player, InteractionHand pHand, BlockHitResult hitResult) {
 		
 		ItemStack inHand = player.getItemInHand(pHand);
-		if(inHand.isEmpty()) return ItemInteractionResult.PASS_TO_DEFAULT_BLOCK_INTERACTION;
+		if(inHand.isEmpty()) return InteractionResult.PASS_TO_DEFAULT_BLOCK_INTERACTION;
 		
 		if (player.isShiftKeyDown())
-			return ItemInteractionResult.SKIP_DEFAULT_BLOCK_INTERACTION;
+			return InteractionResult.SKIP_DEFAULT_BLOCK_INTERACTION;
 		if (pLevel.isClientSide)
-			return ItemInteractionResult.SUCCESS;
+			return InteractionResult.SUCCESS;
 
 		
 		return onBlockEntityUse(pLevel, pPos, pte -> {
@@ -134,17 +134,17 @@ public class PlacardBlock extends FaceAttachedHorizontalDirectionalBlock
 
 			if (!player.mayBuild() || inHand.isEmpty() || !inBlock.isEmpty()) {
 				if (inBlock.isEmpty())
-					return ItemInteractionResult.FAIL;
+					return InteractionResult.FAIL;
 				if (inHand.isEmpty())
-					return ItemInteractionResult.FAIL;
+					return InteractionResult.FAIL;
 				if (pState.getValue(POWERED))
-					return ItemInteractionResult.FAIL;
+					return InteractionResult.FAIL;
 
 				boolean test = inBlock.getItem() instanceof FilterItem ? FilterItemStack.of(inBlock)
 					.test(pLevel, inHand) : ItemHandlerHelper.canItemStacksStack(inHand, inBlock);
 				if (!test) {
 					AllSoundEvents.DENY.play(pLevel, null, pPos, 1, 1);
-					return ItemInteractionResult.SUCCESS;
+					return InteractionResult.SUCCESS;
 				}
 
 				AllSoundEvents.CONFIRM.play(pLevel, null, pPos, 1, 1);
@@ -152,7 +152,7 @@ public class PlacardBlock extends FaceAttachedHorizontalDirectionalBlock
 				updateNeighbours(pState, pLevel, pPos);
 				pte.poweredTicks = 19;
 				pte.notifyUpdate();
-				return ItemInteractionResult.SUCCESS;
+				return InteractionResult.SUCCESS;
 			}
 
 			pLevel.playSound(null, pPos, SoundEvents.ITEM_FRAME_ADD_ITEM, SoundSource.BLOCKS, 1, 1);
@@ -164,7 +164,7 @@ public class PlacardBlock extends FaceAttachedHorizontalDirectionalBlock
 					player.setItemInHand(pHand, ItemStack.EMPTY);
 			}
 
-			return ItemInteractionResult.SUCCESS;
+			return InteractionResult.SUCCESS;
 		});
 		
 	}
@@ -184,17 +184,17 @@ public class PlacardBlock extends FaceAttachedHorizontalDirectionalBlock
 
 			if (!player.mayBuild() || inHand.isEmpty() || !inBlock.isEmpty()) {
 				if (inBlock.isEmpty())
-					return ItemInteractionResult.FAIL;
+					return InteractionResult.FAIL;
 				if (inHand.isEmpty())
-					return ItemInteractionResult.FAIL;
+					return InteractionResult.FAIL;
 				if (pState.getValue(POWERED))
-					return ItemInteractionResult.FAIL;
+					return InteractionResult.FAIL;
 
 				boolean test = inBlock.getItem() instanceof FilterItem ? FilterItemStack.of(inBlock)
 					.test(pLevel, inHand) : ItemHandlerHelper.canItemStacksStack(inHand, inBlock);
 				if (!test) {
 					AllSoundEvents.DENY.play(pLevel, null, pPos, 1, 1);
-					return ItemInteractionResult.SUCCESS;
+					return InteractionResult.SUCCESS;
 				}
 
 				AllSoundEvents.CONFIRM.play(pLevel, null, pPos, 1, 1);
@@ -202,7 +202,7 @@ public class PlacardBlock extends FaceAttachedHorizontalDirectionalBlock
 				updateNeighbours(pState, pLevel, pPos);
 				pte.poweredTicks = 19;
 				pte.notifyUpdate();
-				return ItemInteractionResult.SUCCESS;
+				return InteractionResult.SUCCESS;
 			}
 
 			pLevel.playSound(null, pPos, SoundEvents.ITEM_FRAME_ADD_ITEM, SoundSource.BLOCKS, 1, 1);
@@ -214,7 +214,7 @@ public class PlacardBlock extends FaceAttachedHorizontalDirectionalBlock
 					//player.setItemInHand(pHand, ItemStack.EMPTY);
 			}
 
-			return ItemInteractionResult.SUCCESS;
+			return InteractionResult.SUCCESS;
 		}).result();
 		
 	}

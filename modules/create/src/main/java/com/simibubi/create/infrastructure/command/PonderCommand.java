@@ -16,11 +16,11 @@ import net.minecraft.commands.SharedSuggestionProvider;
 import net.minecraft.commands.arguments.EntityArgument;
 import net.minecraft.commands.arguments.ResourceLocationArgument;
 import net.minecraft.commands.synchronization.SuggestionProviders;
-import net.minecraft.resources.ResourceLocation;
+import net.minecraft.resources.Identifier;
 import net.minecraft.server.level.ServerPlayer;
 
 public class PonderCommand {
-	public static final SuggestionProvider<CommandSourceStack> ITEM_PONDERS = SuggestionProviders.register(ResourceLocation.parse("all_ponders"), (iSuggestionProviderCommandContext, builder) -> SharedSuggestionProvider.suggestResource(PonderRegistry.ALL.keySet().stream(), builder));
+	public static final SuggestionProvider<CommandSourceStack> ITEM_PONDERS = SuggestionProviders.register(Identifier.parse("all_ponders"), (iSuggestionProviderCommandContext, builder) -> SharedSuggestionProvider.suggestResource(PonderRegistry.ALL.keySet().stream(), builder));
 
 	static ArgumentBuilder<CommandSourceStack, ?> register() {
 		return Commands.literal("ponder")

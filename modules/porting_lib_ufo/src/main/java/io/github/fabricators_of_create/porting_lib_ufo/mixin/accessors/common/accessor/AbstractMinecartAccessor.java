@@ -3,7 +3,7 @@ package io.github.fabricators_of_create.porting_lib_ufo.mixin.accessors.common.a
 import org.spongepowered.asm.mixin.Mixin;
 import org.spongepowered.asm.mixin.gen.Invoker;
 
-import net.minecraft.world.entity.vehicle.AbstractMinecart;
+import net.minecraft.world.entity.vehicle.minecart.AbstractMinecart;
 
 @Mixin(AbstractMinecart.class)
 public interface AbstractMinecartAccessor {

@@ -26,7 +26,7 @@ import net.minecraft.client.Minecraft;
 import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.nbt.CompoundTag;
 import net.minecraft.nbt.TagParser;
-import net.minecraft.resources.ResourceLocation;
+import net.minecraft.resources.Identifier;
 import net.minecraft.util.GsonHelper;
 import net.minecraft.world.item.Item;
 import net.minecraft.world.item.ItemStack;
@@ -88,7 +88,7 @@ public class CraftingHelper {
 	public static Item getItem(String itemName, boolean disallowsAirInRecipe) {
 		Item item = tryGetItem(itemName, disallowsAirInRecipe);
 		if (item == null) {
-			if (!BuiltInRegistries.ITEM.containsKey(ResourceLocation.parse(itemName)))
+			if (!BuiltInRegistries.ITEM.containsKey(Identifier.parse(itemName)))
 				throw new JsonSyntaxException("Unknown item '" + itemName + "'");
 			if (disallowsAirInRecipe && item == Items.AIR)
 				throw new JsonSyntaxException("Invalid item: " + itemName);
@@ -98,7 +98,7 @@ public class CraftingHelper {
 
 	@Nullable
 	public static Item tryGetItem(String itemName, boolean disallowsAirInRecipe) {
-		ResourceLocation itemKey = ResourceLocation.parse(itemName);
+		Identifier itemKey = Identifier.parse(itemName);
 		if (!BuiltInRegistries.ITEM.containsKey(itemKey))
 			return null;
 
@@ -195,7 +195,7 @@ public class CraftingHelper {
 	}
 
 	public static boolean checkConditionPredicate(JsonObject json) {
-		ResourceLocation loc = ResourceLocation.parse(GsonHelper.getAsString(json, ResourceConditions.CONDITIONS_KEY));
+		Identifier loc = Identifier.parse(GsonHelper.getAsString(json, ResourceConditions.CONDITIONS_KEY));
 		return ResourceConditions.getConditionType(loc).codec().codec().decode(JsonOps.INSTANCE, json).
 			getOrThrow().getFirst().test(PortingLibBase.getRegistryAccess());
 	}

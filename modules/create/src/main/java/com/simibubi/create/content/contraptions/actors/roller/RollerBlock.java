@@ -15,7 +15,7 @@ import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
 import net.minecraft.world.InteractionHand;
 import net.minecraft.world.InteractionResult;
-import net.minecraft.world.ItemInteractionResult;
+import net.minecraft.world.InteractionResult;
 import net.minecraft.world.entity.LivingEntity;
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.item.BlockItem;
@@ -72,7 +72,7 @@ public class RollerBlock extends AttachedActorBlock implements IBE<RollerBlockEn
 	}
 	
 	@Override
-	protected ItemInteractionResult useItemOn(ItemStack stack, BlockState state, Level world, BlockPos pos,
+	protected InteractionResult useItemOn(ItemStack stack, BlockState state, Level world, BlockPos pos,
 			Player player, InteractionHand hand, BlockHitResult ray) {
 		ItemStack heldItem = player.getItemInHand(hand);
 
@@ -81,11 +81,11 @@ public class RollerBlock extends AttachedActorBlock implements IBE<RollerBlockEn
 			if (placementHelper.matchesItem(heldItem)) {
 				placementHelper.getOffset(player, world, state, pos, ray)
 					.placeInWorld(world, (BlockItem) heldItem.getItem(), player, hand, ray);
-				return ItemInteractionResult.SUCCESS;
+				return InteractionResult.SUCCESS;
 			}
 		}
 
-		return ItemInteractionResult.PASS_TO_DEFAULT_BLOCK_INTERACTION;
+		return InteractionResult.PASS_TO_DEFAULT_BLOCK_INTERACTION;
 	}
 
 	private static class PlacementHelper extends PoleHelper<Direction> {

@@ -31,7 +31,7 @@ import net.fabricmc.fabric.api.resource.IdentifiableResourceReloadListener;
 import net.fabricmc.fabric.api.resource.ResourceReloadListenerKeys;
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.multiplayer.ClientLevel;
-import net.minecraft.resources.ResourceLocation;
+import net.minecraft.resources.Identifier;
 import net.minecraft.server.packs.resources.Resource;
 import net.minecraft.server.packs.resources.ResourceManager;
 import net.minecraft.server.packs.resources.ResourceManagerReloadListener;
@@ -48,7 +48,7 @@ public class Loader {
 	public static final String PROGRAM_DIR_SLASH = PROGRAM_DIR + "/";
 	private static final Gson GSON = new GsonBuilder().create();
 
-	private final Map<ResourceLocation, ProgramSpec> programs = new HashMap<>();
+	private final Map<Identifier, ProgramSpec> programs = new HashMap<>();
 
 	private boolean firstLoad = true;
 
@@ -57,7 +57,7 @@ public class Loader {
 	}
 
 	@Nullable
-	public ProgramSpec get(ResourceLocation name) {
+	public ProgramSpec get(Identifier name) {
 		return programs.get(name);
 	}
 
@@ -91,13 +91,13 @@ public class Loader {
 	private void loadProgramSpecs(ResourceManager manager) {
 		programs.clear();
 
-		Map<ResourceLocation, Resource> programSpecs = manager.listResources(PROGRAM_DIR, loc -> loc.getPath().endsWith(".json"));
+		Map<Identifier, Resource> programSpecs = manager.listResources(PROGRAM_DIR, loc -> loc.getPath().endsWith(".json"));
 
 		programSpecs.forEach((location, resource) -> {
 			try (InputStream inputStream = resource.open()) {
 				String s = StringUtil.readToString(inputStream);
 
-				ResourceLocation specName = ResourceUtil.trim(location, PROGRAM_DIR_SLASH, ".json");
+				Identifier specName = ResourceUtil.trim(location, PROGRAM_DIR_SLASH, ".json");
 
 				DataResult<Pair<ProgramSpec, JsonElement>> result = ProgramSpec.CODEC.decode(JsonOps.INSTANCE, GSON.fromJson(s, JsonElement.class));
 
@@ -120,8 +120,8 @@ public class Loader {
 	public static class ResourceReloadListener implements ResourceManagerReloadListener, IdentifiableResourceReloadListener {
 		public static final ResourceReloadListener INSTANCE = new ResourceReloadListener();
 
-		public static final ResourceLocation ID = Flywheel.rl("loaders");
-		public static final List<ResourceLocation> DEPENDENCIES = List.of(ResourceReloadListenerKeys.TEXTURES, ResourceReloadListenerKeys.MODELS);
+		public static final Identifier ID = Flywheel.rl("loaders");
+		public static final List<Identifier> DEPENDENCIES = List.of(ResourceReloadListenerKeys.TEXTURES, ResourceReloadListenerKeys.MODELS);
 
 		private final List<Consumer<ResourceManager>> callbacks = new ArrayList<>();
 
@@ -131,12 +131,12 @@ public class Loader {
 		}
 
 		@Override
-		public ResourceLocation getFabricId() {
+		public Identifier getFabricId() {
 			return ID;
 		}
 
 		@Override
-		public List<ResourceLocation> getFabricDependencies() {
+		public List<Identifier> getFabricDependencies() {
 			return DEPENDENCIES;
 		}
 

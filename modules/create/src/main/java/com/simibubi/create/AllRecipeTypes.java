@@ -32,7 +32,7 @@ import com.simibubi.create.foundation.utility.Lang;
 import io.github.fabricators_of_create.porting_lib_ufo.util.ShapedRecipeUtil;
 import net.minecraft.core.Registry;
 import net.minecraft.core.registries.BuiltInRegistries;
-import net.minecraft.resources.ResourceLocation;
+import net.minecraft.resources.Identifier;
 import net.minecraft.world.Container;
 import net.minecraft.world.item.crafting.CraftingBookCategory;
 import net.minecraft.world.item.crafting.Recipe;
@@ -59,7 +59,7 @@ public enum AllRecipeTypes implements IRecipeTypeInfo {
 	TOOLBOX_DYEING(() -> new SimpleCraftingRecipeSerializer<>(ToolboxDyeingRecipe::new), ToolboxDyeingRecipe::new, () -> RecipeType.CRAFTING,
 			false);
 
-	private final ResourceLocation id;
+	private final Identifier id;
 	private final RecipeSerializer<?> serializerObject;
 	@Nullable
 	private final RecipeType<?> typeObject;
@@ -96,7 +96,7 @@ public enum AllRecipeTypes implements IRecipeTypeInfo {
 		this(() -> new ProcessingRecipeSerializer<>(processingFactory, codecBuilder));
 	}
 
-	public static <T extends Recipe<?>> RecipeType<T> simpleType(ResourceLocation id) {
+	public static <T extends Recipe<?>> RecipeType<T> simpleType(Identifier id) {
 		String stringId = id.toString();
 		return new RecipeType<T>() {
 			@Override
@@ -113,7 +113,7 @@ public enum AllRecipeTypes implements IRecipeTypeInfo {
 	}
 
 	@Override
-	public ResourceLocation getId() {
+	public Identifier getId() {
 		return id;
 	}
 

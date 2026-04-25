@@ -11,11 +11,11 @@ import net.minecraft.client.gui.Font;
 import net.minecraft.client.gui.screens.inventory.tooltip.ClientTooltipComponent;
 import net.minecraft.client.model.HumanoidModel;
 import net.minecraft.client.renderer.MultiBufferSource;
-import net.minecraft.client.renderer.RenderType;
+import net.minecraft.client.renderer.rendertype.RenderType;
 import net.minecraft.locale.Language;
 import net.minecraft.network.chat.Component;
 import net.minecraft.network.chat.FormattedText;
-import net.minecraft.resources.ResourceLocation;
+import net.minecraft.resources.Identifier;
 import net.minecraft.world.entity.Entity;
 import net.minecraft.world.entity.EquipmentSlot;
 import net.minecraft.world.inventory.tooltip.TooltipComponent;
@@ -37,7 +37,7 @@ import java.util.stream.Collectors;
 import java.util.stream.Stream;
 
 public class ClientHooks {
-	public static final Map<String, ResourceLocation> ARMOR_LOCATION_CACHE = Maps.newHashMap();
+	public static final Map<String, Identifier> ARMOR_LOCATION_CACHE = Maps.newHashMap();
 
 	public static String getArmorTexture(Entity entity, ItemStack armor, String _default, EquipmentSlot slot, String type) {
 		String result = null;
@@ -53,9 +53,9 @@ public class ClientHooks {
 	 * @param stack ItemStack for the armor
 	 * @param slot Slot ID that the item is in
 	 * @param type Subtype, can be null or "overlay"
-	 * @return ResourceLocation pointing at the armor's texture
+	 * @return Identifier pointing at the armor's texture
 	 */
-	public static ResourceLocation getArmorResource(Entity entity, ItemStack stack, EquipmentSlot slot, @Nullable String type) {
+	public static Identifier getArmorResource(Entity entity, ItemStack stack, EquipmentSlot slot, @Nullable String type) {
 		ArmorItem item = (ArmorItem)stack.getItem();
 		String texture = item.getMaterial().value().layers().get(0).texture(true).getPath();
 		String domain = "minecraft";
@@ -67,14 +67,14 @@ public class ClientHooks {
 		String s1 = String.format(java.util.Locale.ROOT, "%s:textures/models/armor/%s_layer_%d%s.png", domain, texture, slot == EquipmentSlot.LEGS ? 2 : 1, type == null ? "" : String.format(java.util.Locale.ROOT, "_%s", type));
 
 		s1 = getArmorTexture(entity, stack, s1, slot, type);
-		ResourceLocation resourcelocation = ARMOR_LOCATION_CACHE.get(s1);
+		Identifier Identifier = ARMOR_LOCATION_CACHE.get(s1);
 
-		if (resourcelocation == null) {
-			resourcelocation = ResourceLocation.parse(s1);
-			ARMOR_LOCATION_CACHE.put(s1, resourcelocation);
+		if (Identifier == null) {
+			Identifier = Identifier.parse(s1);
+			ARMOR_LOCATION_CACHE.put(s1, Identifier);
 		}
 
-		return resourcelocation;
+		return Identifier;
 	}
 
 	public static void setPartVisibility(HumanoidModel<?> armorModel, EquipmentSlot slot) {

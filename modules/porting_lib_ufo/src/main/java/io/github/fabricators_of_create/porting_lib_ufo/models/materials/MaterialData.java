@@ -6,10 +6,10 @@ import com.mojang.datafixers.util.Either;
 import com.mojang.serialization.Codec;
 import com.mojang.serialization.codecs.RecordCodecBuilder;
 
-import net.minecraft.resources.ResourceLocation;
+import net.minecraft.resources.Identifier;
 
-public record MaterialData(int color, boolean emissive, boolean ambientOcclusion, ResourceLocation blendMode) {
-	public static final MaterialData DEFAULT = new MaterialData(0xFFFFFFFF, false, true, ResourceLocation.parse("solid"));
+public record MaterialData(int color, boolean emissive, boolean ambientOcclusion, Identifier blendMode) {
+	public static final MaterialData DEFAULT = new MaterialData(0xFFFFFFFF, false, true, Identifier.parse("solid"));
 	
 	
 	public static final Codec<Integer> COLOR = Codec.either(Codec.INT, Codec.STRING).xmap(
@@ -20,6 +20,6 @@ public record MaterialData(int color, boolean emissive, boolean ambientOcclusion
 					COLOR.optionalFieldOf("color", 0xFFFFFFFF).forGetter(MaterialData::color),
 					Codec.BOOL.optionalFieldOf("emissive", false).forGetter(MaterialData::emissive),
 					Codec.BOOL.optionalFieldOf("ambient_occlusion", true).forGetter(MaterialData::ambientOcclusion),
-					ResourceLocation.CODEC.optionalFieldOf("blendMode", ResourceLocation.parse("solid")).forGetter(MaterialData::blendMode))
+					Identifier.CODEC.optionalFieldOf("blendMode", Identifier.parse("solid")).forGetter(MaterialData::blendMode))
 			.apply(builder, MaterialData::new));
 }

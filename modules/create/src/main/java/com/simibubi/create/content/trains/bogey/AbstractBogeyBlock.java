@@ -37,16 +37,16 @@ import com.simibubi.create.foundation.utility.Lang;
 import com.simibubi.create.foundation.utility.RegisteredObjects;
 
 import net.minecraft.client.renderer.MultiBufferSource;
-import net.minecraft.client.renderer.RenderType;
+import net.minecraft.client.renderer.rendertype.RenderType;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
 import net.minecraft.core.Registry;
 import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.nbt.CompoundTag;
-import net.minecraft.resources.ResourceLocation;
+import net.minecraft.resources.Identifier;
 import net.minecraft.world.InteractionHand;
 import net.minecraft.world.InteractionResult;
-import net.minecraft.world.ItemInteractionResult;
+import net.minecraft.world.InteractionResult;
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.level.BlockGetter;
@@ -66,7 +66,7 @@ import net.minecraft.world.phys.Vec3;
 
 public abstract class AbstractBogeyBlock<T extends AbstractBogeyBlockEntity> extends Block implements IBE<T>, ProperWaterloggedBlock, ISpecialBlockItemRequirement, IWrenchable {
 	public static final EnumProperty<Direction.Axis> AXIS = BlockStateProperties.HORIZONTAL_AXIS;
-	static final List<ResourceLocation> BOGEYS = new ArrayList<>();
+	static final List<Identifier> BOGEYS = new ArrayList<>();
 	public BogeySizes.BogeySize size;
 
 
@@ -95,7 +95,7 @@ public abstract class AbstractBogeyBlock<T extends AbstractBogeyBlockEntity> ext
 	 * Only for internal Create use. If you have your own style set, do not call this method
 	 */
 	@Deprecated
-	public static void registerStandardBogey(ResourceLocation block) {
+	public static void registerStandardBogey(Identifier block) {
 		BOGEYS.add(block);
 	}
 
@@ -194,13 +194,13 @@ public abstract class AbstractBogeyBlock<T extends AbstractBogeyBlockEntity> ext
 	}
 	
 	@Override
-	protected ItemInteractionResult useItemOn(ItemStack stack, BlockState state, Level level, BlockPos pos,
+	protected InteractionResult useItemOn(ItemStack stack, BlockState state, Level level, BlockPos pos,
 			Player player, InteractionHand hand, BlockHitResult hit) {
 		
 		if (level.isClientSide)
-			return ItemInteractionResult.SKIP_DEFAULT_BLOCK_INTERACTION;
+			return InteractionResult.SKIP_DEFAULT_BLOCK_INTERACTION;
 		if(stack.isEmpty())
-			return ItemInteractionResult.PASS_TO_DEFAULT_BLOCK_INTERACTION;
+			return InteractionResult.PASS_TO_DEFAULT_BLOCK_INTERACTION;
 
 		if (!player.isShiftKeyDown() && stack.is(AllItems.WRENCH.get()) && !player.getCooldowns().isOnCooldown(stack.getItem())
 				&& AllBogeyStyles.BOGEY_STYLES.size() > 1) {
@@ -208,7 +208,7 @@ public abstract class AbstractBogeyBlock<T extends AbstractBogeyBlockEntity> ext
 			BlockEntity be = level.getBlockEntity(pos);
 
 			if (!(be instanceof AbstractBogeyBlockEntity sbbe))
-				return ItemInteractionResult.FAIL;
+				return InteractionResult.FAIL;
 
 			player.getCooldowns().addCooldown(stack.getItem(), 20);
 			BogeyStyle currentStyle = sbbe.getStyle();
@@ -217,7 +217,7 @@ public abstract class AbstractBogeyBlock<T extends AbstractBogeyBlockEntity> ext
 
 			BogeyStyle style = this.getNextStyle(currentStyle);
 			if (style == currentStyle)
-				return ItemInteractionResult.SKIP_DEFAULT_BLOCK_INTERACTION;
+				return InteractionResult.SKIP_DEFAULT_BLOCK_INTERACTION;
 
 			Set<BogeySizes.BogeySize> validSizes = style.validSizes();
 
@@ -239,13 +239,13 @@ public abstract class AbstractBogeyBlock<T extends AbstractBogeyBlockEntity> ext
 				level.setBlock(pos, this.getStateOfSize(sbbe, size), 3);
 				BlockEntity newBlockEntity = level.getBlockEntity(pos);
 				if (!(newBlockEntity instanceof AbstractBogeyBlockEntity newBlockEntity1))
-					return ItemInteractionResult.FAIL;
+					return InteractionResult.FAIL;
 				newBlockEntity1.setBogeyData(oldData);
 				player.displayClientMessage(Lang.translateDirect("bogey.style.updated_style_and_size")
 						.append(": ").append(style.displayName), true);
 			}
 
-			return ItemInteractionResult.CONSUME;
+			return InteractionResult.CONSUME;
 		}
 
 		return onInteractWithBogey(state, level, pos, player, hand, hit);
@@ -265,22 +265,22 @@ public abstract class AbstractBogeyBlock<T extends AbstractBogeyBlockEntity> ext
 	}
 
 	// Allows for custom interactions with bogey block to be added simply
-	protected ItemInteractionResult onInteractWithBogey(BlockState state, Level level, BlockPos pos, Player player, InteractionHand hand,
+	protected InteractionResult onInteractWithBogey(BlockState state, Level level, BlockPos pos, Player player, InteractionHand hand,
 													BlockHitResult hit) {
-		return ItemInteractionResult.SKIP_DEFAULT_BLOCK_INTERACTION;
+		return InteractionResult.SKIP_DEFAULT_BLOCK_INTERACTION;
 	}
 
 	/**
 	 * If, instead of using the style-based cycling system you prefer to use separate blocks, return them from this method
 	 */
-	protected List<ResourceLocation> getBogeyBlockCycle() {
+	protected List<Identifier> getBogeyBlockCycle() {
 		return BOGEYS;
 	}
 
 	@Override
 	public BlockState getRotatedBlockState(BlockState state, Direction targetedFace) {
 		Block block = state.getBlock();
-		List<ResourceLocation> bogeyCycle = getBogeyBlockCycle();
+		List<Identifier> bogeyCycle = getBogeyBlockCycle();
 		int indexOf = bogeyCycle.indexOf(RegisteredObjects.getKeyOrThrow(block));
 		if (indexOf == -1)
 			return state;
@@ -289,7 +289,7 @@ public abstract class AbstractBogeyBlock<T extends AbstractBogeyBlockEntity> ext
 		boolean trackAxisAlongFirstCoordinate = isTrackAxisAlongFirstCoordinate(state);
 
 		while (index != indexOf) {
-			ResourceLocation id = bogeyCycle.get(index);
+			Identifier id = bogeyCycle.get(index);
 			Block newBlock = BuiltInRegistries.BLOCK.get(id);
 			if (newBlock instanceof AbstractBogeyBlock<?> bogey) {
 				BlockState matchingBogey = bogey.getMatchingBogey(bogeyUpDirection, trackAxisAlongFirstCoordinate);

@@ -17,7 +17,7 @@ import net.minecraft.core.Direction;
 import net.minecraft.core.HolderLookup.Provider;
 import net.minecraft.nbt.CompoundTag;
 import net.minecraft.nbt.NbtUtils;
-import net.minecraft.resources.ResourceLocation;
+import net.minecraft.resources.Identifier;
 import net.minecraft.world.level.block.entity.BlockEntityType;
 import net.minecraft.world.level.block.state.BlockState;
 
@@ -159,7 +159,7 @@ public class DisplayLinkBlockEntity extends SmartBlockEntity {
 		targetLine = tag.getInt("TargetLine");
 
 		if (clientPacket && tag.contains("TargetType"))
-			activeTarget = AllDisplayBehaviours.getTarget(ResourceLocation.parse(tag.getString("TargetType")));
+			activeTarget = AllDisplayBehaviours.getTarget(Identifier.parse(tag.getString("TargetType")));
 		if (clientPacket && tag.contains("Pulse"))
 			glow.setValue(2);
 
@@ -167,7 +167,7 @@ public class DisplayLinkBlockEntity extends SmartBlockEntity {
 			return;
 
 		CompoundTag data = tag.getCompound("Source");
-		activeSource = AllDisplayBehaviours.getSource(ResourceLocation.parse(data.getString("Id")));
+		activeSource = AllDisplayBehaviours.getSource(Identifier.parse(data.getString("Id")));
 		sourceConfig = new CompoundTag();
 		if (activeSource != null)
 			sourceConfig = data.copy();

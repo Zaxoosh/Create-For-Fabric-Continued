@@ -10,7 +10,7 @@ import net.fabricmc.fabric.api.resource.ResourceReloadListenerKeys;
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.resources.model.BakedModel;
 import net.minecraft.client.resources.model.ModelManager;
-import net.minecraft.resources.ResourceLocation;
+import net.minecraft.resources.Identifier;
 import net.minecraft.server.packs.resources.ResourceManager;
 import net.minecraft.server.packs.resources.ResourceManagerReloadListener;
 
@@ -30,17 +30,17 @@ public class PartialModel {
 	private static final List<PartialModel> ALL = new ArrayList<>();
 	private static boolean tooLate = false;
 
-	protected final ResourceLocation modelLocation;
+	protected final Identifier modelLocation;
 	protected BakedModel bakedModel;
 
-	public PartialModel(ResourceLocation modelLocation) {
+	public PartialModel(Identifier modelLocation) {
 		if (tooLate) throw new RuntimeException("PartialModel '" + modelLocation + "' loaded after ModelEvent.RegisterAdditional");
 
 		this.modelLocation = modelLocation;
 		ALL.add(this);
 	}
 
-	public static void onModelRegistry(Consumer<ResourceLocation> out) {
+	public static void onModelRegistry(Consumer<Identifier> out) {
 		for (PartialModel partial : ALL)
 			out.accept(partial.getLocation());
 
@@ -56,7 +56,7 @@ public class PartialModel {
 		this.bakedModel = bakedModel;
 	}
 
-	public ResourceLocation getLocation() {
+	public Identifier getLocation() {
 		return modelLocation;
 	}
 
@@ -67,8 +67,8 @@ public class PartialModel {
 	public static class ResourceReloadListener implements ResourceManagerReloadListener, IdentifiableResourceReloadListener {
 		public static final ResourceReloadListener INSTANCE = new ResourceReloadListener();
 
-		public static final ResourceLocation ID = Flywheel.rl("partial_models");
-		public static final List<ResourceLocation> DEPENDENCIES = List.of(ResourceReloadListenerKeys.MODELS);
+		public static final Identifier ID = Flywheel.rl("partial_models");
+		public static final List<Identifier> DEPENDENCIES = List.of(ResourceReloadListenerKeys.MODELS);
 
 		@Override
 		public void onResourceManagerReload(ResourceManager resourceManager) {
@@ -76,12 +76,12 @@ public class PartialModel {
 		}
 
 		@Override
-		public ResourceLocation getFabricId() {
+		public Identifier getFabricId() {
 			return ID;
 		}
 
 		@Override
-		public List<ResourceLocation> getFabricDependencies() {
+		public List<Identifier> getFabricDependencies() {
 			return DEPENDENCIES;
 		}
 	}

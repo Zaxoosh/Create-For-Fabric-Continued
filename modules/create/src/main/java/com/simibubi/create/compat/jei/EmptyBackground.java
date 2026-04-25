@@ -1,7 +1,7 @@
 package com.simibubi.create.compat.jei;
 
 import mezz.jei.api.gui.drawable.IDrawable;
-import net.minecraft.client.gui.GuiGraphics;
+import net.minecraft.client.gui.GuiGraphicsExtractor;
 
 public class EmptyBackground implements IDrawable {
 

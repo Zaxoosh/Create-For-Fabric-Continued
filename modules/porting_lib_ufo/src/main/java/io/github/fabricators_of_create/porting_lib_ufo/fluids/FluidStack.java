@@ -284,7 +284,7 @@ public class FluidStack implements DataComponentHolder{
 //	public static FluidStack loadFluidStackFromNBT(CompoundTag tag) {
 //		FluidStack stack;
 //		if (tag.contains("FluidName")) { // legacy forge loading
-//			Fluid fluid = BuiltInRegistries.FLUID.get(ResourceLocation.fromNamespaceAndPath(tag.getString("FluidName")));
+//			Fluid fluid = BuiltInRegistries.FLUID.get(Identifier.fromNamespaceAndPath(tag.getString("FluidName")));
 //			int amount = tag.getInt("Amount");
 //			if (tag.contains("Tag")) {
 //				stack = new FluidStack(fluid, amount, tag.getCompound("Tag"));

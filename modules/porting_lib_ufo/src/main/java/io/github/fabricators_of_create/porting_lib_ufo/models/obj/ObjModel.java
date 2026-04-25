@@ -48,7 +48,7 @@ import net.minecraft.client.resources.model.ModelBaker;
 import net.minecraft.client.resources.model.ModelState;
 import net.minecraft.client.resources.model.UnbakedModel;
 import net.minecraft.core.Direction;
-import net.minecraft.resources.ResourceLocation;
+import net.minecraft.resources.Identifier;
 import net.minecraft.util.Mth;
 import net.minecraft.world.inventory.InventoryMenu;
 import net.minecraft.world.phys.Vec2;
@@ -57,7 +57,7 @@ import net.minecraft.world.phys.Vec2;
  * A model loaded from an OBJ file.
  * <p>
  * Supports positions, texture coordinates, normals and colors. The {@link ObjMaterialLibrary material library}
- * has support for numerous features, including support for {@link ResourceLocation} textures (non-standard).
+ * has support for numerous features, including support for {@link Identifier} textures (non-standard).
  */
 public class ObjModel implements IUnbakedGeometry<ObjModel>, UnbakedModel {
 	public static final boolean ENABLED;
@@ -101,7 +101,7 @@ public class ObjModel implements IUnbakedGeometry<ObjModel>, UnbakedModel {
 	@Nullable
 	public final String mtlOverride;
 
-	public final ResourceLocation modelLocation;
+	public final Identifier modelLocation;
 
 	public ObjModel(ModelSettings settings) {
 		this.modelLocation = settings.modelLocation;
@@ -121,7 +121,7 @@ public class ObjModel implements IUnbakedGeometry<ObjModel>, UnbakedModel {
 	 */
 	@Override
 	public BakedModel bake(BlockModel owner, ModelBaker baker, Function<Material, TextureAtlasSprite> spriteGetter,
-						   ModelState modelTransform, ItemOverrides overrides, ResourceLocation modelLocation, boolean isGui3d) {
+						   ModelState modelTransform, ItemOverrides overrides, Identifier modelLocation, boolean isGui3d) {
 		ImmutableList<Mesh> meshes = bakeMeshes(owner, baker, spriteGetter, modelTransform);
 		TextureAtlasSprite particle = spriteGetter.apply(owner.getMaterial("particle"));
 		return new ObjBakedModel(
@@ -307,12 +307,12 @@ public class ObjModel implements IUnbakedGeometry<ObjModel>, UnbakedModel {
 
 	@Override
 	@NotNull
-	public Collection<ResourceLocation> getDependencies() {
+	public Collection<Identifier> getDependencies() {
 		return List.of();
 	}
 
 	@Override
-	public void resolveParents(@NotNull Function<ResourceLocation, UnbakedModel> function) {
+	public void resolveParents(@NotNull Function<Identifier, UnbakedModel> function) {
 	}
 
 	public class ModelObject {
@@ -328,13 +328,13 @@ public class ObjModel implements IUnbakedGeometry<ObjModel>, UnbakedModel {
 			return name;
 		}
 
-		public void buildMeshes(@Nullable BlockModel owner, MeshBuilder meshBuilder, ModelBaker baker, Function<Material, TextureAtlasSprite> spriteGetter, ModelState modelTransform, ResourceLocation modelLocation) {
+		public void buildMeshes(@Nullable BlockModel owner, MeshBuilder meshBuilder, ModelBaker baker, Function<Material, TextureAtlasSprite> spriteGetter, ModelState modelTransform, Identifier modelLocation) {
 			for (ModelMesh mesh : meshes) {
 				mesh.buildMesh(owner, meshBuilder, spriteGetter, modelTransform);
 			}
 		}
 
-		public Collection<Material> getTextures(BlockModel owner, Function<ResourceLocation, UnbakedModel> modelGetter, Set<com.mojang.datafixers.util.Pair<String, String>> missingTextureErrors) {
+		public Collection<Material> getTextures(BlockModel owner, Function<Identifier, UnbakedModel> modelGetter, Set<com.mojang.datafixers.util.Pair<String, String>> missingTextureErrors) {
 			return meshes.stream()
 					.flatMap(mesh -> mesh.mat != null
 							? Stream.of(UnbakedGeometryHelper.resolveDirtyMaterial(mesh.mat.diffuseColorMap, owner))
@@ -355,7 +355,7 @@ public class ObjModel implements IUnbakedGeometry<ObjModel>, UnbakedModel {
 		}
 
 		@Override
-		public void buildMeshes(BlockModel owner, MeshBuilder meshBuilder, ModelBaker baker, Function<Material, TextureAtlasSprite> spriteGetter, ModelState modelTransform, ResourceLocation modelLocation) {
+		public void buildMeshes(BlockModel owner, MeshBuilder meshBuilder, ModelBaker baker, Function<Material, TextureAtlasSprite> spriteGetter, ModelState modelTransform, Identifier modelLocation) {
 			super.buildMeshes(owner, meshBuilder, baker, spriteGetter, modelTransform, modelLocation);
 
 			parts.values().stream().filter(part -> owner.isComponentVisible(part.name(), true))
@@ -363,7 +363,7 @@ public class ObjModel implements IUnbakedGeometry<ObjModel>, UnbakedModel {
 		}
 
 		@Override
-		public Collection<Material> getTextures(BlockModel owner, Function<ResourceLocation, UnbakedModel> modelGetter, Set<com.mojang.datafixers.util.Pair<String, String>> missingTextureErrors) {
+		public Collection<Material> getTextures(BlockModel owner, Function<Identifier, UnbakedModel> modelGetter, Set<com.mojang.datafixers.util.Pair<String, String>> missingTextureErrors) {
 			Set<Material> combined = Sets.newHashSet();
 			combined.addAll(super.getTextures(owner, modelGetter, missingTextureErrors));
 			for (ModelObject part : parts.values()) {
@@ -409,7 +409,7 @@ public class ObjModel implements IUnbakedGeometry<ObjModel>, UnbakedModel {
 		}
 	}
 
-	public record ModelSettings(@NotNull ResourceLocation modelLocation,
+	public record ModelSettings(@NotNull Identifier modelLocation,
 								boolean automaticCulling, boolean shadeQuads, boolean flipV,
 								boolean emissiveAmbient, @Nullable String mtlOverride) {
 	}

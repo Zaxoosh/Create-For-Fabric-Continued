@@ -1,20 +1,20 @@
 package com.jozufozu.flywheel.util;
 
-import net.minecraft.resources.ResourceLocation;
+import net.minecraft.resources.Identifier;
 
 public class ResourceUtil {
 
-	public static ResourceLocation subPath(ResourceLocation root, String subPath) {
-		return ResourceLocation.fromNamespaceAndPath(root.getNamespace(), root.getPath() + subPath);
+	public static Identifier subPath(Identifier root, String subPath) {
+		return Identifier.fromNamespaceAndPath(root.getNamespace(), root.getPath() + subPath);
 	}
 
-	public static ResourceLocation removePrefixUnchecked(ResourceLocation full, String root) {
-		return ResourceLocation.fromNamespaceAndPath(full.getNamespace(), full.getPath()
+	public static Identifier removePrefixUnchecked(Identifier full, String root) {
+		return Identifier.fromNamespaceAndPath(full.getNamespace(), full.getPath()
 				.substring(root.length()));
 	}
 
-	public static ResourceLocation trim(ResourceLocation loc, String prefix, String suffix) {
+	public static Identifier trim(Identifier loc, String prefix, String suffix) {
 		String path = loc.getPath();
-		return ResourceLocation.fromNamespaceAndPath(loc.getNamespace(), path.substring(prefix.length(), path.length() - suffix.length()));
+		return Identifier.fromNamespaceAndPath(loc.getNamespace(), path.substring(prefix.length(), path.length() - suffix.length()));
 	}
 }

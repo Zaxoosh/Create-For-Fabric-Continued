@@ -1,6 +1,6 @@
 package com.simibubi.create.foundation.gui.element;
 
-import net.minecraft.client.gui.GuiGraphics;
+import net.minecraft.client.gui.GuiGraphicsExtractor;
 
 public abstract class RenderElement implements ScreenElement {
 

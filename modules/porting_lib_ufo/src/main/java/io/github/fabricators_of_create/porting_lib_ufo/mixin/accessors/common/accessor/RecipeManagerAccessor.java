@@ -15,7 +15,7 @@ import net.minecraft.world.item.crafting.RecipeType;
 @Mixin(RecipeManager.class)
 public interface RecipeManagerAccessor {
 	//@Accessor("recipes")
-	//Map<RecipeType<?>, Map<ResourceLocation, RecipeHolder<?>>> port_lib$getRecipes();
+	//Map<RecipeType<?>, Map<Identifier, RecipeHolder<?>>> port_lib$getRecipes();
 
 	@Invoker("byType")
 	<I extends RecipeInput, T extends Recipe<I>> Collection<RecipeHolder<T>> port_lib$byType(RecipeType<T> recipeType);

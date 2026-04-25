@@ -12,7 +12,7 @@ import net.minecraft.core.Holder;
 import net.minecraft.core.Registry;
 import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.resources.ResourceKey;
-import net.minecraft.resources.ResourceLocation;
+import net.minecraft.resources.Identifier;
 
 import org.jetbrains.annotations.NotNull;
 import org.jetbrains.annotations.Nullable;
@@ -20,7 +20,7 @@ import org.jetbrains.annotations.Nullable;
 @SuppressWarnings("CanBeRecord")
 public final class RegistryObject<T> implements Supplier<T> {
 
-	private final ResourceLocation id;
+	private final Identifier id;
 	private T value;
 	@Nullable
 	private final ResourceKey<T> key;
@@ -41,7 +41,7 @@ public final class RegistryObject<T> implements Supplier<T> {
 		this.key = null;
 	}
 
-	public RegistryObject(ResourceLocation id, ResourceKey<?> key) {
+	public RegistryObject(Identifier id, ResourceKey<?> key) {
 		this.id = id;
 		this.key = (ResourceKey<T>) key;
 	}
@@ -50,7 +50,7 @@ public final class RegistryObject<T> implements Supplier<T> {
 		this.value = value;
 	}
 
-	public ResourceLocation getId() {
+	public Identifier getId() {
 		return id;
 	}
 
@@ -128,7 +128,7 @@ public final class RegistryObject<T> implements Supplier<T> {
 	@NotNull
 	public Optional<Holder<T>> getHolder() {
 		if (this.holder == null && this.key != null && registryExists(this.key.registry())) {
-			ResourceLocation registryName = this.key.registry();
+			Identifier registryName = this.key.registry();
 			Registry<T> registry = (Registry<T>) BuiltInRegistries.REGISTRY.get(registryName);
 
 			if (registry != null)
@@ -138,7 +138,7 @@ public final class RegistryObject<T> implements Supplier<T> {
 		return Optional.ofNullable(this.holder);
 	}
 
-	private static boolean registryExists(ResourceLocation registryName) {
+	private static boolean registryExists(Identifier registryName) {
 		return BuiltInRegistries.REGISTRY.containsKey(registryName);
 	}
 }

@@ -31,7 +31,7 @@ import net.minecraft.Util;
 import net.minecraft.data.CachedOutput;
 import net.minecraft.data.DataProvider;
 import net.minecraft.data.PackOutput;
-import net.minecraft.resources.ResourceLocation;
+import net.minecraft.resources.Identifier;
 import net.minecraft.util.GsonHelper;
 
 /**
@@ -88,7 +88,7 @@ public class LangMerger implements DataProvider {
 	@Override
 	public CompletableFuture<?> run(CachedOutput pOutput) {
 		Path path = output.createPathProvider(PackOutput.Target.RESOURCE_PACK, "lang")
-				.json(ResourceLocation.fromNamespaceAndPath(modid, "en_us"));
+				.json(Identifier.fromNamespaceAndPath(modid, "en_us"));
 
 		return CompletableFuture.runAsync(() -> {
 			try {

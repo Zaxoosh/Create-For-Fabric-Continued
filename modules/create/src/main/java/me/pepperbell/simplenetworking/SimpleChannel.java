@@ -34,7 +34,7 @@ import net.minecraft.network.codec.ByteBufCodecs;
 import net.minecraft.network.codec.StreamCodec;
 import net.minecraft.network.protocol.Packet;
 import net.minecraft.network.protocol.common.custom.CustomPacketPayload;
-import net.minecraft.resources.ResourceLocation;
+import net.minecraft.resources.Identifier;
 import net.minecraft.server.MinecraftServer;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.server.level.ServerPlayer;
@@ -48,14 +48,14 @@ public class SimpleChannel {
 	private static final Logger LOGGER = LogManager.getLogger("Simple Networking API");
 
 
-	private final ResourceLocation channelName;
+	private final Identifier channelName;
 	private final Map<Class<? extends C2SPacket>, Integer> c2sIdMap = new HashMap<>();
 	private final Map<Class<? extends S2CPacket>, Integer> s2cIdMap = new HashMap<>();
 	private final Int2ObjectMap<Function<RegistryFriendlyByteBuf, ? extends C2SPacket>> c2sDecoderMap = new Int2ObjectOpenHashMap<>();
 	private final Int2ObjectMap<Function<RegistryFriendlyByteBuf, ? extends S2CPacket>> s2cDecoderMap = new Int2ObjectOpenHashMap<>();
 
 
-	public SimpleChannel(ResourceLocation channelName) {
+	public SimpleChannel(Identifier channelName) {
 		this.channelName = channelName;
 		SimpleNetworking.addChannel(this);
 	}
@@ -231,7 +231,7 @@ public class SimpleChannel {
 		sendToClients(packet, PlayerLookup.around(world, pos, radius));
 	}
 
-	public ResourceLocation getChannelName() {
+	public Identifier getChannelName() {
 		return channelName;
 	}
 

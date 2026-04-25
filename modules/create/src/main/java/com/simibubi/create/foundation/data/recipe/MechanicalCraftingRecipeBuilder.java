@@ -24,7 +24,7 @@ import net.fabricmc.fabric.impl.datagen.FabricDataGenHelper;
 import net.minecraft.advancements.Advancement.Builder;
 import net.minecraft.advancements.AdvancementHolder;
 import net.minecraft.data.recipes.RecipeOutput;
-import net.minecraft.resources.ResourceLocation;
+import net.minecraft.resources.Identifier;
 import net.minecraft.tags.TagKey;
 import net.minecraft.world.item.Item;
 import net.minecraft.world.item.ItemStack;
@@ -127,18 +127,18 @@ public class MechanicalCraftingRecipeBuilder {
 	 * {@link #build(Consumer)} if save is the same as the ID for the result.
 	 */
 	public void build(RecipeOutput p_200466_1_, String p_200466_2_) {
-		ResourceLocation resourcelocation = RegisteredObjects.getKeyOrThrow(this.result);
-		if ((ResourceLocation.parse(p_200466_2_)).equals(resourcelocation)) {
+		Identifier Identifier = RegisteredObjects.getKeyOrThrow(this.result);
+		if ((Identifier.parse(p_200466_2_)).equals(Identifier)) {
 			throw new IllegalStateException("Shaped Recipe " + p_200466_2_ + " should remove its 'save' argument");
 		} else {
-			this.build(p_200466_1_, ResourceLocation.parse(p_200466_2_));
+			this.build(p_200466_1_, Identifier.parse(p_200466_2_));
 		}
 	}
 
 	/**
 	 * Builds this recipe into a {@link FinishedRecipe}.
 	 */
-	public void build(RecipeOutput consumer, ResourceLocation id) {
+	public void build(RecipeOutput consumer, Identifier id) {
 		validate(id);
 		
 		final ResourceCondition[] conds = new ResourceCondition[recipeConditions.size()];
@@ -149,7 +149,7 @@ public class MechanicalCraftingRecipeBuilder {
 		RecipeOutput consumer2 = new RecipeOutput() {
 
 			@Override
-			public void accept(ResourceLocation var1, Recipe<?> var2, AdvancementHolder var3) {
+			public void accept(Identifier var1, Recipe<?> var2, AdvancementHolder var3) {
 				if(conds.length != 0)
 					FabricDataGenHelper.addConditions(var2, conds);
 				consumer.accept(var1, var2, var3);
@@ -172,7 +172,7 @@ public class MechanicalCraftingRecipeBuilder {
 	/**
 	 * Makes sure that this recipe is valid.
 	 */
-	private void validate(ResourceLocation p_200463_1_) {
+	private void validate(Identifier p_200463_1_) {
 		if (pattern.isEmpty()) {
 			throw new IllegalStateException("No pattern is defined for shaped recipe " + p_200463_1_ + "!");
 		} else {

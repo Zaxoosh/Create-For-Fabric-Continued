@@ -9,7 +9,7 @@ import com.simibubi.create.foundation.utility.Components;
 import net.minecraft.core.Registry;
 import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.nbt.CompoundTag;
-import net.minecraft.resources.ResourceLocation;
+import net.minecraft.resources.Identifier;
 import net.minecraft.world.item.ItemStack;
 
 public class AstralSorceryAttunementAttribute {}
@@ -28,7 +28,7 @@ public class AstralSorceryAttunementAttribute {}
 //				: nbt.getString("constellationName");
 //
 //		// Special handling for shifting stars
-//		ResourceLocation itemResource = BuiltInRegistries.ITEM.getKey(itemStack.getItem());
+//		Identifier itemResource = BuiltInRegistries.ITEM.getKey(itemStack.getItem());
 //		if (itemResource.toString().contains("shifting_star_")) {
 //			constellation = itemResource.toString().replace("shifting_star_", "");
 //		}
@@ -43,7 +43,7 @@ public class AstralSorceryAttunementAttribute {}
 //				: nbt.getString("constellationName");
 //
 //		// Special handling for shifting stars
-//		ResourceLocation itemResource = BuiltInRegistries.ITEM.getKey(itemStack.getItem());
+//		Identifier itemResource = BuiltInRegistries.ITEM.getKey(itemStack.getItem());
 //		if (itemResource.toString().contains("shifting_star_")) {
 //			constellation = itemResource.toString().replace("shifting_star_", "");
 //		}
@@ -62,7 +62,7 @@ public class AstralSorceryAttunementAttribute {}
 //
 //	@Override
 //	public Object[] getTranslationParameters() {
-//		ResourceLocation constResource = ResourceLocation.fromNamespaceAndPath(constellationName);
+//		Identifier constResource = Identifier.fromNamespaceAndPath(constellationName);
 //		String something = Components
 //				.translatable(
 //						String.format("%s.constellation.%s", constResource.getNamespace(), constResource.getPath()))

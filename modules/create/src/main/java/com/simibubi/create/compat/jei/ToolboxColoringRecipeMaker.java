@@ -8,7 +8,7 @@ import com.simibubi.create.Create;
 
 import io.github.fabricators_of_create.porting_lib_ufo.mixin.accessors.common.accessor.TagValueAccessor;
 import net.minecraft.core.NonNullList;
-import net.minecraft.resources.ResourceLocation;
+import net.minecraft.resources.Identifier;
 import net.minecraft.tags.TagKey;
 import net.minecraft.world.item.DyeColor;
 import net.minecraft.world.item.DyeItem;
@@ -45,7 +45,7 @@ public final class ToolboxColoringRecipeMaker {
 				Block coloredShulkerBox = AllBlocks.TOOLBOXES.get(color)
 					.get();
 				ItemStack output = new ItemStack(coloredShulkerBox);
-				ResourceLocation id = Create.asResource(group + "." + output.getDescriptionId());
+				Identifier id = Create.asResource(group + "." + output.getDescriptionId());
 				return new RecipeHolder<CraftingRecipe>(id, new ShapelessRecipe(group, CraftingBookCategory.MISC, output, inputs));
 			});
 	}

@@ -17,7 +17,7 @@ import com.jozufozu.flywheel.core.source.span.ErrorSpan;
 import com.jozufozu.flywheel.core.source.span.Span;
 import com.jozufozu.flywheel.core.source.span.StringSpan;
 
-import net.minecraft.resources.ResourceLocation;
+import net.minecraft.resources.Identifier;
 
 /**
  * Immutable class representing a shader file.
@@ -32,7 +32,7 @@ public class SourceFile {
 	// https://regexr.com/60n3d
 	public static final Pattern functionDeclaration = Pattern.compile("(\\w+)\\s+(\\w+)\\s*\\(([\\w,\\s]*)\\)\\s*\\{");
 
-	public final ResourceLocation name;
+	public final Identifier name;
 
 	public final ShaderSources parent;
 	public final String source;
@@ -58,7 +58,7 @@ public class SourceFile {
 	 */
 	public final ImmutableList<Import> imports;
 
-	public SourceFile(ShaderSources parent, ResourceLocation name, String source) {
+	public SourceFile(ShaderSources parent, Identifier name, String source) {
 		this.parent = parent;
 		this.name = name;
 		this.source = source;

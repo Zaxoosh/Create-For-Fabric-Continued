@@ -17,7 +17,7 @@ import net.fabricmc.api.EnvType;
 import net.fabricmc.api.Environment;
 import net.minecraft.client.particle.ParticleEngine;
 import net.minecraft.core.registries.BuiltInRegistries;
-import net.minecraft.resources.ResourceLocation;
+import net.minecraft.resources.Identifier;
 
 import org.spongepowered.asm.mixin.injection.Redirect;
 
@@ -34,9 +34,9 @@ public abstract class ParticleManagerMixin {
 	private void dripstone_fluid_lib$addReloadResults(List<Object> reloadResults, Consumer<Object> consumer) {
 		List<Object> modifiableResults = new ArrayList<>(reloadResults);
 		BuiltInRegistries.PARTICLE_TYPE.holders().forEach(holder -> {
-			ResourceLocation id = holder.key().registry();
+			Identifier id = holder.key().registry();
 			String path = id.getPath();
-			List<ResourceLocation> sprites = null;
+			List<Identifier> sprites = null;
 			if (path.endsWith("_dripstone_lib_particle_type_hang")) {
 				sprites = Constants.DRIP_HANG;
 			} else if (path.endsWith("_dripstone_lib_particle_type_fall")) {

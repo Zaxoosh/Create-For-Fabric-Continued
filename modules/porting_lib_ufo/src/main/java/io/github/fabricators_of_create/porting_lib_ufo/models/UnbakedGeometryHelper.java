@@ -19,7 +19,7 @@ import net.minecraft.client.renderer.texture.TextureAtlasSprite;
 import net.minecraft.client.resources.model.Material;
 import net.minecraft.client.resources.model.ModelState;
 import net.minecraft.core.Direction;
-import net.minecraft.resources.ResourceLocation;
+import net.minecraft.resources.Identifier;
 
 import org.jetbrains.annotations.Nullable;
 import org.joml.Vector3f;
@@ -41,7 +41,7 @@ public class UnbakedGeometryHelper {
 
 	/**
 	 * Explanation:
-	 * This takes anything that looks like a valid resourcepack texture location, and tries to extract a resourcelocation out of it.
+	 * This takes anything that looks like a valid resourcepack texture location, and tries to extract a Identifier out of it.
 	 *  1. it will ignore anything up to and including an /assets/ folder,
 	 *  2. it will take the next path component as a namespace,
 	 *  3. it will match but skip the /textures/ part of the path,
@@ -57,7 +57,7 @@ public class UnbakedGeometryHelper {
 			Pattern.compile("(?:.*[\\\\/]assets[\\\\/](?<namespace>[a-z_-]+)[\\\\/]textures[\\\\/])?(?<path>[a-z_\\\\/-]+)\\.png");
 
 	/**
-	 * Resolves a material that may have been defined with a filesystem path instead of a proper {@link ResourceLocation}.
+	 * Resolves a material that may have been defined with a filesystem path instead of a proper {@link Identifier}.
 	 * <p>
 	 * The target atlas will always be {@link TextureAtlas#LOCATION_BLOCKS}.
 	 */
@@ -67,7 +67,7 @@ public class UnbakedGeometryHelper {
 		if (tex.startsWith("#") && owner != null)
 			return owner.getMaterial(tex);
 
-		// Attempt to convert a common (windows/linux/mac) filesystem path to a ResourceLocation.
+		// Attempt to convert a common (windows/linux/mac) filesystem path to a Identifier.
 		// This makes no promises, if it doesn't work, too bad, fix your mtl file.
 		Matcher match = FILESYSTEM_PATH_TO_RESLOC.matcher(tex);
 		if (match.matches()) {
@@ -76,13 +76,13 @@ public class UnbakedGeometryHelper {
 			tex = namespace != null ? namespace + ":" + path : path;
 		}
 
-		return new Material(TextureAtlas.LOCATION_BLOCKS, ResourceLocation.parse(tex));
+		return new Material(TextureAtlas.LOCATION_BLOCKS, Identifier.parse(tex));
 	}
 
 	/**
 	 * Turns a single {@link BlockElementFace} into a {@link BakedQuad}.
 	 */
-	public static BakedQuad bakeElementFace(BlockElement element, BlockElementFace face, TextureAtlasSprite sprite, Direction direction, ModelState state, ResourceLocation modelLocation) {
+	public static BakedQuad bakeElementFace(BlockElement element, BlockElementFace face, TextureAtlasSprite sprite, Direction direction, ModelState state, Identifier modelLocation) {
 		return FACE_BAKERY.bakeQuad(element.from, element.to, face, sprite, direction, state, element.rotation, element.shade);
 	}
 
@@ -105,7 +105,7 @@ public class UnbakedGeometryHelper {
 	public static void bakeElements(List<BakedQuad> quads, List<BlockElement> elements, Function<Material, TextureAtlasSprite> spriteGetter, ModelState modelState) {
 		for (BlockElement element : elements) {
 			element.faces.forEach((side, face) -> {
-				var sprite = spriteGetter.apply(new Material(TextureAtlas.LOCATION_BLOCKS, ResourceLocation.parse(face.texture())));
+				var sprite = spriteGetter.apply(new Material(TextureAtlas.LOCATION_BLOCKS, Identifier.parse(face.texture())));
 				quads.add(BlockModel.FACE_BAKERY.bakeQuad(element.from, element.to, face, sprite, side, modelState, element.rotation, element.shade));
 			});
 		}

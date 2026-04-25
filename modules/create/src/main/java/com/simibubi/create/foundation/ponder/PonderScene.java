@@ -45,13 +45,13 @@ import it.unimi.dsi.fastutil.ints.IntList;
 import net.fabricmc.fabric.api.block.BlockPickInteractionAware;
 import net.minecraft.client.Camera;
 import net.minecraft.client.Minecraft;
-import net.minecraft.client.gui.GuiGraphics;
-import net.minecraft.client.renderer.RenderType;
+import net.minecraft.client.gui.GuiGraphicsExtractor;
+import net.minecraft.client.renderer.rendertype.RenderType;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
 import net.minecraft.core.Direction.Axis;
 import net.minecraft.core.Vec3i;
-import net.minecraft.resources.ResourceLocation;
+import net.minecraft.resources.Identifier;
 import net.minecraft.world.entity.Entity;
 import net.minecraft.world.entity.decoration.ArmorStand;
 import net.minecraft.world.item.ItemStack;
@@ -68,7 +68,7 @@ public class PonderScene {
 	private boolean finished;
 //	private int sceneIndex;
 	private int textIndex;
-	ResourceLocation sceneId;
+	Identifier sceneId;
 
 	private IntList keyframeTimes;
 
@@ -80,7 +80,7 @@ public class PonderScene {
 
 	private PonderWorld world;
 	private String namespace;
-	private ResourceLocation component;
+	private Identifier component;
 	private SceneTransform transform;
 	private SceneCamera camera;
 	private Outliner outliner;
@@ -103,7 +103,7 @@ public class PonderScene {
 	private int totalTime;
 	private int currentTime;
 
-	public PonderScene(PonderWorld world, String namespace, ResourceLocation component, Collection<PonderTag> tags) {
+	public PonderScene(PonderWorld world, String namespace, Identifier component, Collection<PonderTag> tags) {
 		if (world != null)
 			world.scene = this;
 
@@ -431,7 +431,7 @@ public class PonderScene {
 		return tags;
 	}
 
-	public ResourceLocation getComponent() {
+	public Identifier getComponent() {
 		return component;
 	}
 
@@ -443,7 +443,7 @@ public class PonderScene {
 		return world == null ? new BoundingBox(BlockPos.ZERO) : world.getBounds();
 	}
 
-	public ResourceLocation getId() {
+	public Identifier getId() {
 		return sceneId;
 	}
 

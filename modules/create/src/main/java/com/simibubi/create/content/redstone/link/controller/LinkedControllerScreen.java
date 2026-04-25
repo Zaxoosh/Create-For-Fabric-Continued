@@ -20,7 +20,7 @@ import io.github.fabricators_of_create.porting_lib_ufo.mixin.accessors.common.ac
 import io.github.fabricators_of_create.porting_lib_ufo.util.ItemStackUtil;
 import io.github.fabricators_of_create.porting_lib_ufo.util.PlayerEntityHelper;
 import net.minecraft.ChatFormatting;
-import net.minecraft.client.gui.GuiGraphics;
+import net.minecraft.client.gui.GuiGraphicsExtractor;
 import net.minecraft.client.renderer.Rect2i;
 import net.minecraft.network.chat.Component;
 import net.minecraft.world.entity.player.Inventory;

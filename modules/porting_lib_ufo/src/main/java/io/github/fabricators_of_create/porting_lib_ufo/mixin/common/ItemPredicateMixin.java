@@ -8,7 +8,7 @@ import com.google.gson.JsonSyntaxException;
 import io.github.fabricators_of_create.porting_lib_ufo.util.ItemPredicateRegistry;
 import net.minecraft.advancements.critereon.ItemPredicate;
 
-import net.minecraft.resources.ResourceLocation;
+import net.minecraft.resources.Identifier;
 import net.minecraft.util.GsonHelper;
 
 import org.spongepowered.asm.mixin.Mixin;

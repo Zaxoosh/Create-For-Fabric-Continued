@@ -26,7 +26,7 @@ import net.minecraft.sounds.SoundEvents;
 import net.minecraft.sounds.SoundSource;
 import net.minecraft.world.InteractionHand;
 import net.minecraft.world.InteractionResult;
-import net.minecraft.world.ItemInteractionResult;
+import net.minecraft.world.InteractionResult;
 import net.minecraft.world.entity.Entity;
 import net.minecraft.world.entity.LivingEntity;
 import net.minecraft.world.entity.player.Player;
@@ -75,7 +75,7 @@ public class SailBlock extends WrenchableDirectionalBlock implements BlockPickIn
 	}
 	
 	@Override
-	protected ItemInteractionResult useItemOn(ItemStack heldItem, BlockState state, Level world, BlockPos pos,
+	protected InteractionResult useItemOn(ItemStack heldItem, BlockState state, Level world, BlockPos pos,
 			Player player, InteractionHand hand, BlockHitResult ray) {
 		
 		IPlacementHelper placementHelper = PlacementHelpers.get(placementHelperId);
@@ -83,7 +83,7 @@ public class SailBlock extends WrenchableDirectionalBlock implements BlockPickIn
 			if (placementHelper.matchesItem(heldItem)) {
 				placementHelper.getOffset(player, world, state, pos, ray)
 					.placeInWorld(world, (BlockItem) heldItem.getItem(), player, hand, ray);
-				return ItemInteractionResult.SUCCESS;
+				return InteractionResult.SUCCESS;
 			}
 		}
 
@@ -91,11 +91,11 @@ public class SailBlock extends WrenchableDirectionalBlock implements BlockPickIn
 			if (!world.isClientSide)
 				world.playSound(null, pos, SoundEvents.SHEEP_SHEAR, SoundSource.BLOCKS, 1.0f, 1.0f);
 				applyDye(state, world, pos, ray.getLocation(), null);
-			return ItemInteractionResult.SUCCESS;
+			return InteractionResult.SUCCESS;
 		}
 
 		if (frame)
-			return ItemInteractionResult.PASS_TO_DEFAULT_BLOCK_INTERACTION;
+			return InteractionResult.PASS_TO_DEFAULT_BLOCK_INTERACTION;
 
 		DyeColor color = TagUtil.getColorFromStack(heldItem);
 
@@ -103,10 +103,10 @@ public class SailBlock extends WrenchableDirectionalBlock implements BlockPickIn
 			if (!world.isClientSide)
 				world.playSound(null, pos, SoundEvents.DYE_USE, SoundSource.BLOCKS, 1.0f, 1.1f - world.random.nextFloat() * .2f);
 				applyDye(state, world, pos, ray.getLocation(), color);
-			return ItemInteractionResult.SUCCESS;
+			return InteractionResult.SUCCESS;
 		}
 
-		return ItemInteractionResult.PASS_TO_DEFAULT_BLOCK_INTERACTION;
+		return InteractionResult.PASS_TO_DEFAULT_BLOCK_INTERACTION;
 		
 	}
 

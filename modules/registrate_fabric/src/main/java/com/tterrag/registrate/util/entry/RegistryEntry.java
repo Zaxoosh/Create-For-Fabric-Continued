@@ -10,7 +10,7 @@ import com.tterrag.registrate.util.nullness.NonnullType;
 
 import net.minecraft.core.Registry;
 import net.minecraft.resources.ResourceKey;
-import net.minecraft.resources.ResourceLocation;
+import net.minecraft.resources.Identifier;
 
 import org.jetbrains.annotations.Nullable;
 
@@ -46,7 +46,7 @@ public class RegistryEntry<T> implements NonNullSupplier<T> {
         this.delegate = delegate;
     }
     
-    public ResourceLocation getId() {
+    public Identifier getId() {
 		return delegate.getId();
 	}
     

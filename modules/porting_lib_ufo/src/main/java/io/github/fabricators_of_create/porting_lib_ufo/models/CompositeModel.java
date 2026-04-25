@@ -30,10 +30,10 @@ import net.minecraft.client.resources.model.SimpleBakedModel;
 import net.minecraft.client.resources.model.UnbakedModel;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
-import net.minecraft.resources.ResourceLocation;
+import net.minecraft.resources.Identifier;
 import net.minecraft.util.RandomSource;
 import net.minecraft.world.item.ItemStack;
-import net.minecraft.world.level.BlockAndTintGetter;
+import net.minecraft.client.renderer.block.BlockAndTintGetter;
 import net.minecraft.world.level.block.state.BlockState;
 
 public class CompositeModel implements IUnbakedGeometry<CompositeModel> {
@@ -46,7 +46,7 @@ public class CompositeModel implements IUnbakedGeometry<CompositeModel> {
 	}
 
 	@Override
-	public BakedModel bake(BlockModel context, ModelBaker baker, Function<Material, TextureAtlasSprite> spriteGetter, ModelState modelState, ItemOverrides overrides, ResourceLocation modelLocation, boolean isGui3d) {
+	public BakedModel bake(BlockModel context, ModelBaker baker, Function<Material, TextureAtlasSprite> spriteGetter, ModelState modelState, ItemOverrides overrides, Identifier modelLocation, boolean isGui3d) {
 		Material particleLocation = context.getMaterial("particle");
 		TextureAtlasSprite particle = spriteGetter.apply(particleLocation);
 
@@ -79,7 +79,7 @@ public class CompositeModel implements IUnbakedGeometry<CompositeModel> {
 	}
 
 	@Override
-	public void resolveParents(Function<ResourceLocation, UnbakedModel> modelGetter, BlockModel context) {
+	public void resolveParents(Function<Identifier, UnbakedModel> modelGetter, BlockModel context) {
 		children.values().forEach(child -> child.resolveParents(modelGetter));
 	}
 

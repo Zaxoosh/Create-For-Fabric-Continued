@@ -22,7 +22,7 @@ import net.fabricmc.fabric.api.client.model.loading.v1.ModelLoadingPlugin;
 import net.fabricmc.fabric.api.client.model.loading.v1.ModelResolver;
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.resources.model.UnbakedModel;
-import net.minecraft.resources.ResourceLocation;
+import net.minecraft.resources.Identifier;
 import net.minecraft.server.packs.resources.Resource;
 import net.minecraft.server.packs.resources.ResourceManager;
 import net.minecraft.util.GsonHelper;
@@ -35,12 +35,12 @@ import net.minecraft.util.GsonHelper;
  * library} override.
  */
 public class ObjLoader implements ModelLoadingPlugin, IGeometryLoader<ObjModel> {
-	public static final ResourceLocation ID = PortingLib.id("obj");
+	public static final Identifier ID = PortingLib.id("obj");
 	public static final ObjLoader INSTANCE = new ObjLoader();
 	public static final String OBJ_MARKER = PortingLib.id("obj_marker").toString();
 
 	private final Map<ModelSettings, ObjModel> modelCache = Maps.newConcurrentMap();
-	private final Map<ResourceLocation, ObjMaterialLibrary> materialCache = Maps.newConcurrentMap();
+	private final Map<Identifier, ObjMaterialLibrary> materialCache = Maps.newConcurrentMap();
 
 	@Override
 	public void onInitializeModelLoader(Context ctx) {
@@ -55,7 +55,7 @@ public class ObjLoader implements ModelLoadingPlugin, IGeometryLoader<ObjModel> 
 	/**
 	 * models/misc is automatically scanned for OBJ models.
 	 */
-	private void findModels(Consumer<ResourceLocation> out) {
+	private void findModels(Consumer<Identifier> out) {
 		ResourceManager manager = getResourceManager();
 		manager.listResources("models/misc", id -> {
 			if (id.getPath().endsWith(".json")) {
@@ -69,7 +69,7 @@ public class ObjLoader implements ModelLoadingPlugin, IGeometryLoader<ObjModel> 
 		});
 	}
 
-	private JsonObject tryLoadModelJson(ResourceLocation id, Resource resource) {
+	private JsonObject tryLoadModelJson(Identifier id, Resource resource) {
 		try {
 			JsonObject json = JsonParser.parseReader(resource.openAsReader()).getAsJsonObject();
 			if (json.has(OBJ_MARKER)) {
@@ -83,7 +83,7 @@ public class ObjLoader implements ModelLoadingPlugin, IGeometryLoader<ObjModel> 
 
 	private Either<ModelSettings, RuntimeException> tryReadSettings(JsonObject json) {
 		try {
-			ResourceLocation objLocation = ResourceLocation.parse(GsonHelper.getAsString(json, "model"));
+			Identifier objLocation = Identifier.parse(GsonHelper.getAsString(json, "model"));
 			return Either.left(new ModelSettings(objLocation, GsonHelper.getAsBoolean(json, "automaticCulling", true),
 					GsonHelper.getAsBoolean(json, "shadeQuads", true), GsonHelper.getAsBoolean(json, "flipV", true),
 					GsonHelper.getAsBoolean(json, "emissiveAmbient", true),
@@ -104,7 +104,7 @@ public class ObjLoader implements ModelLoadingPlugin, IGeometryLoader<ObjModel> 
 	}
 
 	private ObjModel loadModel(ObjModel.ModelSettings settings) {
-		ResourceLocation id = settings.modelLocation();
+		Identifier id = settings.modelLocation();
 		Resource resource = getResourceManager().getResource(id)
 				.orElseThrow(() -> new NoSuchElementException(id.toString()));
 		return loadModel(resource, settings);
@@ -122,7 +122,7 @@ public class ObjLoader implements ModelLoadingPlugin, IGeometryLoader<ObjModel> 
 		});
 	}
 
-	public ObjMaterialLibrary loadMaterialLibrary(ResourceLocation materialLocation) {
+	public ObjMaterialLibrary loadMaterialLibrary(Identifier materialLocation) {
 		return materialCache.computeIfAbsent(materialLocation, location -> {
 			Resource resource = getResourceManager().getResource(location).orElseThrow();
 			try (ObjTokenizer rdr = new ObjTokenizer(resource.open())) {
@@ -143,7 +143,7 @@ public class ObjLoader implements ModelLoadingPlugin, IGeometryLoader<ObjModel> 
 		@Override
 		@Nullable
 		public UnbakedModel resolveModel(Context context) {
-			ResourceLocation id = context.id();
+			Identifier id = context.id();
 			var resourceManager = getResourceManager();
 			return resourceManager.getResource(id).map(resource -> {
 				JsonObject json = tryLoadModelJson(id, resource);
@@ -151,7 +151,7 @@ public class ObjLoader implements ModelLoadingPlugin, IGeometryLoader<ObjModel> 
 					return tryReadSettings(json).map(settings -> {
 						try {
 							return loadModel(resourceManager.getResourceOrThrow(
-									ResourceLocation.parse(GsonHelper.getAsString(json, "model"))), settings);
+									Identifier.parse(GsonHelper.getAsString(json, "model"))), settings);
 						} catch (FileNotFoundException e) {
 							throw new RuntimeException(e);
 						}

@@ -21,7 +21,7 @@ import net.minecraft.data.CachedOutput;
 import net.minecraft.data.DataGenerator;
 import net.minecraft.data.DataProvider;
 import net.minecraft.data.PackOutput;
-import net.minecraft.resources.ResourceLocation;
+import net.minecraft.resources.Identifier;
 import net.minecraft.world.item.crafting.Ingredient;
 import net.minecraft.world.level.ItemLike;
 
@@ -77,7 +77,7 @@ public abstract class ProcessingRecipeGen extends CreateRecipeProvider {
 			ItemLike itemLike = singleIngredient.get();
 			transform
 				.apply(new ProcessingRecipeBuilder<>(serializer.getFactory(),
-					ResourceLocation.fromNamespaceAndPath(namespace, RegisteredObjects.getKeyOrThrow(itemLike.asItem())
+					Identifier.fromNamespaceAndPath(namespace, RegisteredObjects.getKeyOrThrow(itemLike.asItem())
 						.getPath())).withItemIngredients(Ingredient.of(itemLike)))
 				.build(c);
 		};
@@ -94,7 +94,7 @@ public abstract class ProcessingRecipeGen extends CreateRecipeProvider {
 		return create(Create.ID, singleIngredient, transform);
 	}
 
-	protected <T extends ProcessingRecipe<?>> GeneratedRecipe createWithDeferredId(Supplier<ResourceLocation> name,
+	protected <T extends ProcessingRecipe<?>> GeneratedRecipe createWithDeferredId(Supplier<Identifier> name,
 		UnaryOperator<ProcessingRecipeBuilder<T>> transform) {
 		ProcessingRecipeSerializer<T> serializer = getSerializer();
 		GeneratedRecipe generatedRecipe =
@@ -108,7 +108,7 @@ public abstract class ProcessingRecipeGen extends CreateRecipeProvider {
 	 * Create a new processing recipe, with recipe definitions provided by the
 	 * function
 	 */
-	protected <T extends ProcessingRecipe<?>> GeneratedRecipe create(ResourceLocation name,
+	protected <T extends ProcessingRecipe<?>> GeneratedRecipe create(Identifier name,
 		UnaryOperator<ProcessingRecipeBuilder<T>> transform) {
 		return createWithDeferredId(() -> name, transform);
 	}
@@ -128,9 +128,9 @@ public abstract class ProcessingRecipeGen extends CreateRecipeProvider {
 		return getRecipeType().getSerializer();
 	}
 
-	protected Supplier<ResourceLocation> idWithSuffix(Supplier<ItemLike> item, String suffix) {
+	protected Supplier<Identifier> idWithSuffix(Supplier<ItemLike> item, String suffix) {
 		return () -> {
-			ResourceLocation registryName = RegisteredObjects.getKeyOrThrow(item.get()
+			Identifier registryName = RegisteredObjects.getKeyOrThrow(item.get()
 				.asItem());
 			return Create.asResource(registryName.getPath() + suffix);
 		};

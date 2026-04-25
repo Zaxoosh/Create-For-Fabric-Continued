@@ -15,7 +15,7 @@ import net.minecraft.advancements.critereon.ItemPredicate;
 import net.minecraft.core.Registry;
 import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.network.FriendlyByteBuf;
-import net.minecraft.resources.ResourceLocation;
+import net.minecraft.resources.Identifier;
 import net.minecraft.tags.TagKey;
 import net.minecraft.world.item.Item;
 import net.minecraft.world.item.ItemStack;
@@ -52,10 +52,10 @@ public final class DataIngredient extends Ingredient {
 
 	// @Delegate(excludes = Excludes.class)
 	private final Ingredient parent;
-	private final ResourceLocation id;
+	private final Identifier id;
 	private final Function<RegistrateRecipeProvider, Criterion<InventoryChangeTrigger.TriggerInstance>> criteriaFactory;
 
-	public ResourceLocation getId() {
+	public Identifier getId() {
 		return id;
 	}
 
@@ -75,7 +75,7 @@ public final class DataIngredient extends Ingredient {
 		this.criteriaFactory = prov -> RegistrateRecipeProvider.has(tag);
 	}
 
-	private DataIngredient(Ingredient parent, ResourceLocation id, ItemPredicate... predicates) {
+	private DataIngredient(Ingredient parent, Identifier id, ItemPredicate... predicates) {
 		super(Stream.empty());
 		super.values = parent.values;
 		this.parent = parent;
@@ -122,7 +122,7 @@ public final class DataIngredient extends Ingredient {
 		return new DataIngredient(parent, required);
 	}
 
-	public static DataIngredient ingredient(Ingredient parent, ResourceLocation id, ItemPredicate... criteria) {
+	public static DataIngredient ingredient(Ingredient parent, Identifier id, ItemPredicate... criteria) {
 		return new DataIngredient(parent, id, criteria);
 	}
 	

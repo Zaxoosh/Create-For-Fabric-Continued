@@ -16,7 +16,7 @@ import io.github.fabricators_of_create.porting_lib_ufo.mixin.accessors.common.ac
 import io.github.fabricators_of_create.porting_lib_ufo.mixin.common.ItemStackMixin;
 import net.minecraft.core.component.DataComponents;
 import net.minecraft.core.registries.BuiltInRegistries;
-import net.minecraft.resources.ResourceLocation;
+import net.minecraft.resources.Identifier;
 import net.minecraft.tags.ItemTags;
 import net.minecraft.world.item.BlockItem;
 import net.minecraft.world.item.Item;
@@ -64,9 +64,9 @@ public class LogStrippingFakeRecipes {
 	}
 
 	private static ManualApplicationRecipe create(Item fromItem, Item toItem, ItemStack axe) {
-		ResourceLocation rn = RegisteredObjects.getKeyOrThrow(toItem);
+		Identifier rn = RegisteredObjects.getKeyOrThrow(toItem);
 		return new ProcessingRecipeBuilder<>(ManualApplicationRecipe::new,
-			ResourceLocation.fromNamespaceAndPath(rn.getNamespace(), rn.getPath() + "_via_vanilla_stripping")).require(fromItem)
+			Identifier.fromNamespaceAndPath(rn.getNamespace(), rn.getPath() + "_via_vanilla_stripping")).require(fromItem)
 				.require(Ingredient.of(axe))
 				.output(toItem)
 				.build();

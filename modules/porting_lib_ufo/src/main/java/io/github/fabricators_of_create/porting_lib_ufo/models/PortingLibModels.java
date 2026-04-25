@@ -8,7 +8,7 @@ import io.github.fabricators_of_create.porting_lib_ufo.models.util.Transformatio
 import net.fabricmc.api.ClientModInitializer;
 import net.fabricmc.fabric.api.client.model.loading.v1.ModelLoadingPlugin;
 import net.minecraft.client.renderer.block.model.BlockModel;
-import net.minecraft.resources.ResourceLocation;
+import net.minecraft.resources.Identifier;
 
 public class PortingLibModels implements ClientModInitializer {
 	@Override
@@ -24,7 +24,7 @@ public class PortingLibModels implements ClientModInitializer {
 
 			loaders.put(PortingLib.id("fluid_container"), DynamicFluidContainerModel.Loader.INSTANCE);
 
-			loaders.put(ResourceLocation.fromNamespaceAndPath("forge", "bucket"), DynamicFluidContainerModel.Loader.INSTANCE_DEPRECATED);
+			loaders.put(Identifier.fromNamespaceAndPath("forge", "bucket"), DynamicFluidContainerModel.Loader.INSTANCE_DEPRECATED);
 		});
 		BlockModel.GSON = BlockModel.GSON.newBuilder()
 				.registerTypeAdapter(Transformation.class, new TransformationHelper.Deserializer())

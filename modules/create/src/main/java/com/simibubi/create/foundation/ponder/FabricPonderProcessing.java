@@ -22,7 +22,7 @@ import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.nbt.CompoundTag;
 import net.minecraft.nbt.NbtOps;
 import net.minecraft.nbt.Tag;
-import net.minecraft.resources.ResourceLocation;
+import net.minecraft.resources.Identifier;
 import net.minecraft.world.level.LevelReader;
 import net.minecraft.world.level.levelgen.structure.templatesystem.StructurePlaceSettings;
 import net.minecraft.world.level.levelgen.structure.templatesystem.StructureProcessor;
@@ -34,7 +34,7 @@ import net.minecraft.world.level.levelgen.structure.templatesystem.StructureTemp
  * Processing for Ponder schematics to allow using the same ones on Forge and Fabric.
  */
 public class FabricPonderProcessing {
-	public static final MapCodec<Processor> PROCESSOR_CODEC = ResourceLocation.CODEC
+	public static final MapCodec<Processor> PROCESSOR_CODEC = Identifier.CODEC
 			.fieldOf("structureId")
 			.xmap(Processor::new, processor -> processor.structureId);
 
@@ -68,7 +68,7 @@ public class FabricPonderProcessing {
 		return predicate;
 	}
 
-	public static StructurePlaceSettings makePlaceSettings(ResourceLocation structureId) {
+	public static StructurePlaceSettings makePlaceSettings(Identifier structureId) {
 		return new StructurePlaceSettings().addProcessor(new Processor(structureId));
 	}
 
@@ -83,13 +83,13 @@ public class FabricPonderProcessing {
 
 	@FunctionalInterface
 	public interface ProcessingPredicate {
-		boolean shouldApplyProcess(ResourceLocation schematicId, Process process);
+		boolean shouldApplyProcess(Identifier schematicId, Process process);
 	}
 
 	public static class Processor extends StructureProcessor {
-		public final ResourceLocation structureId;
+		public final Identifier structureId;
 
-		public Processor(ResourceLocation structureId) {
+		public Processor(Identifier structureId) {
 			this.structureId = structureId;
 		}
 

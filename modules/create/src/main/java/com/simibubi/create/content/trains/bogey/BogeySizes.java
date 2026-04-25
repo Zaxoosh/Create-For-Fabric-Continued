@@ -9,7 +9,7 @@ import java.util.stream.Collectors;
 
 import com.simibubi.create.Create;
 
-import net.minecraft.resources.ResourceLocation;
+import net.minecraft.resources.Identifier;
 
 public class BogeySizes {
 	private static final Collection<BogeySize> BOGEY_SIZES = new HashSet<>();
@@ -22,11 +22,11 @@ public class BogeySizes {
 	}
 
 	public static BogeySize addSize(String modId, String name, float size) {
-		ResourceLocation location = ResourceLocation.fromNamespaceAndPath(modId, name);
+		Identifier location = Identifier.fromNamespaceAndPath(modId, name);
 		return addSize(location, size);
 	}
 
-	public static BogeySize addSize(ResourceLocation location, float size) {
+	public static BogeySize addSize(Identifier location, float size) {
 		BogeySize customSize = new BogeySize(location, size);
 		BOGEY_SIZES.add(customSize);
 		return customSize;
@@ -46,9 +46,9 @@ public class BogeySizes {
 		return BOGEY_SIZES.size();
 	}
 
-	public record BogeySize(ResourceLocation location, float wheelRadius) {
+	public record BogeySize(Identifier location, float wheelRadius) {
 		public BogeySize(String modId, String name, float wheelRadius) {
-			this(ResourceLocation.fromNamespaceAndPath(modId, name), wheelRadius);
+			this(Identifier.fromNamespaceAndPath(modId, name), wheelRadius);
 		}
 
 		public BogeySize increment() {

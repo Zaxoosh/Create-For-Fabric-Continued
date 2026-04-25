@@ -6,7 +6,7 @@ import com.jozufozu.flywheel.core.source.SourceFile;
 import com.mojang.serialization.Codec;
 import com.mojang.serialization.codecs.RecordCodecBuilder;
 
-import net.minecraft.resources.ResourceLocation;
+import net.minecraft.resources.Identifier;
 
 /**
  * An object describing a shader program that can be loaded by flywheel.
@@ -24,32 +24,32 @@ import net.minecraft.resources.ResourceLocation;
 public class ProgramSpec {
 
 	public static final Codec<ProgramSpec> CODEC = RecordCodecBuilder.create(instance -> instance.group(
-			ResourceLocation.CODEC.fieldOf("vertex")
+			Identifier.CODEC.fieldOf("vertex")
 					.forGetter(ProgramSpec::getSourceLoc),
-				ResourceLocation.CODEC.fieldOf("fragment")
+				Identifier.CODEC.fieldOf("fragment")
 					.forGetter(ProgramSpec::getFragmentLoc))
 			.apply(instance, ProgramSpec::new));
 
-	public ResourceLocation name;
+	public Identifier name;
 	public final FileResolution vertex;
 	public final FileResolution fragment;
 
-	public ProgramSpec(ResourceLocation vertex, ResourceLocation fragment) {
+	public ProgramSpec(Identifier vertex, Identifier fragment) {
 		this.vertex = Resolver.INSTANCE.get(vertex);
 		this.fragment = Resolver.INSTANCE.get(fragment);
 	}
 
-	public void setName(ResourceLocation name) {
+	public void setName(Identifier name) {
 		this.name = name;
 		this.vertex.addSpec(name);
 		this.fragment.addSpec(name);
 	}
 
-	public ResourceLocation getSourceLoc() {
+	public Identifier getSourceLoc() {
 		return vertex.getFileLoc();
 	}
 
-	public ResourceLocation getFragmentLoc() {
+	public Identifier getFragmentLoc() {
 		return fragment.getFileLoc();
 	}
 

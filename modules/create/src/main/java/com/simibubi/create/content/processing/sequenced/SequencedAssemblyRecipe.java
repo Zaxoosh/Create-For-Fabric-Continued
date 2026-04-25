@@ -27,7 +27,7 @@ import net.minecraft.core.HolderLookup.Provider;
 import net.minecraft.core.NonNullList;
 import net.minecraft.nbt.CompoundTag;
 import net.minecraft.network.chat.Component;
-import net.minecraft.resources.ResourceLocation;
+import net.minecraft.resources.Identifier;
 import net.minecraft.world.Container;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.crafting.Ingredient;
@@ -41,7 +41,7 @@ import net.minecraft.world.level.Level;
 
 public class SequencedAssemblyRecipe implements Recipe<RecipeInput> {
 
-	protected ResourceLocation id;
+	protected Identifier id;
 	protected SequencedAssemblyRecipeSerializer serializer;
 
 	protected Ingredient ingredient;
@@ -52,7 +52,7 @@ public class SequencedAssemblyRecipe implements Recipe<RecipeInput> {
 
 	public final List<ProcessingOutput> resultPool;
 
-	public SequencedAssemblyRecipe(ResourceLocation recipeId, SequencedAssemblyRecipeSerializer serializer) {
+	public SequencedAssemblyRecipe(Identifier recipeId, SequencedAssemblyRecipeSerializer serializer) {
 		this.id = recipeId;
 		this.serializer = serializer;
 		sequence = new ArrayList<>();
@@ -237,9 +237,9 @@ public class SequencedAssemblyRecipe implements Recipe<RecipeInput> {
 			return;
 		CompoundTag compound = stack.get(AllDataComponents.SEQUENCED_ASSEMBLY)
 			.getCompound("SequencedAssembly");
-		ResourceLocation resourceLocation = ResourceLocation.parse(compound.getString("id"));
+		Identifier Identifier = Identifier.parse(compound.getString("id"));
 		Optional<RecipeHolder<?>> optionalRecipe = Minecraft.getInstance().level.getRecipeManager()
-			.byKey(resourceLocation);
+			.byKey(Identifier);
 		if (!optionalRecipe.isPresent())
 			return;
 		Recipe<?> recipe = optionalRecipe.get().value();

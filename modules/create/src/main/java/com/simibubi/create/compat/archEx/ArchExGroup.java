@@ -14,7 +14,7 @@ import com.simibubi.create.content.decoration.palettes.PaletteBlockPattern;
 import com.simibubi.create.foundation.utility.Lang;
 
 import net.minecraft.core.registries.BuiltInRegistries;
-import net.minecraft.resources.ResourceLocation;
+import net.minecraft.resources.Identifier;
 import net.minecraft.world.level.block.Block;
 import net.minecraft.world.level.block.Blocks;
 import net.minecraft.world.level.material.MapColor;
@@ -28,7 +28,7 @@ public record ArchExGroup(String name, Block base, Textures textures, Recipes re
 	public JsonObject toJson() {
 		JsonObject json = new JsonObject();
 		json.addProperty("name", name);
-		ResourceLocation blockId = BuiltInRegistries.BLOCK.getKey(base);
+		Identifier blockId = BuiltInRegistries.BLOCK.getKey(base);
 		json.addProperty("base_block", blockId.toString());
 		json.addProperty("textures", textures.typeOrId());
 		json.addProperty("recipes", recipes.name);
@@ -57,7 +57,7 @@ public record ArchExGroup(String name, Block base, Textures textures, Recipes re
 			if (baseBlock == Blocks.AIR)
 				throw new IllegalStateException("Unknown block: " + baseBlockName);
 
-			ResourceLocation texture = PaletteBlockPattern.toLocation(variant, pattern.getTexture(0));
+			Identifier texture = PaletteBlockPattern.toLocation(variant, pattern.getTexture(0));
 			MapColor color = baseBlock.defaultMapColor();
 
 			return this.named(baseBlockName)

@@ -16,7 +16,7 @@ import net.minecraft.core.Direction;
 import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.core.registries.Registries;
 import net.minecraft.resources.ResourceKey;
-import net.minecraft.resources.ResourceLocation;
+import net.minecraft.resources.Identifier;
 import net.minecraft.server.MinecraftServer;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.world.level.Level;
@@ -38,7 +38,7 @@ public class AllPortalTracks {
 	private static final AttachedRegistry<Block, PortalTrackProvider> PORTAL_BEHAVIOURS =
 		new AttachedRegistry<>(BuiltInRegistries.BLOCK);
 
-	public static void registerIntegration(ResourceLocation block, PortalTrackProvider provider) {
+	public static void registerIntegration(Identifier block, PortalTrackProvider provider) {
 		PORTAL_BEHAVIOURS.register(block, provider);
 	}
 
@@ -62,7 +62,7 @@ public class AllPortalTracks {
 	public static void registerDefaults() {
 		registerIntegration(Blocks.NETHER_PORTAL, AllPortalTracks::nether);
 		if (Mods.AETHER.isLoaded())
-			registerIntegration(ResourceLocation.fromNamespaceAndPath("aether", "aether_portal"), AllPortalTracks::aether);
+			registerIntegration(Identifier.fromNamespaceAndPath("aether", "aether_portal"), AllPortalTracks::aether);
 	}
 
 	private static Pair<ServerLevel, BlockFace> nether(Pair<ServerLevel, BlockFace> inbound) {
@@ -71,7 +71,7 @@ public class AllPortalTracks {
 
 	private static Pair<ServerLevel, BlockFace> aether(Pair<ServerLevel, BlockFace> inbound) {
 		ResourceKey<Level> aetherLevelKey =
-			ResourceKey.create(Registries.DIMENSION, ResourceLocation.fromNamespaceAndPath("aether", "the_aether"));
+			ResourceKey.create(Registries.DIMENSION, Identifier.fromNamespaceAndPath("aether", "the_aether"));
 		return standardPortalProvider(inbound, Level.OVERWORLD, aetherLevelKey, level -> {
 			try {
 				return (ITeleporter) Class.forName("com.aetherteam.aether.block.portal.AetherPortalForcer")

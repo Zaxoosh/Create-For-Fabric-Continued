@@ -32,7 +32,7 @@ import net.minecraft.util.Mth;
 import net.minecraft.util.StringRepresentable;
 import net.minecraft.world.InteractionHand;
 import net.minecraft.world.InteractionResult;
-import net.minecraft.world.ItemInteractionResult;
+import net.minecraft.world.InteractionResult;
 import net.minecraft.world.entity.Entity;
 import net.minecraft.world.entity.LivingEntity;
 import net.minecraft.world.entity.player.Player;
@@ -158,26 +158,26 @@ public class FluidTankBlock extends Block implements IWrenchable, IBE<FluidTankB
 	}
 	
 	@Override
-	protected ItemInteractionResult useItemOn(ItemStack stack, BlockState state, Level world, BlockPos pos,
+	protected InteractionResult useItemOn(ItemStack stack, BlockState state, Level world, BlockPos pos,
 			Player player, InteractionHand hand, BlockHitResult ray) {
 		
 		ItemStack heldItem = player.getItemInHand(hand);
 		boolean onClient = world.isClientSide;
 
 		if (heldItem.isEmpty())
-			return ItemInteractionResult.PASS_TO_DEFAULT_BLOCK_INTERACTION;
+			return InteractionResult.PASS_TO_DEFAULT_BLOCK_INTERACTION;
 		if (!player.isCreative() && !creative)
-			return ItemInteractionResult.SKIP_DEFAULT_BLOCK_INTERACTION;
+			return InteractionResult.SKIP_DEFAULT_BLOCK_INTERACTION;
 
 		FluidExchange exchange = null;
 		FluidTankBlockEntity be = ConnectivityHandler.partAt(getBlockEntityType(), world, pos);
 		if (be == null)
-			return ItemInteractionResult.FAIL;
+			return InteractionResult.FAIL;
 
 		Direction direction = ray.getDirection();
 		Storage<FluidVariant> fluidTank = be.getFluidStorage(direction);
 		if (fluidTank == null)
-			return ItemInteractionResult.SKIP_DEFAULT_BLOCK_INTERACTION;
+			return InteractionResult.SKIP_DEFAULT_BLOCK_INTERACTION;
 
 		FluidStack prevFluidInTank = TransferUtil.firstCopyOrEmpty(fluidTank);
 
@@ -189,8 +189,8 @@ public class FluidTankBlock extends Block implements IWrenchable, IBE<FluidTankB
 		if (exchange == null) {
 			if (GenericItemEmptying.canItemBeEmptied(world, heldItem)
 					|| GenericItemFilling.canItemBeFilled(world, heldItem))
-				return ItemInteractionResult.SUCCESS;
-			return ItemInteractionResult.SKIP_DEFAULT_BLOCK_INTERACTION;
+				return InteractionResult.SUCCESS;
+			return InteractionResult.SKIP_DEFAULT_BLOCK_INTERACTION;
 		}
 
 		SoundEvent soundevent = null;
@@ -247,7 +247,7 @@ public class FluidTankBlock extends Block implements IWrenchable, IBE<FluidTankB
 						Vec3 motion = player.position().subtract(vec).scale(1 / 20f);
 						vec = vec.add(motion);
 						world.addParticle(blockParticleData, vec.x, vec.y, vec.z, motion.x, motion.y, motion.z);
-						return ItemInteractionResult.SUCCESS;
+						return InteractionResult.SUCCESS;
 					}
 
 					controllerBE.sendDataImmediately();
@@ -256,7 +256,7 @@ public class FluidTankBlock extends Block implements IWrenchable, IBE<FluidTankB
 			}
 		}
 
-		return ItemInteractionResult.SUCCESS;
+		return InteractionResult.SUCCESS;
 		
 	}
 	

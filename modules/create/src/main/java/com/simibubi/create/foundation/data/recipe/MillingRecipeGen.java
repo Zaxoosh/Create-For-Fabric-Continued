@@ -13,7 +13,7 @@ import net.fabricmc.fabric.api.resource.conditions.v1.ResourceConditions;
 import net.minecraft.core.HolderLookup;
 import net.minecraft.core.Registry;
 import net.minecraft.core.registries.Registries;
-import net.minecraft.resources.ResourceLocation;
+import net.minecraft.resources.Identifier;
 import net.minecraft.tags.ItemTags;
 import net.minecraft.tags.TagKey;
 import net.minecraft.world.item.Item;
@@ -198,7 +198,7 @@ public class MillingRecipeGen extends ProcessingRecipeGen {
 
 	protected GeneratedRecipe metalOre(String name, ItemEntry<? extends Item> crushed, int duration) {
 		return create(name + "_ore", b -> b.duration(duration)
-			.withCondition(ResourceConditions.not(ResourceConditions.tagsPopulated(TagKey.create(Registries.ITEM, ResourceLocation.fromNamespaceAndPath("c", name + "_ores")))))
+			.withCondition(ResourceConditions.not(ResourceConditions.tagsPopulated(TagKey.create(Registries.ITEM, Identifier.fromNamespaceAndPath("c", name + "_ores")))))
 			.require(AllTags.forgeItemTag(name + "_ores"))
 			.output(crushed.get()));
 	}

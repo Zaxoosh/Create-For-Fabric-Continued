@@ -45,7 +45,7 @@ public abstract class MultiPlayerGameModeMixin {
 	@Final
 	private Minecraft minecraft;
 
-	@ModifyReceiver(method = "performUseItemOn", at = @At(value = "INVOKE", target = "Lnet/minecraft/world/level/block/state/BlockState;useItemOn(Lnet/minecraft/world/item/ItemStack;Lnet/minecraft/world/level/Level;Lnet/minecraft/world/entity/player/Player;Lnet/minecraft/world/InteractionHand;Lnet/minecraft/world/phys/BlockHitResult;)Lnet/minecraft/world/ItemInteractionResult;"))
+	@ModifyReceiver(method = "performUseItemOn", at = @At(value = "INVOKE", target = "Lnet/minecraft/world/level/block/state/BlockState;useItemOn(Lnet/minecraft/world/item/ItemStack;Lnet/minecraft/world/level/Level;Lnet/minecraft/world/entity/player/Player;Lnet/minecraft/world/InteractionHand;Lnet/minecraft/world/phys/BlockHitResult;)Lnet/minecraft/world/InteractionResult;"))
 	public BlockState port_lib$bypassBlockUse(BlockState result, ItemStack istack, Level level, Player player, InteractionHand hand, BlockHitResult blockHitResult) {
 		Item held = player.getItemInHand(hand).getItem();
 		if (held instanceof BlockUseBypassingItem bypassing) {

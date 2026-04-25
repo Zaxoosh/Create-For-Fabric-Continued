@@ -1,6 +1,6 @@
 package com.jozufozu.flywheel.backend.instancing;
 
-import net.minecraft.client.renderer.RenderType;
+import net.minecraft.client.renderer.rendertype.RenderType;
 
 /**
  * Duck interface to make RenderType store a DrawBuffer.

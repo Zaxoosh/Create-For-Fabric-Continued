@@ -9,7 +9,7 @@ import com.jozufozu.flywheel.backend.Backend;
 import com.jozufozu.flywheel.core.source.error.ErrorBuilder;
 import com.jozufozu.flywheel.core.source.error.ErrorReporter;
 
-import net.minecraft.resources.ResourceLocation;
+import net.minecraft.resources.Identifier;
 
 public class FileIndexImpl implements FileIndex {
 	public final List<SourceFile> files = new ArrayList<>();
@@ -37,7 +37,7 @@ public class FileIndexImpl implements FileIndex {
 	}
 
 
-	public void printShaderInfoLog(String source, String log, ResourceLocation name) {
+	public void printShaderInfoLog(String source, String log, Identifier name) {
 		List<String> lines = log.lines()
 				.toList();
 

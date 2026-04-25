@@ -6,7 +6,7 @@ import com.simibubi.create.foundation.networking.BlockEntityConfigurationPacket;
 import net.minecraft.core.BlockPos;
 import net.minecraft.nbt.CompoundTag;
 import net.minecraft.network.RegistryFriendlyByteBuf;
-import net.minecraft.resources.ResourceLocation;
+import net.minecraft.resources.Identifier;
 
 public class DisplayLinkConfigurationPacket extends BlockEntityConfigurationPacket<DisplayLinkBlockEntity> {
 
@@ -44,7 +44,7 @@ public class DisplayLinkConfigurationPacket extends BlockEntityConfigurationPack
 			return;
 		}
 
-		ResourceLocation id = ResourceLocation.parse(configData.getString("Id"));
+		Identifier id = Identifier.parse(configData.getString("Id"));
 		DisplaySource source = AllDisplayBehaviours.getSource(id);
 		if (source == null) {
 			be.notifyUpdate();

@@ -8,7 +8,7 @@ import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.core.registries.Registries;
 import net.minecraft.nbt.CompoundTag;
 import net.minecraft.nbt.ListTag;
-import net.minecraft.resources.ResourceLocation;
+import net.minecraft.resources.Identifier;
 import net.minecraft.world.entity.Entity;
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.item.EnchantedBookItem;
@@ -75,14 +75,14 @@ public interface ItemExtensions {
 	@Nullable
 	default String getCreatorModId(ItemStack itemStack) {
 		Item item = itemStack.getItem();
-		ResourceLocation registryName = BuiltInRegistries.ITEM.getKey(item);
+		Identifier registryName = BuiltInRegistries.ITEM.getKey(item);
 		String modId = registryName == null ? null : registryName.getNamespace();
 		if ("minecraft".equals(modId)) {
 			if (item instanceof EnchantedBookItem) {
 				ItemEnchantments enchs = itemStack.get(DataComponents.STORED_ENCHANTMENTS);
 				if(enchs.size() == 1) {
 					Holder<Enchantment> holder = enchs.keySet().iterator().next();
-					ResourceLocation key = ResourceLocation.tryParse(holder.getRegisteredName());
+					Identifier key = Identifier.tryParse(holder.getRegisteredName());
 					if(holder != null && PortingLibBase.getRegistryAccess().lookup(Registries.ENCHANTMENT).get().getOrThrow(holder.unwrapKey().get()) != null) {
 						return key.getNamespace();
 					}
@@ -90,14 +90,14 @@ public interface ItemExtensions {
 			} else if (item instanceof PotionItem || item instanceof TippedArrowItem) {
 				PotionContents cont = itemStack.get(DataComponents.POTION_CONTENTS);
 				Potion potionType = cont.potion().get().value();
-				ResourceLocation resourceLocation = BuiltInRegistries.POTION.getKey(potionType);
-				if (resourceLocation != null) {
-					return resourceLocation.getNamespace();
+				Identifier Identifier = BuiltInRegistries.POTION.getKey(potionType);
+				if (Identifier != null) {
+					return Identifier.getNamespace();
 				}
 			} else if (item instanceof SpawnEggItem) {
-				ResourceLocation resourceLocation = BuiltInRegistries.ENTITY_TYPE.getKey(((SpawnEggItem) item).getType(null));
-				if (resourceLocation != null) {
-					return resourceLocation.getNamespace();
+				Identifier Identifier = BuiltInRegistries.ENTITY_TYPE.getKey(((SpawnEggItem) item).getType(null));
+				if (Identifier != null) {
+					return Identifier.getNamespace();
 				}
 			}
 		}

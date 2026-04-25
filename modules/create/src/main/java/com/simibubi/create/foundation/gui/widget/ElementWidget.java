@@ -8,7 +8,7 @@ import com.simibubi.create.foundation.gui.element.RenderElement;
 import com.simibubi.create.foundation.gui.element.ScreenElement;
 import com.simibubi.create.foundation.utility.animation.LerpedFloat;
 
-import net.minecraft.client.gui.GuiGraphics;
+import net.minecraft.client.gui.GuiGraphicsExtractor;
 
 public class ElementWidget extends AbstractSimiWidget {
 

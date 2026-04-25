@@ -19,7 +19,7 @@ import net.fabricmc.fabric.impl.datagen.FabricDataGenHelper;
 import net.minecraft.advancements.Advancement.Builder;
 import net.minecraft.advancements.AdvancementHolder;
 import net.minecraft.data.recipes.RecipeOutput;
-import net.minecraft.resources.ResourceLocation;
+import net.minecraft.resources.Identifier;
 import net.minecraft.tags.TagKey;
 import net.minecraft.world.item.Item;
 import net.minecraft.world.item.ItemStack;
@@ -33,7 +33,7 @@ public class SequencedAssemblyRecipeBuilder {
 	private SequencedAssemblyRecipe recipe;
 	protected List<ResourceCondition> recipeConditions;
 
-	public SequencedAssemblyRecipeBuilder(ResourceLocation id) {
+	public SequencedAssemblyRecipeBuilder(Identifier id) {
 		recipeConditions = new ArrayList<>();
 		this.recipe = new SequencedAssemblyRecipe(id,
 			AllRecipeTypes.SEQUENCED_ASSEMBLY.getSerializer());
@@ -42,7 +42,7 @@ public class SequencedAssemblyRecipeBuilder {
 	public <T extends ProcessingRecipe<?>> SequencedAssemblyRecipeBuilder addStep(ProcessingRecipeFactory<T> factory,
 		UnaryOperator<ProcessingRecipeBuilder<T>> builder) {
 		ProcessingRecipeBuilder<T> recipeBuilder =
-			new ProcessingRecipeBuilder<>(factory, ResourceLocation.parse("dummy"));
+			new ProcessingRecipeBuilder<>(factory, Identifier.parse("dummy"));
 		Item placeHolder = recipe.getTransitionalItem()
 			.getItem();
 		recipe.getSequence()
@@ -97,7 +97,7 @@ public class SequencedAssemblyRecipeBuilder {
 		RecipeOutput consumer2 = new RecipeOutput() {
 
 			@Override
-			public void accept(ResourceLocation var1, Recipe<?> var2, AdvancementHolder var3) {
+			public void accept(Identifier var1, Recipe<?> var2, AdvancementHolder var3) {
 				if(conds.length != 0)
 					FabricDataGenHelper.addConditions(var2, conds);
 				consumer.accept(var1, var2, var3);
@@ -110,7 +110,7 @@ public class SequencedAssemblyRecipeBuilder {
 			
 		};
 		
-		ResourceLocation id = ResourceLocation.fromNamespaceAndPath(recipe.id.getNamespace(),
+		Identifier id = Identifier.fromNamespaceAndPath(recipe.id.getNamespace(),
 				AllRecipeTypes.SEQUENCED_ASSEMBLY.getId().getPath() + "/" + recipe.id.getPath());
 		consumer2.accept(id, build(), null);
 	}
@@ -119,13 +119,13 @@ public class SequencedAssemblyRecipeBuilder {
 
 		private SequencedAssemblyRecipe recipe;
 		private List<ResourceConditions> recipeConditions;
-		private ResourceLocation id = ResourceLocation.parse("fukfukDataGenResult");
+		private Identifier id = Identifier.parse("fukfukDataGenResult");
 		private SequencedAssemblyRecipeSerializer serializer;
 
 		public DataGenResult(SequencedAssemblyRecipe recipe, List<ResourceConditions> recipeConditions) {
 			this.recipeConditions = recipeConditions;
 			this.recipe = recipe;
-			//this.id = ResourceLocation.fromNamespaceAndPath(recipe.getId().getNamespace(),
+			//this.id = Identifier.fromNamespaceAndPath(recipe.getId().getNamespace(),
 					//AllRecipeTypes.SEQUENCED_ASSEMBLY.getId().getPath() + "/" + recipe.getId().getPath());
 			this.serializer = (SequencedAssemblyRecipeSerializer) recipe.getSerializer();
 		}
@@ -142,7 +142,7 @@ public class SequencedAssemblyRecipeBuilder {
 		}
 
 		@Override
-		public ResourceLocation getId() {
+		public Identifier getId() {
 			return id;
 		}
 
@@ -157,12 +157,12 @@ public class SequencedAssemblyRecipeBuilder {
 		}
 
 		@Override
-		public ResourceLocation getAdvancementId() {
+		public Identifier getAdvancementId() {
 			return null;
 		}*/
 
 		@Override
-		public void accept(ResourceLocation var1, Recipe<?> var2, AdvancementHolder var3) {
+		public void accept(Identifier var1, Recipe<?> var2, AdvancementHolder var3) {
 			// TODO Auto-generated method stub
 			
 		}

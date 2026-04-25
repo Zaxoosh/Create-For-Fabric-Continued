@@ -17,7 +17,7 @@ import com.simibubi.create.foundation.utility.Lang;
 import net.fabricmc.api.EnvType;
 import net.fabricmc.api.Environment;
 import net.minecraft.network.chat.Component;
-import net.minecraft.resources.ResourceLocation;
+import net.minecraft.resources.Identifier;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.crafting.Ingredient;
 import net.minecraft.world.item.crafting.Recipe;
@@ -35,7 +35,7 @@ public class DeployerApplicationRecipe extends ItemApplicationRecipe implements 
 	}
 
 	public static DeployerApplicationRecipe convert(Recipe<?> sandpaperRecipe) {
-		ResourceLocation resloc = ResourceLocation.parse("huetausingdeployer");
+		Identifier resloc = Identifier.parse("huetausingdeployer");
 					
 		return new ProcessingRecipeBuilder<>(DeployerApplicationRecipe::new,
 				resloc).require(sandpaperRecipe.getIngredients()

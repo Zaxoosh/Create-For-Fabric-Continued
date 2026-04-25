@@ -3,7 +3,7 @@ package com.jozufozu.flywheel.core.materials;
 import com.jozufozu.flywheel.api.InstanceData;
 
 import net.minecraft.core.BlockPos;
-import net.minecraft.world.level.BlockAndTintGetter;
+import net.minecraft.client.renderer.block.BlockAndTintGetter;
 import net.minecraft.world.level.LightLayer;
 
 /**

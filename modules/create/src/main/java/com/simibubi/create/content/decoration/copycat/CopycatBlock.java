@@ -33,7 +33,7 @@ import net.minecraft.sounds.SoundEvents;
 import net.minecraft.sounds.SoundSource;
 import net.minecraft.world.InteractionHand;
 import net.minecraft.world.InteractionResult;
-import net.minecraft.world.ItemInteractionResult;
+import net.minecraft.world.InteractionResult;
 import net.minecraft.world.entity.Entity;
 import net.minecraft.world.entity.EntityType;
 import net.minecraft.world.entity.LivingEntity;
@@ -42,7 +42,7 @@ import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.item.BlockItem;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.context.UseOnContext;
-import net.minecraft.world.level.BlockAndTintGetter;
+import net.minecraft.client.renderer.block.BlockAndTintGetter;
 import net.minecraft.world.level.BlockGetter;
 import net.minecraft.world.level.Explosion;
 import net.minecraft.world.level.GrassColor;
@@ -89,27 +89,27 @@ public abstract class CopycatBlock extends Block implements IBE<CopycatBlockEnti
 		return onBlockEntityUse(context.getLevel(), context.getClickedPos(), ufte -> {
 			ItemStack consumedItem = ufte.getConsumedItem();
 			if (!ufte.hasCustomMaterial())
-				return ItemInteractionResult.SKIP_DEFAULT_BLOCK_INTERACTION;
+				return InteractionResult.SKIP_DEFAULT_BLOCK_INTERACTION;
 			Player player = context.getPlayer();
 			if (!player.isCreative())
 				player.getInventory().placeItemBackInInventory(consumedItem);
 			context.getLevel().levelEvent(2001, context.getClickedPos(), Block.getId(ufte.getBlockState()));
 			ufte.setMaterial(AllBlocks.COPYCAT_BASE.getDefaultState());
 			ufte.setConsumedItem(ItemStack.EMPTY);
-			return ItemInteractionResult.SUCCESS;
+			return InteractionResult.SUCCESS;
 		}).result();
 	}
 	
 	@Override
-	protected ItemInteractionResult useItemOn(ItemStack stack, BlockState pState, Level pLevel, BlockPos pPos,
+	protected InteractionResult useItemOn(ItemStack stack, BlockState pState, Level pLevel, BlockPos pPos,
 			Player pPlayer, InteractionHand pHand, BlockHitResult pHit) {
 		
 		ItemStack itemInHand = pPlayer.getItemInHand(pHand);
 		if(itemInHand.isEmpty()) 
-			return ItemInteractionResult.PASS_TO_DEFAULT_BLOCK_INTERACTION;
+			return InteractionResult.PASS_TO_DEFAULT_BLOCK_INTERACTION;
 		
 		if (pPlayer == null || AdventureUtil.isAdventure(pPlayer))
-			return ItemInteractionResult.SKIP_DEFAULT_BLOCK_INTERACTION;
+			return InteractionResult.SKIP_DEFAULT_BLOCK_INTERACTION;
 
 		Direction face = pHit.getDirection();
 		BlockState materialIn = getAcceptedBlockState(pLevel, pPos, itemInHand, face);
@@ -117,21 +117,21 @@ public abstract class CopycatBlock extends Block implements IBE<CopycatBlockEnti
 		if (materialIn != null)
 			materialIn = prepareMaterial(pLevel, pPos, pState, pPlayer, pHand, pHit, materialIn);
 		if (materialIn == null)
-			return ItemInteractionResult.SKIP_DEFAULT_BLOCK_INTERACTION;
+			return InteractionResult.SKIP_DEFAULT_BLOCK_INTERACTION;
 
 		BlockState material = materialIn;
 		return onBlockEntityUse(pLevel, pPos, ufte -> {
 			if (ufte.getMaterial().is(material.getBlock())) {
 				if (!ufte.cycleMaterial())
-					return ItemInteractionResult.SKIP_DEFAULT_BLOCK_INTERACTION;
+					return InteractionResult.SKIP_DEFAULT_BLOCK_INTERACTION;
 				ufte.getLevel().playSound(null, ufte.getBlockPos(), SoundEvents.ITEM_FRAME_ADD_ITEM, SoundSource.BLOCKS,
 						.75f, .95f);
-				return ItemInteractionResult.SUCCESS;
+				return InteractionResult.SUCCESS;
 			}
 			if (ufte.hasCustomMaterial())
-				return ItemInteractionResult.SKIP_DEFAULT_BLOCK_INTERACTION;
+				return InteractionResult.SKIP_DEFAULT_BLOCK_INTERACTION;
 			if (pLevel.isClientSide())
-				return ItemInteractionResult.SUCCESS;
+				return InteractionResult.SUCCESS;
 
 			ufte.setMaterial(material);
 			ufte.setConsumedItem(itemInHand);
@@ -139,12 +139,12 @@ public abstract class CopycatBlock extends Block implements IBE<CopycatBlockEnti
 					SoundSource.BLOCKS, 1, .75f);
 
 			if (pPlayer.isCreative())
-				return ItemInteractionResult.SUCCESS;
+				return InteractionResult.SUCCESS;
 
 			itemInHand.shrink(1);
 			if (itemInHand.isEmpty())
 				pPlayer.setItemInHand(pHand, ItemStack.EMPTY);
-			return ItemInteractionResult.SUCCESS;
+			return InteractionResult.SUCCESS;
 		});
 		
 	}
@@ -169,15 +169,15 @@ public abstract class CopycatBlock extends Block implements IBE<CopycatBlockEnti
 		return onBlockEntityUse(pLevel, pPos, ufte -> {
 			if (ufte.getMaterial().is(material.getBlock())) {
 				if (!ufte.cycleMaterial())
-					return ItemInteractionResult.SKIP_DEFAULT_BLOCK_INTERACTION;
+					return InteractionResult.SKIP_DEFAULT_BLOCK_INTERACTION;
 				ufte.getLevel().playSound(null, ufte.getBlockPos(), SoundEvents.ITEM_FRAME_ADD_ITEM, SoundSource.BLOCKS,
 						.75f, .95f);
-				return ItemInteractionResult.SUCCESS;
+				return InteractionResult.SUCCESS;
 			}
 			if (ufte.hasCustomMaterial())
-				return ItemInteractionResult.SKIP_DEFAULT_BLOCK_INTERACTION;
+				return InteractionResult.SKIP_DEFAULT_BLOCK_INTERACTION;
 			if (pLevel.isClientSide())
-				return ItemInteractionResult.SUCCESS;
+				return InteractionResult.SUCCESS;
 
 			ufte.setMaterial(material);
 			ufte.setConsumedItem(itemInHand);
@@ -185,12 +185,12 @@ public abstract class CopycatBlock extends Block implements IBE<CopycatBlockEnti
 					SoundSource.BLOCKS, 1, .75f);
 
 			if (pPlayer.isCreative())
-				return ItemInteractionResult.SUCCESS;
+				return InteractionResult.SUCCESS;
 
 			itemInHand.shrink(1);
 			//if (itemInHand.isEmpty())
 				//pPlayer.setItemInHand(pHand, ItemStack.EMPTY);
-			return ItemInteractionResult.SUCCESS;
+			return InteractionResult.SUCCESS;
 		}).result();
 		
 	}

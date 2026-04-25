@@ -6,7 +6,7 @@ import org.spongepowered.asm.mixin.injection.Inject;
 import org.spongepowered.asm.mixin.injection.callback.CallbackInfoReturnable;
 
 import net.minecraft.gametest.framework.StructureUtils;
-import net.minecraft.resources.ResourceLocation;
+import net.minecraft.resources.Identifier;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.world.level.levelgen.structure.templatesystem.StructureTemplate;
 
@@ -21,7 +21,7 @@ public class StructureUtilsMixin {
 	// true)
 	// private static void useStructureManager(String name, ServerLevel level,
 	// CallbackInfoReturnable<StructureTemplate> cir) {
-	// ResourceLocation id = ResourceLocation.fromNamespaceAndPath(name);
+	// Identifier id = Identifier.fromNamespaceAndPath(name);
 	// level.getStructureManager().get(id).ifPresent(cir::setReturnValue);
 	// }
 }

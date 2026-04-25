@@ -8,7 +8,7 @@ import com.jozufozu.flywheel.backend.Backend;
 import com.jozufozu.flywheel.core.source.error.ErrorBuilder;
 import com.jozufozu.flywheel.core.source.span.Span;
 
-import net.minecraft.resources.ResourceLocation;
+import net.minecraft.resources.Identifier;
 
 /**
  * A reference to a source file that might not be loaded when the owning object is created.
@@ -25,14 +25,14 @@ public class FileResolution {
 	 * Extra info about where this resolution is required. Includes ProgramSpecs and shader Spans.
 	 */
 	private final List<Consumer<ErrorBuilder>> extraCrashInfoProviders = new ArrayList<>();
-	private final ResourceLocation fileLoc;
+	private final Identifier fileLoc;
 	private SourceFile file;
 
-	FileResolution(ResourceLocation fileLoc) {
+	FileResolution(Identifier fileLoc) {
 		this.fileLoc = fileLoc;
 	}
 
-	public ResourceLocation getFileLoc() {
+	public Identifier getFileLoc() {
 		return fileLoc;
 	}
 
@@ -58,7 +58,7 @@ public class FileResolution {
 		return this;
 	}
 
-	public void addSpec(ResourceLocation name) {
+	public void addSpec(Identifier name) {
 		extraCrashInfoProviders.add(builder -> builder.extra("needed by spec: " + name + ".json"));
 	}
 

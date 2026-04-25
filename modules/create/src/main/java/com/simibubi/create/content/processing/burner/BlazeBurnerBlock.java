@@ -32,8 +32,8 @@ import net.minecraft.sounds.SoundSource;
 import net.minecraft.util.StringRepresentable;
 import net.minecraft.world.InteractionHand;
 import net.minecraft.world.InteractionResult;
-import net.minecraft.world.InteractionResultHolder;
-import net.minecraft.world.ItemInteractionResult;
+import net.minecraft.world.InteractionResult;
+import net.minecraft.world.InteractionResult;
 import net.minecraft.world.entity.EquipmentSlot;
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.item.FlintAndSteelItem;
@@ -109,37 +109,37 @@ public class BlazeBurnerBlock extends HorizontalDirectionalBlock implements IBE<
 	}
 	
 	@Override
-	protected ItemInteractionResult useItemOn(ItemStack stack, BlockState state, Level world, BlockPos pos,
+	protected InteractionResult useItemOn(ItemStack stack, BlockState state, Level world, BlockPos pos,
 			Player player, InteractionHand hand, BlockHitResult hitResult) {
 		
 		ItemStack heldItem = player.getItemInHand(hand);
 		HeatLevel heat = state.getValue(HEAT_LEVEL);
 		if(heldItem.isEmpty())
-			return ItemInteractionResult.PASS_TO_DEFAULT_BLOCK_INTERACTION;
+			return InteractionResult.PASS_TO_DEFAULT_BLOCK_INTERACTION;
 
 		if (AllItems.GOGGLES.isIn(heldItem) && heat != HeatLevel.NONE)
 			return onBlockEntityUse(world, pos, bbte -> {
 				if (bbte.goggles)
-					return ItemInteractionResult.SKIP_DEFAULT_BLOCK_INTERACTION;
+					return InteractionResult.SKIP_DEFAULT_BLOCK_INTERACTION;
 				bbte.goggles = true;
 				bbte.notifyUpdate();
-				return ItemInteractionResult.SUCCESS;
+				return InteractionResult.SUCCESS;
 			});
 
 		if (AdventureUtil.isAdventure(player))
-			return ItemInteractionResult.SKIP_DEFAULT_BLOCK_INTERACTION;
+			return InteractionResult.SKIP_DEFAULT_BLOCK_INTERACTION;
 
 		if (heat == HeatLevel.NONE) {
 			if (heldItem.getItem() instanceof FlintAndSteelItem) {
 				world.playSound(player, pos, SoundEvents.FLINTANDSTEEL_USE, SoundSource.BLOCKS, 1.0F,
 					world.random.nextFloat() * 0.4F + 0.8F);
 				if (world.isClientSide)
-					return ItemInteractionResult.SUCCESS;
+					return InteractionResult.SUCCESS;
 				heldItem.hurtAndBreak(1, player, hand == InteractionHand.MAIN_HAND ? EquipmentSlot.MAINHAND : EquipmentSlot.OFFHAND);
 				world.setBlockAndUpdate(pos, AllBlocks.LIT_BLAZE_BURNER.getDefaultState());
-				return ItemInteractionResult.SUCCESS;
+				return InteractionResult.SUCCESS;
 			}
-			return ItemInteractionResult.SKIP_DEFAULT_BLOCK_INTERACTION;
+			return InteractionResult.SKIP_DEFAULT_BLOCK_INTERACTION;
 		}
 
 		boolean doNotConsume = player.isCreative();
@@ -158,7 +158,7 @@ public class BlazeBurnerBlock extends HorizontalDirectionalBlock implements IBE<
 				}
 			}
 
-			return res.getResult() == InteractionResult.SUCCESS ? ItemInteractionResult.SUCCESS : ItemInteractionResult.SKIP_DEFAULT_BLOCK_INTERACTION;
+			return res.getResult() == InteractionResult.SUCCESS ? InteractionResult.SUCCESS : InteractionResult.SKIP_DEFAULT_BLOCK_INTERACTION;
 		}
 		
 	}
@@ -176,10 +176,10 @@ public class BlazeBurnerBlock extends HorizontalDirectionalBlock implements IBE<
 		if (heldItem.isEmpty() && heat != HeatLevel.NONE)
 			return onBlockEntityUse(world, pos, bbte -> {
 				if (!bbte.goggles)
-					return ItemInteractionResult.SKIP_DEFAULT_BLOCK_INTERACTION;
+					return InteractionResult.SKIP_DEFAULT_BLOCK_INTERACTION;
 				bbte.goggles = false;
 				bbte.notifyUpdate();
-				return ItemInteractionResult.SUCCESS;
+				return InteractionResult.SUCCESS;
 		}).result();
 
 		if (heat == HeatLevel.NONE) {

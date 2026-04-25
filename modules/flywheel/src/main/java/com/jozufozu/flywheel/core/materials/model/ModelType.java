@@ -10,7 +10,7 @@ import com.jozufozu.flywheel.core.layout.CommonItems;
 import com.jozufozu.flywheel.core.layout.MatrixItems;
 import com.jozufozu.flywheel.core.model.ModelTransformer;
 
-import net.minecraft.resources.ResourceLocation;
+import net.minecraft.resources.Identifier;
 
 public class ModelType implements Instanced<ModelData>, Batched<ModelData> {
 
@@ -35,7 +35,7 @@ public class ModelType implements Instanced<ModelData>, Batched<ModelData> {
 	}
 
 	@Override
-	public ResourceLocation getProgramSpec() {
+	public Identifier getProgramSpec() {
 		return Programs.TRANSFORMED;
 	}
 

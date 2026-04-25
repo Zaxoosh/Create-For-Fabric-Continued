@@ -3,7 +3,7 @@ package com.jozufozu.flywheel.core.source;
 import java.util.HashMap;
 import java.util.Map;
 
-import net.minecraft.resources.ResourceLocation;
+import net.minecraft.resources.Identifier;
 
 /**
  * Manages deferred file resolution.
@@ -19,10 +19,10 @@ public class Resolver {
 
 	public static final Resolver INSTANCE = new Resolver();
 
-	private final Map<ResourceLocation, FileResolution> resolutions = new HashMap<>();
+	private final Map<Identifier, FileResolution> resolutions = new HashMap<>();
 	private boolean hasRun = false;
 
-	public FileResolution get(ResourceLocation file) {
+	public FileResolution get(Identifier file) {
 		if (!hasRun) {
 			return resolutions.computeIfAbsent(file, FileResolution::new);
 		} else {

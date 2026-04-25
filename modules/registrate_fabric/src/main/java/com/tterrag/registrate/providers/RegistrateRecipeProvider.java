@@ -38,7 +38,7 @@ import net.minecraft.data.recipes.ShapedRecipeBuilder;
 import net.minecraft.data.recipes.ShapelessRecipeBuilder;
 import net.minecraft.data.recipes.SimpleCookingRecipeBuilder;
 import net.minecraft.data.recipes.SingleItemRecipeBuilder;
-import net.minecraft.resources.ResourceLocation;
+import net.minecraft.resources.Identifier;
 import net.minecraft.tags.TagKey;
 import net.minecraft.world.flag.FeatureFlagSet;
 import net.minecraft.world.item.Item;
@@ -79,19 +79,19 @@ public class RegistrateRecipeProvider extends FabricRecipeProvider implements Re
 		return callback;
 	}
 
-	public ResourceLocation safeId(ResourceLocation id) {
-        return ResourceLocation.fromNamespaceAndPath(owner.getModid(), safeName(id));
+	public Identifier safeId(Identifier id) {
+        return Identifier.fromNamespaceAndPath(owner.getModid(), safeName(id));
     }
 
-    public ResourceLocation safeId(DataIngredient source) {
+    public Identifier safeId(DataIngredient source) {
         return safeId(source.getId());
     }
 
-    public ResourceLocation safeId(ItemLike registryEntry) {
+    public Identifier safeId(ItemLike registryEntry) {
         return safeId(BuiltInRegistries.ITEM.getKey(registryEntry.asItem()));
     }
 
-    public String safeName(ResourceLocation id) {
+    public String safeName(Identifier id) {
         return id.getPath().replace('/', '_');
     }
 
@@ -330,7 +330,7 @@ public class RegistrateRecipeProvider extends FabricRecipeProvider implements Re
 
     /** Generated override to expose protected method: {@link RecipeProvider#trimSmithing} */
     @Generated(value = "com.tterrag.registrate.test.meta.UpdateRecipeProvider", date = "Fri, 9 Jun 2023 04:03:23 GMT")
-    public static void trimSmithing(RecipeOutput p_285086_, Item p_285461_, ResourceLocation p_285044_) { RecipeProvider.trimSmithing(p_285086_, p_285461_, p_285044_); }
+    public static void trimSmithing(RecipeOutput p_285086_, Item p_285461_, Identifier p_285044_) { RecipeProvider.trimSmithing(p_285086_, p_285461_, p_285044_); }
 
     /** Generated override to expose protected method: {@link RecipeProvider#twoByTwoPacker} */
     @Generated(value = "com.tterrag.registrate.test.meta.UpdateRecipeProvider", date = "Fri, 9 Jun 2023 04:03:23 GMT")

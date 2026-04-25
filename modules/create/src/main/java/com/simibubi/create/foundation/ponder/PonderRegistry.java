@@ -23,7 +23,7 @@ import net.minecraft.core.registries.Registries;
 import net.minecraft.nbt.CompoundTag;
 import net.minecraft.nbt.NbtAccounter;
 import net.minecraft.nbt.NbtIo;
-import net.minecraft.resources.ResourceLocation;
+import net.minecraft.resources.Identifier;
 import net.minecraft.server.packs.resources.Resource;
 import net.minecraft.server.packs.resources.ResourceManager;
 import net.minecraft.world.level.Level;
@@ -36,7 +36,7 @@ public class PonderRegistry {
 	public static final PonderTagRegistry TAGS = new PonderTagRegistry();
 	public static final PonderChapterRegistry CHAPTERS = new PonderChapterRegistry();
 	// Map from item IDs to storyboard entries
-	public static final Map<ResourceLocation, List<PonderStoryBoardEntry>> ALL = new HashMap<>();
+	public static final Map<Identifier, List<PonderStoryBoardEntry>> ALL = new HashMap<>();
 
 	public static void addStoryBoard(PonderStoryBoardEntry entry) {
 		synchronized (ALL) {
@@ -47,7 +47,7 @@ public class PonderRegistry {
 		}
 	}
 
-	public static List<PonderScene> compile(ResourceLocation id) {
+	public static List<PonderScene> compile(Identifier id) {
 		List<PonderStoryBoardEntry> list = ALL.get(id);
 		if (list == null) {
 			return Collections.emptyList();
@@ -73,7 +73,7 @@ public class PonderRegistry {
 
 		for (int i = 0; i < entries.size(); i++) {
 			PonderStoryBoardEntry sb = entries.get(i);
-			ResourceLocation id = sb.getSchematicLocation();
+			Identifier id = sb.getSchematicLocation();
 			StructureTemplate activeTemplate = loadSchematic(id);
 			Level level = EnvExecutor.unsafeRunForDist(() -> () -> Minecraft.getInstance().level, () -> () -> {
 				throw new IllegalStateException("Cannot compile on a server");
@@ -98,14 +98,14 @@ public class PonderRegistry {
 		return scene;
 	}
 
-	public static StructureTemplate loadSchematic(ResourceLocation location) {
+	public static StructureTemplate loadSchematic(Identifier location) {
 		return loadSchematic(Minecraft.getInstance().getResourceManager(), location);
 	}
 
-	public static StructureTemplate loadSchematic(ResourceManager resourceManager, ResourceLocation location) {
+	public static StructureTemplate loadSchematic(ResourceManager resourceManager, Identifier location) {
 		String namespace = location.getNamespace();
 		String path = "ponder/" + location.getPath() + ".nbt";
-		ResourceLocation location1 = ResourceLocation.fromNamespaceAndPath(namespace, path);
+		Identifier location1 = Identifier.fromNamespaceAndPath(namespace, path);
 
 		Optional<Resource> optionalResource = resourceManager.getResource(location1);
 		if (optionalResource.isPresent()) {

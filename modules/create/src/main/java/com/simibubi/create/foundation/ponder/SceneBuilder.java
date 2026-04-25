@@ -80,7 +80,7 @@ import net.minecraft.core.Vec3i;
 import net.minecraft.core.particles.DustParticleOptions;
 import net.minecraft.nbt.CompoundTag;
 import net.minecraft.network.chat.Component;
-import net.minecraft.resources.ResourceLocation;
+import net.minecraft.resources.Identifier;
 import net.minecraft.world.entity.Entity;
 import net.minecraft.world.entity.item.ItemEntity;
 import net.minecraft.world.item.DyeColor;
@@ -149,7 +149,7 @@ public class SceneBuilder {
 	 * @param title
 	 */
 	public void title(String sceneId, String title) {
-		scene.sceneId = ResourceLocation.fromNamespaceAndPath(scene.getNamespace(), sceneId);
+		scene.sceneId = Identifier.fromNamespaceAndPath(scene.getNamespace(), sceneId);
 		PonderLocalization.registerSpecific(scene.sceneId, PonderScene.TITLE_KEY, title);
 	}
 

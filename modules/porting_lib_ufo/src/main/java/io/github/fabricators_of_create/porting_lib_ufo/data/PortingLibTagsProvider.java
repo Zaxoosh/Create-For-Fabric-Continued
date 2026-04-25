@@ -23,7 +23,7 @@ import net.minecraft.data.CachedOutput;
 import net.minecraft.data.DataProvider;
 import net.minecraft.data.tags.TagsProvider;
 import net.minecraft.resources.ResourceKey;
-import net.minecraft.resources.ResourceLocation;
+import net.minecraft.resources.Identifier;
 import net.minecraft.server.packs.PackType;
 import net.minecraft.tags.TagBuilder;
 import net.minecraft.tags.TagEntry;
@@ -64,12 +64,12 @@ public abstract class PortingLibTagsProvider<T> extends FabricTagProvider<T> {
         return "tags/" + registryKey.location().getPath();
 	}
 	
-	public static String prefixNamespace(ResourceLocation registryKey) {
+	public static String prefixNamespace(Identifier registryKey) {
 		return registryKey.getNamespace().equals("minecraft") ? registryKey.getPath() : registryKey.getNamespace() +  "/"  + registryKey.getPath();
 	}
 
 	@Nullable
-	protected Path getPath(ResourceLocation id) {
+	protected Path getPath(Identifier id) {
 		return this.pathProvider.json(id);
 	}
 
@@ -83,27 +83,27 @@ public abstract class PortingLibTagsProvider<T> extends FabricTagProvider<T> {
 			HolderLookup.RegistryLookup<T> registrylookup = combinedData.contents.lookup(this.registryKey).orElseThrow(() -> {
 				return new IllegalStateException("Registry " + this.registryKey.location() + " not found");
 			});
-			Predicate<ResourceLocation> predicate = (p_255496_) -> {
+			Predicate<Identifier> predicate = (p_255496_) -> {
 				return registrylookup.get(ResourceKey.create(this.registryKey, p_255496_)).isPresent();
 			};
-			Predicate<ResourceLocation> predicate1 = (p_274776_) -> {
+			Predicate<Identifier> predicate1 = (p_274776_) -> {
 				return this.builders.containsKey(p_274776_) || combinedData.parent.contains(TagKey.create(this.registryKey, p_274776_));
 			};
 			return CompletableFuture.allOf(this.builders.entrySet().stream().map((p_255499_) -> {
-				ResourceLocation resourcelocation = p_255499_.getKey();
+				Identifier Identifier = p_255499_.getKey();
 				TagBuilder tagbuilder = p_255499_.getValue();
 				List<TagEntry> list = tagbuilder.build();
 				List<TagEntry> list1 = list.stream().filter((tag) -> {
 					return !tag.verifyIfPresent(predicate, predicate1);
 				}).filter(this::missing).toList(); // Forge: Add validation via existing resources
 				if (!list1.isEmpty()) {
-					throw new IllegalArgumentException(String.format(Locale.ROOT, "Couldn't define tag %s as it is missing following references: %s", resourcelocation, list1.stream().map(Objects::toString).collect(Collectors.joining(","))));
+					throw new IllegalArgumentException(String.format(Locale.ROOT, "Couldn't define tag %s as it is missing following references: %s", Identifier, list1.stream().map(Objects::toString).collect(Collectors.joining(","))));
 				} else {
 					JsonElement jsonelement = TagFile.CODEC.encodeStart(JsonOps.INSTANCE, new TagFile(list, false)).getOrThrow((e) -> {
 						LOGGER.error(e);
 						return null;
 					});
-					Path path = this.getPath(resourcelocation);
+					Path path = this.getPath(Identifier);
 					if (path == null) return CompletableFuture.completedFuture(null); // Forge: Allow running this data provider without writing it. Recipe provider needs valid tags.
 					return DataProvider.saveStable(pOutput, jsonelement, path);
 				}

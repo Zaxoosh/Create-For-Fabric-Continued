@@ -18,14 +18,14 @@ import net.fabricmc.api.EnvType;
 import net.fabricmc.api.Environment;
 import net.minecraft.client.model.HumanoidModel;
 import net.minecraft.client.renderer.MultiBufferSource;
-import net.minecraft.client.renderer.RenderType;
+import net.minecraft.client.renderer.rendertype.RenderType;
 import net.minecraft.client.renderer.entity.ItemRenderer;
 import net.minecraft.client.renderer.entity.RenderLayerParent;
 import net.minecraft.client.renderer.entity.layers.HumanoidArmorLayer;
 import net.minecraft.client.renderer.entity.layers.RenderLayer;
 import net.minecraft.client.renderer.texture.OverlayTexture;
-import net.minecraft.resources.ResourceLocation;
-import net.minecraft.util.FastColor.ARGB32;
+import net.minecraft.resources.Identifier;
+import net.minecraft.util.ARGB;
 import net.minecraft.world.entity.EquipmentSlot;
 import net.minecraft.world.entity.LivingEntity;
 import net.minecraft.world.item.ArmorItem;
@@ -43,18 +43,18 @@ public abstract class HumanoidArmorLayerMixin extends RenderLayer<LivingEntity, 
 			method = "renderArmorPiece", 
 			at = @At(
 					value = "INVOKE", 
-					target = "Lnet/minecraft/client/renderer/entity/layers/HumanoidArmorLayer;renderModel(Lcom/mojang/blaze3d/vertex/PoseStack;Lnet/minecraft/client/renderer/MultiBufferSource;ILnet/minecraft/client/model/HumanoidModel;ILnet/minecraft/resources/ResourceLocation;)V"
+					target = "Lnet/minecraft/client/renderer/entity/layers/HumanoidArmorLayer;renderModel(Lcom/mojang/blaze3d/vertex/PoseStack;Lnet/minecraft/client/renderer/MultiBufferSource;ILnet/minecraft/client/model/HumanoidModel;ILnet/minecraft/resources/Identifier;)V"
 			), 
 			cancellable = true
 	)
 	public<T extends LivingEntity, A extends HumanoidModel<T>> void port_lib$fixArmorTextures(PoseStack matrices, MultiBufferSource vertexConsumers, T entity, EquipmentSlot armorSlot, int light, A model, CallbackInfo ci) {
 		ItemStack itemStack = entity.getItemBySlot(armorSlot);
 		if(itemStack.getItem() instanceof ArmorTextureItem) {
-			ResourceLocation resourceLocation = ClientHooks.getArmorResource(entity, itemStack, armorSlot, null);
+			Identifier Identifier = ClientHooks.getArmorResource(entity, itemStack, armorSlot, null);
 			VertexConsumer vertexConsumer = ItemRenderer.getArmorFoilBuffer(
-					vertexConsumers, RenderType.armorCutoutNoCull(resourceLocation), itemStack.hasFoil()
+					vertexConsumers, RenderType.armorCutoutNoCull(Identifier), itemStack.hasFoil()
 			);
-			model.renderToBuffer(matrices, vertexConsumer, light, OverlayTexture.NO_OVERLAY, ARGB32.colorFromFloat(1.0f, 1.0f, 1.0f, 1.0f));
+			model.renderToBuffer(matrices, vertexConsumer, light, OverlayTexture.NO_OVERLAY, ARGB.colorFromFloat(1.0f, 1.0f, 1.0f, 1.0f));
 			ci.cancel();
 		}
 	}

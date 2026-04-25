@@ -17,7 +17,7 @@ import net.minecraft.core.Direction.Axis;
 import net.minecraft.core.Direction.AxisDirection;
 import net.minecraft.world.InteractionHand;
 import net.minecraft.world.InteractionResult;
-import net.minecraft.world.ItemInteractionResult;
+import net.minecraft.world.InteractionResult;
 import net.minecraft.world.entity.LivingEntity;
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.item.ItemStack;
@@ -116,21 +116,21 @@ public class CogWheelBlock extends AbstractSimpleShaftBlock implements ICogWheel
 	}
 	
 	@Override
-	protected ItemInteractionResult useItemOn(ItemStack stack, BlockState state, Level world, BlockPos pos,
+	protected InteractionResult useItemOn(ItemStack stack, BlockState state, Level world, BlockPos pos,
 			Player player, InteractionHand hand, BlockHitResult ray) {
 		
 		if (player.isShiftKeyDown() || !player.mayBuild())
-			return ItemInteractionResult.SKIP_DEFAULT_BLOCK_INTERACTION;
+			return InteractionResult.SKIP_DEFAULT_BLOCK_INTERACTION;
 
 		ItemStack heldItem = player.getItemInHand(hand);
 		if(heldItem.isEmpty())
-			return ItemInteractionResult.PASS_TO_DEFAULT_BLOCK_INTERACTION;
+			return InteractionResult.PASS_TO_DEFAULT_BLOCK_INTERACTION;
 		
-		ItemInteractionResult result = tryEncase(state, world, pos, heldItem, player, hand, ray);
+		InteractionResult result = tryEncase(state, world, pos, heldItem, player, hand, ray);
 		if (result.consumesAction())
 			return result;
 
-		return ItemInteractionResult.SKIP_DEFAULT_BLOCK_INTERACTION;
+		return InteractionResult.SKIP_DEFAULT_BLOCK_INTERACTION;
 		
 	}
 	
@@ -142,7 +142,7 @@ public class CogWheelBlock extends AbstractSimpleShaftBlock implements ICogWheel
 			return InteractionResult.PASS;
 
 		ItemStack heldItem = ItemStack.EMPTY;
-		ItemInteractionResult result = tryEncase(state, world, pos, heldItem, player, InteractionHand.MAIN_HAND, ray);
+		InteractionResult result = tryEncase(state, world, pos, heldItem, player, InteractionHand.MAIN_HAND, ray);
 		if (result.consumesAction())
 			return result.result();
 

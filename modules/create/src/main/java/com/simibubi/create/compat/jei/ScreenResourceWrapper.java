@@ -3,7 +3,7 @@ package com.simibubi.create.compat.jei;
 import com.simibubi.create.foundation.gui.AllGuiTextures;
 
 import mezz.jei.api.gui.drawable.IDrawable;
-import net.minecraft.client.gui.GuiGraphics;
+import net.minecraft.client.gui.GuiGraphicsExtractor;
 
 public class ScreenResourceWrapper implements IDrawable {
 

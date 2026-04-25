@@ -6,7 +6,7 @@ import org.jetbrains.annotations.Nullable;
 
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.particles.ParticleOptions;
-import net.minecraft.resources.ResourceLocation;
+import net.minecraft.resources.Identifier;
 import net.minecraft.util.RandomSource;
 import net.minecraft.world.entity.Entity;
 import net.minecraft.world.item.ItemStack;
@@ -30,7 +30,7 @@ public interface FanProcessingType {
 	void affectEntity(Entity entity, Level level);
 
 	static FanProcessingType parse(String str) {
-		ResourceLocation id = ResourceLocation.tryParse(str);
+		Identifier id = Identifier.tryParse(str);
 		if (id == null) {
 			return AllFanProcessingTypes.NONE;
 		}

@@ -18,7 +18,7 @@ import net.minecraft.MethodsReturnNonnullByDefault;
 import net.minecraft.core.NonNullList;
 import net.minecraft.network.RegistryFriendlyByteBuf;
 import net.minecraft.network.codec.StreamCodec;
-import net.minecraft.resources.ResourceLocation;
+import net.minecraft.resources.Identifier;
 import net.minecraft.world.item.crafting.Ingredient;
 import net.minecraft.world.item.crafting.RecipeSerializer;
 
@@ -41,7 +41,7 @@ public class ProcessingRecipeSerializer<T extends ProcessingRecipe<?>> implement
 
 			@Override
 			public T decode(RegistryFriendlyByteBuf buf) {
-				return readFromBuffer(ResourceLocation.parse(""), buf);
+				return readFromBuffer(Identifier.parse(""), buf);
 			}
 
 			@Override
@@ -89,7 +89,7 @@ public class ProcessingRecipeSerializer<T extends ProcessingRecipe<?>> implement
 		recipe.writeAdditional(buffer);
 	}
 
-	public T readFromBuffer(ResourceLocation recipeId, RegistryFriendlyByteBuf buffer) {
+	public T readFromBuffer(Identifier recipeId, RegistryFriendlyByteBuf buffer) {
 		NonNullList<Ingredient> ingredients = NonNullList.create();
 		NonNullList<FluidIngredient> fluidIngredients = NonNullList.create();
 		NonNullList<ProcessingOutput> results = NonNullList.create();
@@ -124,7 +124,7 @@ public class ProcessingRecipeSerializer<T extends ProcessingRecipe<?>> implement
 	
 	public T buildFromJson(List<Object> ingr, List<Object> res, Optional<Integer> time, Optional<String> heat, List<Object> extra) {
 		ProcessingRecipeBuilder<T> builder = new ProcessingRecipeBuilder<>(factory, 
-				ResourceLocation.parse(""));
+				Identifier.parse(""));
 		NonNullList<Ingredient> ingredients = NonNullList.create();
 		NonNullList<FluidIngredient> fluidIngredients = NonNullList.create();
 		NonNullList<ProcessingOutput> results = NonNullList.create();

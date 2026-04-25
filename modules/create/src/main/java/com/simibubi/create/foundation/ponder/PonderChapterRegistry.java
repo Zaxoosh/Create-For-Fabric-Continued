@@ -12,11 +12,11 @@ import javax.annotation.Nullable;
 
 import com.simibubi.create.foundation.utility.Pair;
 
-import net.minecraft.resources.ResourceLocation;
+import net.minecraft.resources.Identifier;
 
 public class PonderChapterRegistry {
 
-	private final Map<ResourceLocation, Pair<PonderChapter, List<PonderStoryBoardEntry>>> chapters;
+	private final Map<Identifier, Pair<PonderChapter, List<PonderStoryBoardEntry>>> chapters;
 
 	public PonderChapterRegistry() {
 		chapters = new HashMap<>();
@@ -30,7 +30,7 @@ public class PonderChapterRegistry {
 	}
 
 	@Nullable
-	PonderChapter getChapter(ResourceLocation id) {
+	PonderChapter getChapter(Identifier id) {
 		Pair<PonderChapter, List<PonderStoryBoardEntry>> pair = chapters.get(id);
 		if (pair == null)
 			return null;

@@ -5,7 +5,7 @@ import com.simibubi.create.foundation.block.connected.ConnectedTextureBehaviour.
 import com.simibubi.create.foundation.block.connected.ConnectedTextureBehaviour.ContextRequirement;
 import com.simibubi.create.foundation.utility.Lang;
 
-import net.minecraft.resources.ResourceLocation;
+import net.minecraft.resources.Identifier;
 
 public enum AllCTTypes implements CTType {
 	HORIZONTAL(2, ContextRequirement.builder().horizontal().build()) {
@@ -104,7 +104,7 @@ public enum AllCTTypes implements CTType {
 		}
 	};
 
-	private final ResourceLocation id;
+	private final Identifier id;
 	private final int sheetSize;
 	private final ContextRequirement contextRequirement;
 
@@ -117,7 +117,7 @@ public enum AllCTTypes implements CTType {
 	}
 
 	@Override
-	public ResourceLocation getId() {
+	public Identifier getId() {
 		return id;
 	}
 

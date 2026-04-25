@@ -26,7 +26,7 @@ import com.tterrag.registrate.util.nullness.NonNullConsumer;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Registry;
 import net.minecraft.core.registries.BuiltInRegistries;
-import net.minecraft.resources.ResourceLocation;
+import net.minecraft.resources.Identifier;
 import net.minecraft.world.level.LevelAccessor;
 import net.minecraft.world.level.block.Block;
 import net.minecraft.world.level.block.Blocks;
@@ -36,7 +36,7 @@ import net.minecraft.world.level.block.entity.SignBlockEntity;
 import net.minecraft.world.level.block.state.BlockState;
 
 public class AllDisplayBehaviours {
-	public static final Map<ResourceLocation, DisplayBehaviour> GATHERER_BEHAVIOURS = new HashMap<>();
+	public static final Map<Identifier, DisplayBehaviour> GATHERER_BEHAVIOURS = new HashMap<>();
 
 	private static final AttachedRegistry<Block, List<DisplaySource>> SOURCES_BY_BLOCK = new AttachedRegistry<>(BuiltInRegistries.BLOCK);
 	private static final AttachedRegistry<BlockEntityType<?>, List<DisplaySource>> SOURCES_BY_BLOCK_ENTITY = new AttachedRegistry<>(BuiltInRegistries.BLOCK_ENTITY_TYPE);
@@ -44,13 +44,13 @@ public class AllDisplayBehaviours {
 	private static final AttachedRegistry<Block, DisplayTarget> TARGETS_BY_BLOCK = new AttachedRegistry<>(BuiltInRegistries.BLOCK);
 	private static final AttachedRegistry<BlockEntityType<?>, DisplayTarget> TARGETS_BY_BLOCK_ENTITY = new AttachedRegistry<>(BuiltInRegistries.BLOCK_ENTITY_TYPE);
 
-	public static DisplayBehaviour register(ResourceLocation id, DisplayBehaviour behaviour) {
+	public static DisplayBehaviour register(Identifier id, DisplayBehaviour behaviour) {
 		behaviour.id = id;
 		GATHERER_BEHAVIOURS.put(id, behaviour);
 		return behaviour;
 	}
 
-	public static void assignBlock(DisplayBehaviour behaviour, ResourceLocation block) {
+	public static void assignBlock(DisplayBehaviour behaviour, Identifier block) {
 		if (behaviour instanceof DisplaySource source) {
 			List<DisplaySource> sources = SOURCES_BY_BLOCK.get(block);
 			if (sources == null) {
@@ -64,7 +64,7 @@ public class AllDisplayBehaviours {
 		}
 	}
 
-	public static void assignBlockEntity(DisplayBehaviour behaviour, ResourceLocation beType) {
+	public static void assignBlockEntity(DisplayBehaviour behaviour, Identifier beType) {
 		if (behaviour instanceof DisplaySource source) {
 			List<DisplaySource> sources = SOURCES_BY_BLOCK_ENTITY.get(beType);
 			if (sources == null) {
@@ -109,11 +109,11 @@ public class AllDisplayBehaviours {
 	public static <B extends Block> NonNullConsumer<? super B> assignDataBehaviour(DisplayBehaviour behaviour,
 		String... suffix) {
 		return b -> {
-			ResourceLocation registryName = RegisteredObjects.getKeyOrThrow(b);
+			Identifier registryName = RegisteredObjects.getKeyOrThrow(b);
 			String idSuffix = behaviour instanceof DisplaySource ? "_source" : "_target";
 			if (suffix.length > 0)
 				idSuffix += "_" + suffix[0];
-			assignBlock(register(ResourceLocation.fromNamespaceAndPath(registryName.getNamespace(), registryName.getPath() + idSuffix),
+			assignBlock(register(Identifier.fromNamespaceAndPath(registryName.getNamespace(), registryName.getPath() + idSuffix),
 				behaviour), registryName);
 		};
 	}
@@ -121,12 +121,12 @@ public class AllDisplayBehaviours {
 	public static <B extends BlockEntityType<?>> NonNullConsumer<? super B> assignDataBehaviourBE(
 		DisplayBehaviour behaviour, String... suffix) {
 		return b -> {
-			ResourceLocation registryName = RegisteredObjects.getKeyOrThrow(b);
+			Identifier registryName = RegisteredObjects.getKeyOrThrow(b);
 			String idSuffix = behaviour instanceof DisplaySource ? "_source" : "_target";
 			if (suffix.length > 0)
 				idSuffix += "_" + suffix[0];
 			assignBlockEntity(
-				register(ResourceLocation.fromNamespaceAndPath(registryName.getNamespace(), registryName.getPath() + idSuffix),
+				register(Identifier.fromNamespaceAndPath(registryName.getNamespace(), registryName.getPath() + idSuffix),
 					behaviour),
 				registryName);
 		};
@@ -135,16 +135,16 @@ public class AllDisplayBehaviours {
 	//
 
 	@Nullable
-	public static DisplaySource getSource(ResourceLocation resourceLocation) {
-		DisplayBehaviour available = GATHERER_BEHAVIOURS.getOrDefault(resourceLocation, null);
+	public static DisplaySource getSource(Identifier Identifier) {
+		DisplayBehaviour available = GATHERER_BEHAVIOURS.getOrDefault(Identifier, null);
 		if (available instanceof DisplaySource source)
 			return source;
 		return null;
 	}
 
 	@Nullable
-	public static DisplayTarget getTarget(ResourceLocation resourceLocation) {
-		DisplayBehaviour available = GATHERER_BEHAVIOURS.getOrDefault(resourceLocation, null);
+	public static DisplayTarget getTarget(Identifier Identifier) {
+		DisplayBehaviour available = GATHERER_BEHAVIOURS.getOrDefault(Identifier, null);
 		if (available instanceof DisplayTarget target)
 			return target;
 		return null;

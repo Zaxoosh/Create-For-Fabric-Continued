@@ -58,7 +58,7 @@ import com.simibubi.create.Create;
 import com.simibubi.create.foundation.data.recipe.CompatMetals;
 
 import net.minecraft.core.registries.Registries;
-import net.minecraft.resources.ResourceLocation;
+import net.minecraft.resources.Identifier;
 import net.minecraft.world.item.Item;
 import net.minecraft.world.level.block.Block;
 import net.minecraft.world.level.block.Blocks;
@@ -73,7 +73,7 @@ import net.minecraftforge.registries.MissingMappingsEvent.Mapping;
 
 @Mod.EventBusSubscriber
 public class RemapHelper {
-	private static final Map<String, ResourceLocation> reMap = new HashMap<>();
+	private static final Map<String, Identifier> reMap = new HashMap<>();
 
 	static {
 		reMap.put("toggle_latch", POWERED_TOGGLE_LATCH.getId());
@@ -153,13 +153,13 @@ public class RemapHelper {
 		reMap.put("gabbro_stairs", asResource("polished_cut_dripstone_stairs"));
 		reMap.put("limestone_layers", asResource("layered_limestone"));
 
-		reMap.put("gabbro", ResourceLocation.fromNamespaceAndPath("minecraft:dripstone_block"));
-		reMap.put("dolomite", ResourceLocation.fromNamespaceAndPath("minecraft:calcite"));
-		reMap.put("weathered_limestone", ResourceLocation.fromNamespaceAndPath("minecraft:tuff"));
-		reMap.put("gabbro_cobblestone", ResourceLocation.fromNamespaceAndPath("minecraft:dripstone_block"));
-		reMap.put("andesite_cobblestone", ResourceLocation.fromNamespaceAndPath("minecraft:andesite"));
-		reMap.put("diorite_cobblestone", ResourceLocation.fromNamespaceAndPath("minecraft:diorite"));
-		reMap.put("granite_cobblestone", ResourceLocation.fromNamespaceAndPath("minecraft:granite"));
+		reMap.put("gabbro", Identifier.fromNamespaceAndPath("minecraft:dripstone_block"));
+		reMap.put("dolomite", Identifier.fromNamespaceAndPath("minecraft:calcite"));
+		reMap.put("weathered_limestone", Identifier.fromNamespaceAndPath("minecraft:tuff"));
+		reMap.put("gabbro_cobblestone", Identifier.fromNamespaceAndPath("minecraft:dripstone_block"));
+		reMap.put("andesite_cobblestone", Identifier.fromNamespaceAndPath("minecraft:andesite"));
+		reMap.put("diorite_cobblestone", Identifier.fromNamespaceAndPath("minecraft:diorite"));
+		reMap.put("granite_cobblestone", Identifier.fromNamespaceAndPath("minecraft:granite"));
 		reMap.put("dark_scoria", asResource("scorchia"));
 
 		// 1.15 palettes
@@ -240,9 +240,9 @@ public class RemapHelper {
 	@SubscribeEvent
 	public static void remapBlocks(MissingMappingsEvent event) {
 		for (Mapping<Block> mapping : event.getMappings(Registries.BLOCK, Create.ID)) {
-			ResourceLocation key = mapping.getKey();
+			Identifier key = mapping.getKey();
 			String path = key.getPath();
-			ResourceLocation remappedId = reMap.get(path);
+			Identifier remappedId = reMap.get(path);
 			if (remappedId != null) {
 				Block remapped = BuiltInRegistries.BLOCK.get(remappedId);
 				if (remapped != null) {
@@ -260,9 +260,9 @@ public class RemapHelper {
 	@SubscribeEvent
 	public static void remapItems(MissingMappingsEvent event) {
 		for (Mapping<Item> mapping : event.getMappings(Registries.ITEM, Create.ID)) {
-			ResourceLocation key = mapping.getKey();
+			Identifier key = mapping.getKey();
 			String path = key.getPath();
-			ResourceLocation remappedId = reMap.get(path);
+			Identifier remappedId = reMap.get(path);
 			if (remappedId != null) {
 				Item remapped = ForgeRegistries.ITEMS.getValue(remappedId);
 				if (remapped != null) {
@@ -280,7 +280,7 @@ public class RemapHelper {
 	@SubscribeEvent
 	public static void remapFluids(MissingMappingsEvent event) {
 		for (Mapping<Fluid> mapping : event.getMappings(Registries.FLUID, Create.ID)) {
-			ResourceLocation key = mapping.getKey();
+			Identifier key = mapping.getKey();
 			String path = key.getPath();
 			if (path.equals("milk"))
 				mapping.remap(ForgeMod.MILK.get());
@@ -292,7 +292,7 @@ public class RemapHelper {
 	@SubscribeEvent
 	public static void remapBlockEntities(MissingMappingsEvent event) {
 		for (Mapping<BlockEntityType<?>> mapping : event.getMappings(Registries.BLOCK_ENTITY_TYPE, Create.ID)) {
-			ResourceLocation key = mapping.getKey();
+			Identifier key = mapping.getKey();
 			String path = key.getPath();
 
 			if (path.equals("copper_backtank")) {

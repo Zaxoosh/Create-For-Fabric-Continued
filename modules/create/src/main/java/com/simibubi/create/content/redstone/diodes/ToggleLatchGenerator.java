@@ -6,7 +6,7 @@ import com.tterrag.registrate.providers.DataGenContext;
 
 import io.github.fabricators_of_create.porting_lib_ufo.models.generators.ModelFile;
 import io.github.fabricators_of_create.porting_lib_ufo.models.generators.block.BlockModelProvider;
-import net.minecraft.resources.ResourceLocation;
+import net.minecraft.resources.Identifier;
 import net.minecraft.world.level.block.Block;
 import net.minecraft.world.level.block.state.BlockState;
 
@@ -16,8 +16,8 @@ public class ToggleLatchGenerator extends AbstractDiodeGenerator {
 	protected <T extends Block> Vector<ModelFile> createModels(DataGenContext<Block, T> ctx, BlockModelProvider prov) {
 		String name = ctx.getName();
 		Vector<ModelFile> models = makeVector(4);
-		ResourceLocation off = existing("latch_off");
-		ResourceLocation on = existing("latch_on");
+		Identifier off = existing("latch_off");
+		Identifier on = existing("latch_on");
 
 		models.add(prov.getExistingFile(off));
 		models.add(prov.withExistingParent(name + "_off_powered", off)

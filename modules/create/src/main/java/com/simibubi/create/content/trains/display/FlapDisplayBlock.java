@@ -37,7 +37,7 @@ import net.minecraft.sounds.SoundSource;
 import net.minecraft.util.RandomSource;
 import net.minecraft.world.InteractionHand;
 import net.minecraft.world.InteractionResult;
-import net.minecraft.world.ItemInteractionResult;
+import net.minecraft.world.InteractionResult;
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.item.BlockItem;
 import net.minecraft.world.item.DyeColor;
@@ -120,15 +120,15 @@ public class FlapDisplayBlock extends HorizontalKineticBlock
 	}
 
 	@Override
-	protected ItemInteractionResult useItemOn(ItemStack stack, BlockState state, Level world, BlockPos pos,
+	protected InteractionResult useItemOn(ItemStack stack, BlockState state, Level world, BlockPos pos,
 			Player player, InteractionHand hand, BlockHitResult ray) {
 		
 		if (player.isShiftKeyDown() || AdventureUtil.isAdventure(player))
-			return ItemInteractionResult.SKIP_DEFAULT_BLOCK_INTERACTION;
+			return InteractionResult.SKIP_DEFAULT_BLOCK_INTERACTION;
 
 		ItemStack heldItem = player.getItemInHand(hand);
 		if(heldItem.isEmpty())
-			return ItemInteractionResult.PASS_TO_DEFAULT_BLOCK_INTERACTION;
+			return InteractionResult.PASS_TO_DEFAULT_BLOCK_INTERACTION;
 
 		IPlacementHelper placementHelper = PlacementHelpers.get(placementHelperId);
 		if (placementHelper.matchesItem(heldItem))
@@ -138,10 +138,10 @@ public class FlapDisplayBlock extends HorizontalKineticBlock
 		FlapDisplayBlockEntity flapBE = getBlockEntity(world, pos);
 
 		if (flapBE == null)
-			return ItemInteractionResult.SKIP_DEFAULT_BLOCK_INTERACTION;
+			return InteractionResult.SKIP_DEFAULT_BLOCK_INTERACTION;
 		flapBE = flapBE.getController();
 		if (flapBE == null)
-			return ItemInteractionResult.SKIP_DEFAULT_BLOCK_INTERACTION;
+			return InteractionResult.SKIP_DEFAULT_BLOCK_INTERACTION;
 
 		double yCoord = ray.getLocation()
 			.add(Vec3.atLowerCornerOf(ray.getDirection()
@@ -156,7 +156,7 @@ public class FlapDisplayBlock extends HorizontalKineticBlock
 				world.playSound(null, pos, SoundEvents.INK_SAC_USE, SoundSource.BLOCKS, 1.0F, 1.0F);
 				flapBE.setGlowing(lineIndex);
 			}
-			return ItemInteractionResult.SUCCESS;
+			return InteractionResult.SUCCESS;
 		}
 
 		boolean display =
@@ -164,11 +164,11 @@ public class FlapDisplayBlock extends HorizontalKineticBlock
 		DyeColor dye = TagUtil.getColorFromStack(heldItem);
 
 		if (!display && dye == null)
-			return ItemInteractionResult.SKIP_DEFAULT_BLOCK_INTERACTION;
+			return InteractionResult.SKIP_DEFAULT_BLOCK_INTERACTION;
 		if (dye == null && !flapBE.isSpeedRequirementFulfilled())
-			return ItemInteractionResult.SKIP_DEFAULT_BLOCK_INTERACTION;
+			return InteractionResult.SKIP_DEFAULT_BLOCK_INTERACTION;
 		if (world.isClientSide)
-			return ItemInteractionResult.SUCCESS;
+			return InteractionResult.SUCCESS;
 
 		//CompoundTag tag = heldItem.getTagElement("display");
 		//String tagElement = tag != null && tag.contains("Name", Tag.TAG_STRING) ? tag.getString("Name") : null;
@@ -183,7 +183,7 @@ public class FlapDisplayBlock extends HorizontalKineticBlock
 						.split("\n"))
 						flapBE.applyTextManually(line++, Component.Serializer.toJson(Components.literal(string), Create.getRegistryAccess()));
 				}
-				return ItemInteractionResult.SUCCESS;
+				return InteractionResult.SUCCESS;
 			}
 
 			flapBE.applyTextManually(lineIndex, tagElement);
@@ -193,7 +193,7 @@ public class FlapDisplayBlock extends HorizontalKineticBlock
 			flapBE.setColour(lineIndex, dye);
 		}
 
-		return ItemInteractionResult.SUCCESS;
+		return InteractionResult.SUCCESS;
 		
 	}
 	

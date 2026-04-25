@@ -14,7 +14,7 @@ import io.github.fabricators_of_create.porting_lib_ufo.item.BlockUseBypassingIte
 import net.minecraft.core.BlockPos;
 import net.minecraft.world.InteractionHand;
 import net.minecraft.world.InteractionResult;
-import net.minecraft.world.ItemInteractionResult;
+import net.minecraft.world.InteractionResult;
 import net.minecraft.world.entity.EntityType;
 import net.minecraft.world.entity.SpawnPlacementTypes;
 import net.minecraft.world.entity.SpawnPlacements;
@@ -35,13 +35,13 @@ public abstract class BlockBehaviour$BlockStateBaseMixin {
 	protected abstract BlockState asState();
 	
 	@Inject(at = @At("HEAD"), method = "useItemOn", cancellable = true)
-	private void port_lib$use(ItemStack origStack, Level level, Player player, InteractionHand hand, BlockHitResult result, CallbackInfoReturnable<ItemInteractionResult> cir) {
+	private void port_lib$use(ItemStack origStack, Level level, Player player, InteractionHand hand, BlockHitResult result, CallbackInfoReturnable<InteractionResult> cir) {
 		Item held = player.getItemInHand(hand).getItem();
 		BlockPos pos = result.getBlockPos();
 		if (held instanceof BlockUseBypassingItem bypassing) {
-			if (bypassing.shouldBypass(level.getBlockState(pos), pos, level, player, hand)) cir.setReturnValue(ItemInteractionResult.SKIP_DEFAULT_BLOCK_INTERACTION);
+			if (bypassing.shouldBypass(level.getBlockState(pos), pos, level, player, hand)) cir.setReturnValue(InteractionResult.SKIP_DEFAULT_BLOCK_INTERACTION);
 		} else if (held instanceof BlockItem blockItem && blockItem.getBlock() instanceof BlockUseBypassingItem bypassing) {
-			if (bypassing.shouldBypass(level.getBlockState(pos), pos, level, player, hand)) cir.setReturnValue(ItemInteractionResult.SKIP_DEFAULT_BLOCK_INTERACTION);
+			if (bypassing.shouldBypass(level.getBlockState(pos), pos, level, player, hand)) cir.setReturnValue(InteractionResult.SKIP_DEFAULT_BLOCK_INTERACTION);
 		}
 	}
 	

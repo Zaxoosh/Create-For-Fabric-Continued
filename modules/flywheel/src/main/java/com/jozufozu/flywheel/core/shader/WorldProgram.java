@@ -11,7 +11,7 @@ import com.jozufozu.flywheel.util.AnimationTickHolder;
 import com.mojang.blaze3d.platform.Window;
 
 import net.minecraft.client.Minecraft;
-import net.minecraft.resources.ResourceLocation;
+import net.minecraft.resources.Identifier;
 
 public class WorldProgram extends GlProgram {
 	protected final int uTime = getUniformLocation("uTime");
@@ -23,7 +23,7 @@ public class WorldProgram extends GlProgram {
 	protected int uBlockAtlas;
 	protected int uLightMap;
 
-	public WorldProgram(ResourceLocation name, int handle) {
+	public WorldProgram(Identifier name, int handle) {
 		super(name, handle);
 
 		fog = new WorldFog(this);

@@ -15,7 +15,7 @@ import net.minecraft.sounds.SoundSource;
 import net.minecraft.stats.Stats;
 import net.minecraft.world.InteractionHand;
 import net.minecraft.world.InteractionResult;
-import net.minecraft.world.ItemInteractionResult;
+import net.minecraft.world.InteractionResult;
 import net.minecraft.world.entity.Entity;
 import net.minecraft.world.entity.LivingEntity;
 import net.minecraft.world.entity.player.Player;
@@ -57,9 +57,9 @@ public class MilkCauldron extends LayeredCauldronBlock {
 				player.awardStat(Stats.CLEAN_ARMOR);
 				LayeredCauldronBlock.lowerFillLevel(state, world, pos);
 			}
-			return ItemInteractionResult.sidedSuccess(world.isClientSide());
+			return InteractionResult.sidedSuccess(world.isClientSide());
 		}
-		return ItemInteractionResult.PASS_TO_DEFAULT_BLOCK_INTERACTION;
+		return InteractionResult.PASS_TO_DEFAULT_BLOCK_INTERACTION;
 	};
 	static final CauldronInteraction MILKIFY_SHULKER_BOX = (state, world, pos, player, hand, stack) -> {
 		Block block = Block.byItem(stack.getItem());
@@ -71,9 +71,9 @@ public class MilkCauldron extends LayeredCauldronBlock {
 				player.awardStat(Stats.CLEAN_SHULKER_BOX);
 				LayeredCauldronBlock.lowerFillLevel(state, world, pos);
 			}
-			return ItemInteractionResult.sidedSuccess(world.isClientSide());
+			return InteractionResult.sidedSuccess(world.isClientSide());
 		}
-		return ItemInteractionResult.PASS_TO_DEFAULT_BLOCK_INTERACTION;
+		return InteractionResult.PASS_TO_DEFAULT_BLOCK_INTERACTION;
 	};
 	static final CauldronInteraction MILKIFY_BANNER = (state, world, pos, player, hand, stack) -> {
 		if (!world.isClientSide()) {
@@ -92,7 +92,7 @@ public class MilkCauldron extends LayeredCauldronBlock {
 			player.awardStat(Stats.CLEAN_BANNER);
 			LayeredCauldronBlock.lowerFillLevel(state, world, pos);
 		}
-		return ItemInteractionResult.sidedSuccess(world.isClientSide());
+		return InteractionResult.sidedSuccess(world.isClientSide());
 	};
 
 	public MilkCauldron(BlockBehaviour.Properties properties) {
@@ -191,7 +191,7 @@ public class MilkCauldron extends LayeredCauldronBlock {
 	public record OutputToItemCauldronBehavior(ItemStack toFill, ItemStack filled, boolean ignoreNbt)
 			implements CauldronInteraction {
 		@Override
-		public ItemInteractionResult interact(BlockState state, Level world, BlockPos pos, Player player,
+		public InteractionResult interact(BlockState state, Level world, BlockPos pos, Player player,
 				InteractionHand hand, ItemStack held) {
 			if (!world.isClientSide() && typeAndDataEqual(held, toFill, ignoreNbt)) {
 				Item item = held.getItem();
@@ -202,14 +202,14 @@ public class MilkCauldron extends LayeredCauldronBlock {
 				world.playSound(null, pos, SoundEvents.BOTTLE_FILL, SoundSource.BLOCKS, 1.0F, 1.0F);
 				world.gameEvent(null, GameEvent.FLUID_PICKUP, pos);
 			}
-			return ItemInteractionResult.sidedSuccess(world.isClientSide());
+			return InteractionResult.sidedSuccess(world.isClientSide());
 		}
 	}
 
 	public record InputToCauldronCauldronBehavior(ItemStack toEmpty, ItemStack emptied, boolean ignoreNbt)
 			implements CauldronInteraction {
 		@Override
-		public ItemInteractionResult interact(BlockState state, Level world, BlockPos pos, Player player,
+		public InteractionResult interact(BlockState state, Level world, BlockPos pos, Player player,
 				InteractionHand hand, ItemStack stack) {
 			Block block = state.getBlock();
 			if ((block == Blocks.CAULDRON || block == Milk.MILK_CAULDRON)
@@ -227,9 +227,9 @@ public class MilkCauldron extends LayeredCauldronBlock {
 					world.playSound(null, pos, SoundEvents.BOTTLE_EMPTY, SoundSource.BLOCKS, 1.0F, 1.0F);
 					world.gameEvent(null, GameEvent.FLUID_PLACE, pos);
 				}
-				return ItemInteractionResult.sidedSuccess(world.isClientSide());
+				return InteractionResult.sidedSuccess(world.isClientSide());
 			}
-			return ItemInteractionResult.PASS_TO_DEFAULT_BLOCK_INTERACTION;
+			return InteractionResult.PASS_TO_DEFAULT_BLOCK_INTERACTION;
 		}
 	}
 }

@@ -27,7 +27,7 @@ import net.minecraft.core.component.PatchedDataComponentMap;
 import net.minecraft.nbt.CompoundTag;
 import net.minecraft.network.chat.Component;
 import net.minecraft.network.chat.MutableComponent;
-import net.minecraft.resources.ResourceLocation;
+import net.minecraft.resources.Identifier;
 import net.minecraft.util.Tuple;
 import net.minecraft.world.effect.MobEffect;
 import net.minecraft.world.effect.MobEffectInstance;
@@ -152,7 +152,7 @@ public class PotionFluidHandler {
 						AttributeModifier attributemodifier = entry.getValue().create(effectinstance.getAmplifier());
 						
 						AttributeModifier attributemodifier1 = new AttributeModifier(
-								ResourceLocation.fromNamespaceAndPath("create", attributemodifier.operation().getSerializedName()),
+								Identifier.fromNamespaceAndPath("create", attributemodifier.operation().getSerializedName()),
 								attributemodifier.amount(),
 							attributemodifier.operation());
 						list1.add(new Tuple<>(

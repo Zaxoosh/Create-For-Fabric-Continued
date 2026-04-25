@@ -2,7 +2,7 @@ package com.jozufozu.flywheel.backend;
 
 import javax.annotation.Nullable;
 
-import net.minecraft.client.renderer.RenderType;
+import net.minecraft.client.renderer.rendertype.RenderType;
 
 /**
  * The 3 discrete stages the world is rendered in.

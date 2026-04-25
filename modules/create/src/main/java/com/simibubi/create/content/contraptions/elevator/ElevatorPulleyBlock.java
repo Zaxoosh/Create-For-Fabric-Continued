@@ -10,7 +10,7 @@ import net.minecraft.core.Direction;
 import net.minecraft.core.Direction.Axis;
 import net.minecraft.world.InteractionHand;
 import net.minecraft.world.InteractionResult;
-import net.minecraft.world.ItemInteractionResult;
+import net.minecraft.world.InteractionResult;
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.level.BlockGetter;
 import net.minecraft.world.level.Level;
@@ -41,7 +41,7 @@ public class ElevatorPulleyBlock extends HorizontalKineticBlock implements IBE<E
 			return InteractionResult.SUCCESS;
 		return onBlockEntityUse(worldIn, pos, be -> {
 			be.clicked();
-			return ItemInteractionResult.SUCCESS;
+			return InteractionResult.SUCCESS;
 		}).result();
 	}
 

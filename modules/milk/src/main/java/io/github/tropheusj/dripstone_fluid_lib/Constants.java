@@ -10,16 +10,16 @@ import org.jetbrains.annotations.ApiStatus.Internal;
 
 import com.google.common.collect.ImmutableList;
 
-import net.minecraft.resources.ResourceLocation;
+import net.minecraft.resources.Identifier;
 
 public class Constants {
-	public static final List<ResourceLocation> DRIP_HANG = ImmutableList.of(ResourceLocation.fromNamespaceAndPath("minecraft", "drip_hang"));
-	public static final List<ResourceLocation> DRIP_FALL = ImmutableList.of(ResourceLocation.fromNamespaceAndPath("minecraft", "drip_fall"));
-	public static final List<ResourceLocation> SPLASH = ImmutableList.of(
-			ResourceLocation.fromNamespaceAndPath("dripstone_fluid_lib", "splash_0"),
-			ResourceLocation.fromNamespaceAndPath("dripstone_fluid_lib", "splash_1"),
-			ResourceLocation.fromNamespaceAndPath("dripstone_fluid_lib", "splash_2"),
-			ResourceLocation.fromNamespaceAndPath("dripstone_fluid_lib", "splash_3")
+	public static final List<Identifier> DRIP_HANG = ImmutableList.of(Identifier.fromNamespaceAndPath("minecraft", "drip_hang"));
+	public static final List<Identifier> DRIP_FALL = ImmutableList.of(Identifier.fromNamespaceAndPath("minecraft", "drip_fall"));
+	public static final List<Identifier> SPLASH = ImmutableList.of(
+			Identifier.fromNamespaceAndPath("dripstone_fluid_lib", "splash_0"),
+			Identifier.fromNamespaceAndPath("dripstone_fluid_lib", "splash_1"),
+			Identifier.fromNamespaceAndPath("dripstone_fluid_lib", "splash_2"),
+			Identifier.fromNamespaceAndPath("dripstone_fluid_lib", "splash_3")
 	);
 
 	public static final Map<DripstoneInteractingFluid, ParticleTypeSet> FLUIDS_TO_PARTICLES = new HashMap<>();

@@ -1,6 +1,6 @@
 package io.github.fabricators_of_create.porting_lib_ufo.mixin.common;
 
-import net.minecraft.resources.ResourceLocation;
+import net.minecraft.resources.Identifier;
 
 import org.spongepowered.asm.mixin.Final;
 import org.spongepowered.asm.mixin.Mixin;
@@ -8,7 +8,7 @@ import org.spongepowered.asm.mixin.Shadow;
 
 import io.github.fabricators_of_create.porting_lib_ufo.extensions.extensions.ResourceLocationExtensions;
 
-@Mixin(ResourceLocation.class)
+@Mixin(Identifier.class)
 public abstract class ResourceLocationMixin implements ResourceLocationExtensions {
 	@Shadow
 	@Final
@@ -19,7 +19,7 @@ public abstract class ResourceLocationMixin implements ResourceLocationExtension
 	protected String path;
 
 	@Override
-	public int compareNamespaced(ResourceLocation o) {
+	public int compareNamespaced(Identifier o) {
 		int ret = namespace.compareTo(o.getNamespace());
 		return ret != 0 ? ret : this.path.compareTo(o.getPath());
 	}

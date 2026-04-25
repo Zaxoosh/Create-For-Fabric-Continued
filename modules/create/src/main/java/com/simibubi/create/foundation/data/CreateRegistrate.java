@@ -42,7 +42,7 @@ import net.minecraft.client.resources.model.BakedModel;
 import net.minecraft.core.Registry;
 import net.minecraft.core.registries.Registries;
 import net.minecraft.resources.ResourceKey;
-import net.minecraft.resources.ResourceLocation;
+import net.minecraft.resources.Identifier;
 import net.minecraft.tags.BlockTags;
 import net.minecraft.world.entity.Entity;
 import net.minecraft.world.entity.EntityType;
@@ -162,12 +162,12 @@ public class CreateRegistrate extends AbstractRegistrate<CreateRegistrate> {
 			NonNullFunction<SimpleFlowableFluid.Properties, T> factory) {
 		return entry(name,
 				c -> new VirtualFluidBuilder<>(self(), self(), name, c,
-						ResourceLocation.fromNamespaceAndPath(getModid(), "fluid/" + name + "_still"),
-						ResourceLocation.fromNamespaceAndPath(getModid(), "fluid/" + name + "_flow"), /* typeFactory, */factory));
+						Identifier.fromNamespaceAndPath(getModid(), "fluid/" + name + "_still"),
+						Identifier.fromNamespaceAndPath(getModid(), "fluid/" + name + "_flow"), /* typeFactory, */factory));
 	}
 
 	public <T extends SimpleFlowableFluid> FluidBuilder<T, CreateRegistrate> virtualFluid(String name,
-			ResourceLocation still, ResourceLocation flow,
+			Identifier still, Identifier flow,
 //																						BiFunction<FluidAttributes.Builder, Fluid, FluidAttributes> attributesFactory,
 			NonNullFunction<SimpleFlowableFluid.Properties, T> factory) {
 		return entry(name, c -> new VirtualFluidBuilder<>(self(), self(), name, c, still, flow, factory));
@@ -176,37 +176,37 @@ public class CreateRegistrate extends AbstractRegistrate<CreateRegistrate> {
 	public FluidBuilder<VirtualFluid, CreateRegistrate> virtualFluid(String name) {
 		return entry(name,
 				c -> new VirtualFluidBuilder<>(self(), self(), name, c,
-						ResourceLocation.fromNamespaceAndPath(getModid(), "fluid/" + name + "_still"),
-						ResourceLocation.fromNamespaceAndPath(getModid(), "fluid/" + name + "_flow"), /* null, */VirtualFluid::new));
+						Identifier.fromNamespaceAndPath(getModid(), "fluid/" + name + "_still"),
+						Identifier.fromNamespaceAndPath(getModid(), "fluid/" + name + "_flow"), /* null, */VirtualFluid::new));
 	}
 
-	public FluidBuilder<VirtualFluid, CreateRegistrate> virtualFluid(String name, ResourceLocation still,
-			ResourceLocation flow) {
+	public FluidBuilder<VirtualFluid, CreateRegistrate> virtualFluid(String name, Identifier still,
+			Identifier flow) {
 		return entry(name, c -> new VirtualFluidBuilder<>(self(), self(), name, c, still, flow, VirtualFluid::new));
 	}
 
 	public FluidBuilder<SimpleFlowableFluid.Flowing, CreateRegistrate> standardFluid(String name) {
-		return fluid(name, ResourceLocation.fromNamespaceAndPath(getModid(), "fluid/" + name + "_still"),
-				ResourceLocation.fromNamespaceAndPath(getModid(), "fluid/" + name + "_flow"));
+		return fluid(name, Identifier.fromNamespaceAndPath(getModid(), "fluid/" + name + "_still"),
+				Identifier.fromNamespaceAndPath(getModid(), "fluid/" + name + "_flow"));
 	}
 
 	/*
 	 * public FluidBuilder<ForgeFlowingFluid.Flowing, CreateRegistrate>
 	 * standardFluid(String name, FluidBuilder.FluidTypeFactory typeFactory) {
-	 * return fluid(name, ResourceLocation.fromNamespaceAndPath(getModid(), "fluid/" + name +
-	 * "_still"), ResourceLocation.fromNamespaceAndPath(getModid(), "fluid/" + name + "_flow"),
+	 * return fluid(name, Identifier.fromNamespaceAndPath(getModid(), "fluid/" + name +
+	 * "_still"), Identifier.fromNamespaceAndPath(getModid(), "fluid/" + name + "_flow"),
 	 * typeFactory); }
 	 * 
 	 * public static FluidType defaultFluidType(FluidType.Properties properties,
-	 * ResourceLocation stillTexture, ResourceLocation flowingTexture) { return new
+	 * Identifier stillTexture, Identifier flowingTexture) { return new
 	 * FluidType(properties) {
 	 * 
 	 * @Override public void initializeClient(Consumer<IClientFluidTypeExtensions>
 	 * consumer) { consumer.accept(new IClientFluidTypeExtensions() {
 	 * 
-	 * @Override public ResourceLocation getStillTexture() { return stillTexture; }
+	 * @Override public Identifier getStillTexture() { return stillTexture; }
 	 * 
-	 * @Override public ResourceLocation getFlowingTexture() { return
+	 * @Override public Identifier getFlowingTexture() { return
 	 * flowingTexture; } }); } }; }
 	 */
 	/* Util */

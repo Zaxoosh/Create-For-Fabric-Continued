@@ -56,7 +56,7 @@ import net.minecraft.ChatFormatting;
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.Options;
 import net.minecraft.client.gui.Font;
-import net.minecraft.client.gui.GuiGraphics;
+import net.minecraft.client.gui.GuiGraphicsExtractor;
 import net.minecraft.client.gui.components.events.GuiEventListener;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
@@ -65,7 +65,7 @@ import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.network.chat.Component;
 import net.minecraft.network.chat.MutableComponent;
 import net.minecraft.network.chat.Style;
-import net.minecraft.resources.ResourceLocation;
+import net.minecraft.resources.Identifier;
 import net.minecraft.util.Mth;
 import net.minecraft.util.RandomSource;
 import net.minecraft.world.item.ItemStack;
@@ -122,7 +122,7 @@ public class PonderUI extends NavigatableSimiScreen {
 	private int extendedTickLength = 0;
 	private int extendedTickTimer = 0;
 
-	public static PonderUI of(ResourceLocation id) {
+	public static PonderUI of(Identifier id) {
 		return new PonderUI(PonderRegistry.compile(id));
 	}
 
@@ -143,7 +143,7 @@ public class PonderUI extends NavigatableSimiScreen {
 	}
 
 	protected PonderUI(List<PonderScene> scenes) {
-		ResourceLocation component = scenes.get(0)
+		Identifier component = scenes.get(0)
 			.getComponent();
 		if (BuiltInRegistries.ITEM.containsKey(component))
 			stack = new ItemStack(BuiltInRegistries.ITEM.get(component));
@@ -154,7 +154,7 @@ public class PonderUI extends NavigatableSimiScreen {
 		this.scenes = scenes;
 		if (scenes.isEmpty()) {
 			List<PonderStoryBoardEntry> l = Collections.singletonList(new PonderStoryBoardEntry(DebugScenes::empty,
-				Create.ID, "debug/scene_1", ResourceLocation.fromNamespaceAndPath("minecraft", "stick")));
+				Create.ID, "debug/scene_1", Identifier.fromNamespaceAndPath("minecraft", "stick")));
 			scenes.addAll(PonderRegistry.compile(l));
 		}
 		lazyIndex = LerpedFloat.linear()
@@ -389,7 +389,7 @@ public class PonderUI extends NavigatableSimiScreen {
 		if (hasShiftDown()) {
 			List<PonderStoryBoardEntry> list = PonderRegistry.ALL.get(scene.getComponent());
 			PonderStoryBoardEntry sb = list.get(index);
-			ResourceLocation id = sb.getSchematicLocation();
+			Identifier id = sb.getSchematicLocation();
 			StructureTemplate activeTemplate = PonderRegistry.loadSchematic(id);
 			PonderWorld world = new PonderWorld(BlockPos.ZERO, Minecraft.getInstance().level);
 			StructurePlaceSettings settings = FabricPonderProcessing.makePlaceSettings(id);

@@ -19,7 +19,7 @@ import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
 import net.minecraft.world.InteractionHand;
 import net.minecraft.world.InteractionResult;
-import net.minecraft.world.ItemInteractionResult;
+import net.minecraft.world.InteractionResult;
 import net.minecraft.world.entity.Entity;
 import net.minecraft.world.entity.LivingEntity;
 import net.minecraft.world.entity.player.Player;
@@ -105,55 +105,55 @@ public class StationBlock extends Block implements IBE<StationBlockEntity>, IWre
 	}
 	
 	@Override
-	protected ItemInteractionResult useItemOn(ItemStack stack, BlockState state, Level pLevel, BlockPos pPos,
+	protected InteractionResult useItemOn(ItemStack stack, BlockState state, Level pLevel, BlockPos pPos,
 			Player pPlayer, InteractionHand pHand, BlockHitResult hitResult) {
 		
 		if (pPlayer == null || pPlayer.isShiftKeyDown())
-			return ItemInteractionResult.SKIP_DEFAULT_BLOCK_INTERACTION;
+			return InteractionResult.SKIP_DEFAULT_BLOCK_INTERACTION;
 		ItemStack itemInHand = pPlayer.getItemInHand(pHand);
 		if(itemInHand.isEmpty())
-			return ItemInteractionResult.PASS_TO_DEFAULT_BLOCK_INTERACTION;
+			return InteractionResult.PASS_TO_DEFAULT_BLOCK_INTERACTION;
 		
 		if (AllItems.WRENCH.isIn(itemInHand))
-			return ItemInteractionResult.SKIP_DEFAULT_BLOCK_INTERACTION;
+			return InteractionResult.SKIP_DEFAULT_BLOCK_INTERACTION;
 
 		if (itemInHand.getItem() == Items.FILLED_MAP) {
 			return onBlockEntityUse(pLevel, pPos, station -> {
 				if (pLevel.isClientSide)
-					return ItemInteractionResult.SUCCESS;
+					return InteractionResult.SUCCESS;
 
 				if (station.getStation() == null || station.getStation().getId() == null)
-					return ItemInteractionResult.FAIL;
+					return InteractionResult.FAIL;
 
 				MapItemSavedData savedData = MapItem.getSavedData(itemInHand, pLevel);
 				if (!(savedData instanceof StationMapData stationMapData))
-					return ItemInteractionResult.FAIL;
+					return InteractionResult.FAIL;
 
 				if (!stationMapData.toggleStation(pLevel, pPos, station))
-					return ItemInteractionResult.FAIL;
+					return InteractionResult.FAIL;
 
-				return ItemInteractionResult.SUCCESS;
+				return InteractionResult.SUCCESS;
 			});
 		}
 
-		ItemInteractionResult result = onBlockEntityUse(pLevel, pPos, station -> {
+		InteractionResult result = onBlockEntityUse(pLevel, pPos, station -> {
 			ItemStack autoSchedule = station.getAutoSchedule();
 			if (autoSchedule.isEmpty())
-				return ItemInteractionResult.SKIP_DEFAULT_BLOCK_INTERACTION;
+				return InteractionResult.SKIP_DEFAULT_BLOCK_INTERACTION;
 			if (pLevel.isClientSide)
-				return ItemInteractionResult.SUCCESS;
+				return InteractionResult.SUCCESS;
 			pPlayer.getInventory()
 				.placeItemBackInInventory(autoSchedule.copy());
 			station.depotBehaviour.removeHeldItem();
 			station.notifyUpdate();
 			AllSoundEvents.playItemPickup(pPlayer);
-			return ItemInteractionResult.SUCCESS;
+			return InteractionResult.SUCCESS;
 		});
 
-		if (result == ItemInteractionResult.SKIP_DEFAULT_BLOCK_INTERACTION)
+		if (result == InteractionResult.SKIP_DEFAULT_BLOCK_INTERACTION)
 			EnvExecutor.runWhenOn(EnvType.CLIENT,
 				() -> () -> withBlockEntityDo(pLevel, pPos, be -> this.displayScreen(be, pPlayer)));
-		return ItemInteractionResult.SUCCESS;
+		return InteractionResult.SUCCESS;
 		
 	}
 	
@@ -167,15 +167,15 @@ public class StationBlock extends Block implements IBE<StationBlockEntity>, IWre
 		InteractionResult result = onBlockEntityUse(pLevel, pPos, station -> {
 			ItemStack autoSchedule = station.getAutoSchedule();
 			if (autoSchedule.isEmpty())
-				return ItemInteractionResult.SKIP_DEFAULT_BLOCK_INTERACTION;
+				return InteractionResult.SKIP_DEFAULT_BLOCK_INTERACTION;
 			if (pLevel.isClientSide)
-				return ItemInteractionResult.SUCCESS;
+				return InteractionResult.SUCCESS;
 			pPlayer.getInventory()
 				.placeItemBackInInventory(autoSchedule.copy());
 			station.depotBehaviour.removeHeldItem();
 			station.notifyUpdate();
 			AllSoundEvents.playItemPickup(pPlayer);
-			return ItemInteractionResult.SUCCESS;
+			return InteractionResult.SUCCESS;
 		}).result();
 
 		if (result == InteractionResult.PASS)

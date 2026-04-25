@@ -6,12 +6,12 @@ import net.minecraft.client.renderer.BiomeColors;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Registry;
 import net.minecraft.resources.ResourceKey;
-import net.minecraft.resources.ResourceLocation;
+import net.minecraft.resources.Identifier;
 import net.minecraft.sounds.SoundEvents;
 import net.minecraft.world.entity.Entity;
 import net.minecraft.world.entity.Mob;
 import net.minecraft.world.entity.item.ItemEntity;
-import net.minecraft.world.level.BlockAndTintGetter;
+import net.minecraft.client.renderer.block.BlockAndTintGetter;
 import net.minecraft.world.level.BlockGetter;
 import net.minecraft.world.level.material.FluidState;
 import net.minecraft.world.level.pathfinder.PathType;
@@ -68,32 +68,32 @@ public class PortingLibFluids implements ModInitializer {
 //				{
 //					consumer.accept(new IClientFluidTypeExtensions()
 //					{
-//						private static final ResourceLocation UNDERWATER_LOCATION = ResourceLocation.fromNamespaceAndPath("textures/misc/underwater.png"),
-//								WATER_STILL = ResourceLocation.fromNamespaceAndPath("block/water_still"),
-//								WATER_FLOW = ResourceLocation.fromNamespaceAndPath("block/water_flow"),
-//								WATER_OVERLAY = ResourceLocation.fromNamespaceAndPath("block/water_overlay");
+//						private static final Identifier UNDERWATER_LOCATION = Identifier.fromNamespaceAndPath("textures/misc/underwater.png"),
+//								WATER_STILL = Identifier.fromNamespaceAndPath("block/water_still"),
+//								WATER_FLOW = Identifier.fromNamespaceAndPath("block/water_flow"),
+//								WATER_OVERLAY = Identifier.fromNamespaceAndPath("block/water_overlay");
 //
 //						@Override
-//						public ResourceLocation getStillTexture()
+//						public Identifier getStillTexture()
 //						{
 //							return WATER_STILL;
 //						}
 //
 //						@Override
-//						public ResourceLocation getFlowingTexture()
+//						public Identifier getFlowingTexture()
 //						{
 //							return WATER_FLOW;
 //						}
 //
 //						@Nullable
 //						@Override
-//						public ResourceLocation getOverlayTexture()
+//						public Identifier getOverlayTexture()
 //						{
 //							return WATER_OVERLAY;
 //						}
 //
 //						@Override
-//						public ResourceLocation getRenderOverlayTexture(Minecraft mc)
+//						public Identifier getRenderOverlayTexture(Minecraft mc)
 //						{
 //							return UNDERWATER_LOCATION;
 //						}
@@ -144,17 +144,17 @@ public class PortingLibFluids implements ModInitializer {
 //				{
 //					consumer.accept(new IClientFluidTypeExtensions()
 //					{
-//						private static final ResourceLocation LAVA_STILL = ResourceLocation.fromNamespaceAndPath("block/lava_still"),
-//								LAVA_FLOW = ResourceLocation.fromNamespaceAndPath("block/lava_flow");
+//						private static final Identifier LAVA_STILL = Identifier.fromNamespaceAndPath("block/lava_still"),
+//								LAVA_FLOW = Identifier.fromNamespaceAndPath("block/lava_flow");
 //
 //						@Override
-//						public ResourceLocation getStillTexture()
+//						public Identifier getStillTexture()
 //						{
 //							return LAVA_STILL;
 //						}
 //
 //						@Override
-//						public ResourceLocation getFlowingTexture()
+//						public Identifier getFlowingTexture()
 //						{
 //							return LAVA_FLOW;
 //						}

@@ -19,7 +19,7 @@ import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
 import net.minecraft.world.InteractionHand;
 import net.minecraft.world.InteractionResult;
-import net.minecraft.world.ItemInteractionResult;
+import net.minecraft.world.InteractionResult;
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.context.BlockPlaceContext;
@@ -88,10 +88,10 @@ public class ClipboardBlock extends FaceAttachedHorizontalDirectionalBlock
 	}
 	
 	@Override
-	protected ItemInteractionResult useItemOn(ItemStack stack, BlockState state, Level level, BlockPos pos,
+	protected InteractionResult useItemOn(ItemStack stack, BlockState state, Level level, BlockPos pos,
 			Player player, InteractionHand hand, BlockHitResult hitResult) {
 		
-		return ItemInteractionResult.PASS_TO_DEFAULT_BLOCK_INTERACTION;
+		return InteractionResult.PASS_TO_DEFAULT_BLOCK_INTERACTION;
 		
 	}
 	
@@ -107,7 +107,7 @@ public class ClipboardBlock extends FaceAttachedHorizontalDirectionalBlock
 		return onBlockEntityUse(pLevel, pPos, cbe -> {
 			if (pLevel.isClientSide())
 				EnvExecutor.runWhenOn(EnvType.CLIENT, () -> () -> openScreen(pPlayer, cbe.dataContainer, pPos));
-			return ItemInteractionResult.SUCCESS;
+			return InteractionResult.SUCCESS;
 		}).result();
 		
 	}

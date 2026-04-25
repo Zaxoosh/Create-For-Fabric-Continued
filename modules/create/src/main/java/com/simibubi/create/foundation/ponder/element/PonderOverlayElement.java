@@ -3,7 +3,7 @@ package com.simibubi.create.foundation.ponder.element;
 import com.simibubi.create.foundation.ponder.PonderScene;
 import com.simibubi.create.foundation.ponder.ui.PonderUI;
 
-import net.minecraft.client.gui.GuiGraphics;
+import net.minecraft.client.gui.GuiGraphicsExtractor;
 
 public abstract class PonderOverlayElement extends PonderElement {
 

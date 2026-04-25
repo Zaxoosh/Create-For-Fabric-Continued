@@ -13,7 +13,7 @@ import com.jozufozu.flywheel.core.shader.ProgramSpec;
 import com.mojang.logging.LogUtils;
 
 import net.minecraft.client.Minecraft;
-import net.minecraft.resources.ResourceLocation;
+import net.minecraft.resources.Identifier;
 import net.minecraft.world.level.Level;
 import net.minecraft.world.level.LevelAccessor;
 
@@ -55,7 +55,7 @@ public class Backend {
 	}
 
 	@Nullable
-	public static ProgramSpec getSpec(ResourceLocation name) {
+	public static ProgramSpec getSpec(Identifier name) {
 		return loader.get(name);
 	}
 

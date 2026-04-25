@@ -13,7 +13,7 @@ import io.github.fabricators_of_create.porting_lib_ufo.models.obj.ObjModel.Model
 import io.github.fabricators_of_create.porting_lib_ufo.models.obj.ObjModel.ModelMesh;
 import io.github.fabricators_of_create.porting_lib_ufo.models.obj.ObjModel.ModelObject;
 import io.github.fabricators_of_create.porting_lib_ufo.models.obj.ObjModel.ModelSettings;
-import net.minecraft.resources.ResourceLocation;
+import net.minecraft.resources.Identifier;
 import net.minecraft.world.phys.Vec2;
 
 public class ObjParser {
@@ -47,9 +47,9 @@ public class ObjParser {
 		if (materialLibraryOverrideLocation != null) {
 			String lib = materialLibraryOverrideLocation;
 			if (lib.contains(":")) {
-				mtllib = ObjLoader.INSTANCE.loadMaterialLibrary(ResourceLocation.parse(lib));
+				mtllib = ObjLoader.INSTANCE.loadMaterialLibrary(Identifier.parse(lib));
 			} else {
-				mtllib = ObjLoader.INSTANCE.loadMaterialLibrary(ResourceLocation.fromNamespaceAndPath(modelDomain, modelPath + lib));
+				mtllib = ObjLoader.INSTANCE.loadMaterialLibrary(Identifier.fromNamespaceAndPath(modelDomain, modelPath + lib));
 			}
 		}
 
@@ -64,9 +64,9 @@ public class ObjParser {
 
 					String lib = line[1];
 					if (lib.contains(":")) {
-						mtllib = ObjLoader.INSTANCE.loadMaterialLibrary(ResourceLocation.parse(lib));
+						mtllib = ObjLoader.INSTANCE.loadMaterialLibrary(Identifier.parse(lib));
 					} else {
-						mtllib = ObjLoader.INSTANCE.loadMaterialLibrary(ResourceLocation.fromNamespaceAndPath(modelDomain, modelPath + lib));
+						mtllib = ObjLoader.INSTANCE.loadMaterialLibrary(Identifier.fromNamespaceAndPath(modelDomain, modelPath + lib));
 					}
 					break;
 				}

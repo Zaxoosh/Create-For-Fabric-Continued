@@ -16,7 +16,7 @@ import net.minecraft.core.component.PatchedDataComponentMap;
 import net.minecraft.network.RegistryFriendlyByteBuf;
 import net.minecraft.network.codec.ByteBufCodecs;
 import net.minecraft.network.codec.StreamCodec;
-import net.minecraft.resources.ResourceLocation;
+import net.minecraft.resources.Identifier;
 import net.minecraft.world.item.Item;
 import net.minecraft.world.item.ItemStack;
 
@@ -43,7 +43,7 @@ public class ProcessingOutput {
 	
 	public static final Codec<ProcessingOutput> CODEC_RIGHT = RecordCodecBuilder.create(
 			instance -> instance.group(
-					ResourceLocation.CODEC.fieldOf("id").forGetter(po -> po.compatDatagenOutput.getFirst()),
+					Identifier.CODEC.fieldOf("id").forGetter(po -> po.compatDatagenOutput.getFirst()),
 					Codec.INT.optionalFieldOf("count").forGetter(po -> po.compatDatagenOutput.getSecond() == 1 ? 
 							Optional.empty() : Optional.ofNullable(po.compatDatagenOutput.getSecond())),
 					Codec.FLOAT.optionalFieldOf("chance").forGetter(po -> po.chance == 1 ? 
@@ -66,7 +66,7 @@ public class ProcessingOutput {
 		ProcessingOutput::new
 	);
 
-	private Pair<ResourceLocation, Integer> compatDatagenOutput;
+	private Pair<Identifier, Integer> compatDatagenOutput;
 	
 	public ProcessingOutput(Holder<Item> stack, Optional<Integer> count, Optional<DataComponentPatch> tag, Optional<Float> chance) {
 		this.stack = new ItemStack(stack.value(), 1);
@@ -85,7 +85,7 @@ public class ProcessingOutput {
 		}
 	}
 
-	public ProcessingOutput(Pair<ResourceLocation, Integer> item, float chance) {
+	public ProcessingOutput(Pair<Identifier, Integer> item, float chance) {
 		this.stack = ItemStack.EMPTY;
 		this.compatDatagenOutput = item;
 		this.chance = chance;
@@ -116,9 +116,9 @@ public class ProcessingOutput {
 
 //	public JsonElement serialize() {
 //		JsonObject json = new JsonObject();
-//		ResourceLocation resourceLocation = compatDatagenOutput == null ? RegisteredObjects.getKeyOrThrow(stack
+//		Identifier Identifier = compatDatagenOutput == null ? RegisteredObjects.getKeyOrThrow(stack
 //			.getItem()) : compatDatagenOutput.getFirst();
-//		json.addProperty("item", resourceLocation.toString());
+//		json.addProperty("item", Identifier.toString());
 //		int count = compatDatagenOutput == null ? stack.getCount() : compatDatagenOutput.getSecond();
 //		if (count != 1)
 //			json.addProperty("count", count);
@@ -138,7 +138,7 @@ public class ProcessingOutput {
 //		String itemId = GsonHelper.getAsString(json, "item");
 //		int count = GsonHelper.getAsInt(json, "count", 1);
 //		float chance = GsonHelper.isValidNode(json, "chance") ? GsonHelper.getAsFloat(json, "chance") : 1;
-//		ItemStack itemstack = new ItemStack(BuiltInRegistries.ITEM.get(ResourceLocation.fromNamespaceAndPath(itemId)), count);
+//		ItemStack itemstack = new ItemStack(BuiltInRegistries.ITEM.get(Identifier.fromNamespaceAndPath(itemId)), count);
 //
 //		if (GsonHelper.isValidNode(json, "nbt")) {
 //			try {

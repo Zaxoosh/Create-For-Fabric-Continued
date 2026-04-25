@@ -12,7 +12,7 @@ import com.google.common.collect.Lists;
 import com.jozufozu.flywheel.util.ResourceUtil;
 import com.jozufozu.flywheel.util.StringUtil;
 
-import net.minecraft.resources.ResourceLocation;
+import net.minecraft.resources.Identifier;
 import net.minecraft.server.packs.resources.Resource;
 import net.minecraft.server.packs.resources.ResourceManager;
 
@@ -24,12 +24,12 @@ public class ShaderSources implements SourceFinder {
 	public static final String SHADER_DIR_SLASH = SHADER_DIR + "/";
 	public static final ArrayList<String> EXTENSIONS = Lists.newArrayList(".vert", ".vsh", ".frag", ".fsh", ".glsl");
 
-	private final Map<ResourceLocation, SourceFile> shaderSources = new HashMap<>();
+	private final Map<Identifier, SourceFile> shaderSources = new HashMap<>();
 
 	public final Index index;
 
 	public ShaderSources(ResourceManager manager) {
-		Map<ResourceLocation, Resource> allShaders = manager.listResources(SHADER_DIR, loc -> {
+		Map<Identifier, Resource> allShaders = manager.listResources(SHADER_DIR, loc -> {
 			String path = loc.getPath();
 			for (String ext : EXTENSIONS) {
 				if (path.endsWith(ext)) return true;
@@ -41,7 +41,7 @@ public class ShaderSources implements SourceFinder {
 			try (InputStream inputStream = resource.open()) {
 				String source = StringUtil.readToString(inputStream);
 
-				ResourceLocation name = ResourceUtil.removePrefixUnchecked(location, SHADER_DIR_SLASH);
+				Identifier name = ResourceUtil.removePrefixUnchecked(location, SHADER_DIR_SLASH);
 
 				shaderSources.put(name, new SourceFile(this, name, source));
 			} catch (IOException ignored) {
@@ -54,7 +54,7 @@ public class ShaderSources implements SourceFinder {
 
 	@Override
 	@Nullable
-	public SourceFile findSource(ResourceLocation name) {
+	public SourceFile findSource(Identifier name) {
 
 		return shaderSources.get(name);
 	}

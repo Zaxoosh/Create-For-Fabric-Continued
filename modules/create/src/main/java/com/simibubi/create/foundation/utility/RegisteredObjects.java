@@ -6,7 +6,7 @@ import org.jetbrains.annotations.NotNull;
 
 import net.minecraft.core.particles.ParticleType;
 import net.minecraft.core.registries.BuiltInRegistries;
-import net.minecraft.resources.ResourceLocation;
+import net.minecraft.resources.Identifier;
 import net.minecraft.world.entity.EntityType;
 import net.minecraft.world.item.Item;
 import net.minecraft.world.item.alchemy.Potion;
@@ -18,8 +18,8 @@ import net.minecraft.world.level.material.Fluid;
 public final class RegisteredObjects {
 	// registry argument for easier porting to 1.19
 	@NotNull
-	public static <V> ResourceLocation getKeyOrThrow(Registry<V> registry, V value) {
-		ResourceLocation key = registry.getKey(value);
+	public static <V> Identifier getKeyOrThrow(Registry<V> registry, V value) {
+		Identifier key = registry.getKey(value);
 		if (key == null) {
 			throw new IllegalArgumentException("Could not get key for value " + value + "!");
 		}
@@ -27,42 +27,42 @@ public final class RegisteredObjects {
 	}
 
 	@NotNull
-	public static ResourceLocation getKeyOrThrow(Block value) {
+	public static Identifier getKeyOrThrow(Block value) {
 		return getKeyOrThrow(BuiltInRegistries.BLOCK, value);
 	}
 
 	@NotNull
-	public static ResourceLocation getKeyOrThrow(Item value) {
+	public static Identifier getKeyOrThrow(Item value) {
 		return getKeyOrThrow(BuiltInRegistries.ITEM, value);
 	}
 
 	@NotNull
-	public static ResourceLocation getKeyOrThrow(Fluid value) {
+	public static Identifier getKeyOrThrow(Fluid value) {
 		return getKeyOrThrow(BuiltInRegistries.FLUID, value);
 	}
 
 	@NotNull
-	public static ResourceLocation getKeyOrThrow(EntityType<?> value) {
+	public static Identifier getKeyOrThrow(EntityType<?> value) {
 		return getKeyOrThrow(BuiltInRegistries.ENTITY_TYPE, value);
 	}
 
 	@NotNull
-	public static ResourceLocation getKeyOrThrow(BlockEntityType<?> value) {
+	public static Identifier getKeyOrThrow(BlockEntityType<?> value) {
 		return getKeyOrThrow(BuiltInRegistries.BLOCK_ENTITY_TYPE, value);
 	}
 
 	@NotNull
-	public static ResourceLocation getKeyOrThrow(Potion value) {
+	public static Identifier getKeyOrThrow(Potion value) {
 		return getKeyOrThrow(BuiltInRegistries.POTION, value);
 	}
 
 	@NotNull
-	public static ResourceLocation getKeyOrThrow(ParticleType<?> value) {
+	public static Identifier getKeyOrThrow(ParticleType<?> value) {
 		return getKeyOrThrow(BuiltInRegistries.PARTICLE_TYPE, value);
 	}
 
 	@NotNull
-	public static ResourceLocation getKeyOrThrow(RecipeSerializer<?> value) {
+	public static Identifier getKeyOrThrow(RecipeSerializer<?> value) {
 		return getKeyOrThrow(BuiltInRegistries.RECIPE_SERIALIZER, value);
 	}
 }

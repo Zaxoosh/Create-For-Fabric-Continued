@@ -23,7 +23,7 @@ import com.simibubi.create.foundation.utility.Pair;
 
 import io.github.fabricators_of_create.porting_lib_ufo.mixin.accessors.client.accessor.AbstractSelectionList$EntryAccessor;
 import net.minecraft.ChatFormatting;
-import net.minecraft.client.gui.GuiGraphics;
+import net.minecraft.client.gui.GuiGraphicsExtractor;
 import net.minecraft.client.gui.components.AbstractSelectionList;
 import net.neoforged.neoforge.common.ModConfigSpec;
 

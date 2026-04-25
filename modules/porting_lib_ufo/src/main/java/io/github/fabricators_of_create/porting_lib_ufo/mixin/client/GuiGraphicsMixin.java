@@ -3,7 +3,7 @@ package io.github.fabricators_of_create.porting_lib_ufo.mixin.client;
 import java.util.List;
 import java.util.Optional;
 
-import net.minecraft.client.gui.GuiGraphics;
+import net.minecraft.client.gui.GuiGraphicsExtractor;
 
 import org.spongepowered.asm.mixin.Final;
 import org.spongepowered.asm.mixin.Mixin;

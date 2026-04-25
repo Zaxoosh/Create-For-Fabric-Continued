@@ -18,7 +18,7 @@ import net.minecraft.core.BlockPos;
 import net.minecraft.core.Vec3i;
 import net.minecraft.core.component.DataComponentType;
 import net.minecraft.core.component.DataComponents;
-import net.minecraft.resources.ResourceLocation;
+import net.minecraft.resources.Identifier;
 import net.minecraft.server.packs.resources.ResourceManager;
 import net.minecraft.server.packs.resources.ResourceManagerReloadListener;
 import net.minecraft.util.Mth;
@@ -37,7 +37,7 @@ public class BeltHelper {
 	public static Map<Item, Boolean> uprightCache = new Object2BooleanOpenHashMap<>();
 	public static final IdentifiableResourceReloadListener LISTENER = new SimpleSynchronousResourceReloadListener() {
 		@Override
-		public ResourceLocation getFabricId() {
+		public Identifier getFabricId() {
 			return Create.asResource("belt_helper");
 		}
 

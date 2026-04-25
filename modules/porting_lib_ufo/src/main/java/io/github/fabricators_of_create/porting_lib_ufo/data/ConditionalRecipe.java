@@ -17,7 +17,7 @@ import net.minecraft.data.recipes.RecipeOutput;
 import net.minecraft.network.FriendlyByteBuf;
 import net.minecraft.network.RegistryFriendlyByteBuf;
 import net.minecraft.network.codec.StreamCodec;
-import net.minecraft.resources.ResourceLocation;
+import net.minecraft.resources.Identifier;
 import net.minecraft.world.item.crafting.Recipe;
 import net.minecraft.world.item.crafting.RecipeSerializer;
 
@@ -31,7 +31,7 @@ public class ConditionalRecipe {
 	public static class Serializer<T extends Recipe<?>> implements RecipeSerializer<T> {
 		/*@SuppressWarnings("unchecked") // We return a nested one, so we can't know what type it is.
 		@Override
-		public T fromJson(ResourceLocation recipeId, JsonObject json) {
+		public T fromJson(Identifier recipeId, JsonObject json) {
 			JsonArray items = GsonHelper.getAsJsonArray(json, "recipes");
 			int idx = 0;
 			for (JsonElement ele : items) {
@@ -79,7 +79,7 @@ public class ConditionalRecipe {
 	public static class Builder {
 		private List<ResourceCondition[]> conditions = new ArrayList<>();
 		private List<RecipeOutput> recipes = new ArrayList<>();
-		private ResourceLocation advId;
+		private Identifier advId;
 		private ConditionalAdvancement.Builder adv;
 
 		private List<ResourceCondition> currentConditions = new ArrayList<>();
@@ -107,7 +107,7 @@ public class ConditionalRecipe {
 			return generateAdvancement(null);
 		}
 
-		public Builder generateAdvancement(@Nullable ResourceLocation id) {
+		public Builder generateAdvancement(@Nullable Identifier id) {
 			ConditionalAdvancement.Builder builder = ConditionalAdvancement.builder();
 			for(int i=0;i<recipes.size();i++) {
 				for(ResourceCondition cond : conditions.get(i))
@@ -122,10 +122,10 @@ public class ConditionalRecipe {
 		}
 
 		public Builder setAdvancement(String namespace, String path, ConditionalAdvancement.Builder advancement) {
-			return setAdvancement(ResourceLocation.fromNamespaceAndPath(namespace, path), advancement);
+			return setAdvancement(Identifier.fromNamespaceAndPath(namespace, path), advancement);
 		}
 
-		public Builder setAdvancement(@Nullable ResourceLocation id, ConditionalAdvancement.Builder advancement) {
+		public Builder setAdvancement(@Nullable Identifier id, ConditionalAdvancement.Builder advancement) {
 			if (this.adv != null)
 				throw new IllegalStateException("Invalid ConditionalRecipeBuilder, Advancement already set");
 			this.advId = id;
@@ -134,17 +134,17 @@ public class ConditionalRecipe {
 		}
 
 		public void build(Consumer<RecipeOutput> consumer, String namespace, String path) {
-			build(consumer, ResourceLocation.fromNamespaceAndPath(namespace, path));
+			build(consumer, Identifier.fromNamespaceAndPath(namespace, path));
 		}
 
-		public void build(Consumer<RecipeOutput> consumer, ResourceLocation id) {
+		public void build(Consumer<RecipeOutput> consumer, Identifier id) {
 			if (!currentConditions.isEmpty())
 				throw new IllegalStateException("Invalid ConditionalRecipe builder, Orphaned conditions");
 			if (recipes.isEmpty())
 				throw new IllegalStateException("Invalid ConditionalRecipe builder, No recipes");
 
 			if (advId == null && adv != null) {
-				advId = ResourceLocation.fromNamespaceAndPath(id.getNamespace(), "recipes/" + id.getPath());
+				advId = Identifier.fromNamespaceAndPath(id.getNamespace(), "recipes/" + id.getPath());
 			}
 
 			consumer.accept(new Finished(id, conditions, recipes, advId, adv));
@@ -152,13 +152,13 @@ public class ConditionalRecipe {
 	}
 
 	private static class Finished implements RecipeOutput {
-		private final ResourceLocation id;
+		private final Identifier id;
 		private final List<ResourceCondition[]> conditions;
 		private final List<RecipeOutput> recipes;
-		private final ResourceLocation advId;
+		private final Identifier advId;
 		private final ConditionalAdvancement.Builder adv;
 
-		private Finished(ResourceLocation id, List<ResourceCondition[]> conditions, List<RecipeOutput> recipes, @Nullable ResourceLocation advId, @Nullable ConditionalAdvancement.Builder adv) {
+		private Finished(Identifier id, List<ResourceCondition[]> conditions, List<RecipeOutput> recipes, @Nullable Identifier advId, @Nullable ConditionalAdvancement.Builder adv) {
 			this.id = id;
 			this.conditions = conditions;
 			this.recipes = recipes;
@@ -184,7 +184,7 @@ public class ConditionalRecipe {
 		}
 
 		@Override
-		public ResourceLocation getId() {
+		public Identifier getId() {
 			return id;
 		}
 
@@ -199,12 +199,12 @@ public class ConditionalRecipe {
 		}
 
 		@Override
-		public ResourceLocation getAdvancementId() {
+		public Identifier getAdvancementId() {
 			return advId;
 		}*/
 
 		@Override
-		public void accept(ResourceLocation var1, Recipe<?> var2, AdvancementHolder var3) {
+		public void accept(Identifier var1, Recipe<?> var2, AdvancementHolder var3) {
 			
 		}
 

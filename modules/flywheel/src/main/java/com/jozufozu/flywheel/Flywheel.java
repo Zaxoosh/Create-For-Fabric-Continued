@@ -32,7 +32,7 @@ import net.fabricmc.fabric.api.client.rendering.v1.WorldRenderEvents;
 import net.fabricmc.fabric.api.resource.ResourceManagerHelper;
 import net.fabricmc.loader.api.FabricLoader;
 import net.fabricmc.loader.api.Version;
-import net.minecraft.resources.ResourceLocation;
+import net.minecraft.resources.Identifier;
 import net.minecraft.server.packs.PackType;
 
 public class Flywheel implements ClientModInitializer {
@@ -102,8 +102,8 @@ public class Flywheel implements ClientModInitializer {
 		return version;
 	}
 
-	public static ResourceLocation rl(String path) {
-		return ResourceLocation.fromNamespaceAndPath(ID, path);
+	public static Identifier rl(String path) {
+		return Identifier.fromNamespaceAndPath(ID, path);
 	}
 	
 	class FlywheelModelPlugin implements ModelLoadingPlugin {

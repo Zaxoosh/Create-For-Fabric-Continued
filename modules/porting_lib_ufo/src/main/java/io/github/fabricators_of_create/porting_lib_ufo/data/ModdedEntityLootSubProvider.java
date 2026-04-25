@@ -14,7 +14,7 @@ import net.minecraft.core.HolderLookup;
 import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.data.loot.EntityLootSubProvider;
 import net.minecraft.resources.ResourceKey;
-import net.minecraft.resources.ResourceLocation;
+import net.minecraft.resources.Identifier;
 import net.minecraft.world.entity.EntityType;
 import net.minecraft.world.entity.MobCategory;
 import net.minecraft.world.flag.FeatureFlagSet;
@@ -44,9 +44,9 @@ public abstract class ModdedEntityLootSubProvider extends EntityLootSubProvider 
 			if (entitytype.isEnabled(this.allowed)) {
 				if (canHaveLootTable(entitytype)) {
 					Map<ResourceKey<LootTable>, LootTable.Builder> map = this.map.remove(entitytype);
-					ResourceKey<LootTable> resourcelocation = entitytype.getDefaultLootTable();
-					if (!resourcelocation.equals(BuiltInLootTables.EMPTY) && entitytype.isEnabled(this.required) && (map == null || !map.containsKey(resourcelocation))) {
-						throw new IllegalStateException(String.format(Locale.ROOT, "Missing loottable '%s' for '%s'", resourcelocation, entityTypeReference.key().location()));
+					ResourceKey<LootTable> Identifier = entitytype.getDefaultLootTable();
+					if (!Identifier.equals(BuiltInLootTables.EMPTY) && entitytype.isEnabled(this.required) && (map == null || !map.containsKey(Identifier))) {
+						throw new IllegalStateException(String.format(Locale.ROOT, "Missing loottable '%s' for '%s'", Identifier, entityTypeReference.key().location()));
 					}
 
 					if (map != null) {

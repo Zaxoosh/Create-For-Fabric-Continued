@@ -33,7 +33,7 @@ import net.minecraft.advancements.critereon.RecipeUnlockedTrigger;
 import net.minecraft.core.NonNullList;
 import net.minecraft.data.recipes.RecipeBuilder;
 import net.minecraft.data.recipes.RecipeOutput;
-import net.minecraft.resources.ResourceLocation;
+import net.minecraft.resources.Identifier;
 import net.minecraft.tags.TagKey;
 import net.minecraft.world.item.Item;
 import net.minecraft.world.item.ItemStack;
@@ -49,7 +49,7 @@ public class ProcessingRecipeBuilder<T extends ProcessingRecipe<?>> {
 	protected ProcessingRecipeParams params;
 	protected List<ResourceCondition> recipeConditions;
 
-	public ProcessingRecipeBuilder(ProcessingRecipeFactory<T> factory, ResourceLocation recipeId) {
+	public ProcessingRecipeBuilder(ProcessingRecipeFactory<T> factory, Identifier recipeId) {
 		params = new ProcessingRecipeParams(recipeId);
 		recipeConditions = new ArrayList<>();
 		this.factory = factory;
@@ -123,7 +123,7 @@ public class ProcessingRecipeBuilder<T extends ProcessingRecipe<?>> {
 		RecipeOutput consumer2 = new RecipeOutput() {
 
 			@Override
-			public void accept(ResourceLocation var1, Recipe<?> var2, AdvancementHolder var3) {
+			public void accept(Identifier var1, Recipe<?> var2, AdvancementHolder var3) {
 				if(conds.length != 0)
 					FabricDataGenHelper.addConditions(var2, conds);
 				consumer.accept(var1, var2, var3);
@@ -137,8 +137,8 @@ public class ProcessingRecipeBuilder<T extends ProcessingRecipe<?>> {
 		};
 		
 		ProcessingRecipe<?> recipe = build();
-		ResourceLocation typeId = recipe.getTypeInfo().getId();
-		ResourceLocation id = ResourceLocation.fromNamespaceAndPath(params.id.getNamespace(),
+		Identifier typeId = recipe.getTypeInfo().getId();
+		Identifier id = Identifier.fromNamespaceAndPath(params.id.getNamespace(),
 				typeId.getPath() + "/" + params.id.getPath());
 		consumer2.accept(id, recipe, null);
 	}
@@ -180,7 +180,7 @@ public class ProcessingRecipeBuilder<T extends ProcessingRecipe<?>> {
 		return this;
 	}
 
-	public ProcessingRecipeBuilder<T> require(ResourceLocation ingredient) {
+	public ProcessingRecipeBuilder<T> require(Identifier ingredient) {
 		params.ingredients.add(DataIngredient.ingredient(null, ingredient));
 		return this;
 	}
@@ -226,7 +226,7 @@ public class ProcessingRecipeBuilder<T extends ProcessingRecipe<?>> {
 		return output(new ProcessingOutput(Pair.of(mod.asResource(id), amount), chance));
 	}
 
-	public ProcessingRecipeBuilder<T> output(float chance, ResourceLocation registryName, int amount) {
+	public ProcessingRecipeBuilder<T> output(float chance, Identifier registryName, int amount) {
 		return output(new ProcessingOutput(Pair.of(registryName, amount), chance));
 	}
 
@@ -274,7 +274,7 @@ public class ProcessingRecipeBuilder<T extends ProcessingRecipe<?>> {
 
 	public static class ProcessingRecipeParams {
 
-		protected ResourceLocation id;
+		protected Identifier id;
 		protected NonNullList<Ingredient> ingredients;
 		protected NonNullList<ProcessingOutput> results;
 		protected NonNullList<FluidIngredient> fluidIngredients;
@@ -284,7 +284,7 @@ public class ProcessingRecipeBuilder<T extends ProcessingRecipe<?>> {
 
 		public boolean keepHeldItem;
 
-		protected ProcessingRecipeParams(ResourceLocation id) {
+		protected ProcessingRecipeParams(Identifier id) {
 			this.id = id;
 			ingredients = NonNullList.create();
 			results = NonNullList.create();
@@ -300,7 +300,7 @@ public class ProcessingRecipeBuilder<T extends ProcessingRecipe<?>> {
 //
 //		private List<ResourceCondition> recipeConditions;
 //		private RecipeOutput wrapper;
-//		private ResourceLocation id;
+//		private Identifier id;
 //		private S recipe;
 //		
 //		
@@ -309,12 +309,12 @@ public class ProcessingRecipeBuilder<T extends ProcessingRecipe<?>> {
 //			this.recipe = recipe;
 //			this.recipeConditions = recipeConditions;
 //			IRecipeTypeInfo recipeType = this.recipe.getTypeInfo();
-//			ResourceLocation typeId = recipeType.getId();
+//			Identifier typeId = recipeType.getId();
 //
 //			if (!(recipeType.getSerializer() instanceof ProcessingRecipeSerializer))
 //				throw new IllegalStateException("Cannot datagen ProcessingRecipe of type: " + typeId);
 //
-//			this.id = ResourceLocation.fromNamespaceAndPath(recipe.getId().getNamespace(),
+//			this.id = Identifier.fromNamespaceAndPath(recipe.getId().getNamespace(),
 //					typeId.getPath() + "/" + recipe.getId().getPath());
 //			this.serializer = (ProcessingRecipeSerializer<S>) recipe.getSerializer();
 //		}
@@ -331,7 +331,7 @@ public class ProcessingRecipeBuilder<T extends ProcessingRecipe<?>> {
 //		}
 //
 //		@Override
-//		public void accept(ResourceLocation location, Recipe<?> var2, AdvancementHolder var3) {
+//		public void accept(Identifier location, Recipe<?> var2, AdvancementHolder var3) {
 //			
 //		}
 //

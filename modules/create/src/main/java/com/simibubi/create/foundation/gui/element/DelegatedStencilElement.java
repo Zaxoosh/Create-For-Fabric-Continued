@@ -3,7 +3,7 @@ package com.simibubi.create.foundation.gui.element;
 import com.simibubi.create.foundation.gui.UIRenderHelper;
 import com.simibubi.create.foundation.utility.Color;
 
-import net.minecraft.client.gui.GuiGraphics;
+import net.minecraft.client.gui.GuiGraphicsExtractor;
 
 public class DelegatedStencilElement extends StencilElement {
 

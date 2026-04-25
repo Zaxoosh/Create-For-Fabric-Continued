@@ -15,15 +15,15 @@ import com.jozufozu.flywheel.backend.gl.shader.GlProgram;
 import com.jozufozu.flywheel.backend.gl.shader.GlShader;
 
 import it.unimi.dsi.fastutil.objects.ObjectArrayList;
-import net.minecraft.resources.ResourceLocation;
+import net.minecraft.resources.Identifier;
 
 public class ProgramAssembler {
 	public final int program;
-	private final ResourceLocation name;
+	private final Identifier name;
 
 	private final List<GlShader> shaders = new ObjectArrayList<>();
 
-	public ProgramAssembler(ResourceLocation name) {
+	public ProgramAssembler(Identifier name) {
 		this.name = name;
 		this.program = glCreateProgram();
 	}

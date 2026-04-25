@@ -54,7 +54,7 @@ import net.minecraft.core.HolderLookup;
 import net.minecraft.core.RegistryAccess;
 import net.minecraft.core.registries.Registries;
 import net.minecraft.resources.ResourceKey;
-import net.minecraft.resources.ResourceLocation;
+import net.minecraft.resources.Identifier;
 import net.minecraft.world.entity.Entity;
 import net.minecraft.world.item.alchemy.PotionBrewing;
 import net.minecraft.world.item.enchantment.Enchantment;
@@ -183,8 +183,8 @@ public class Create implements ModInitializer {
 //		});
 	}
 
-	public static ResourceLocation asResource(String path) {
-		return ResourceLocation.fromNamespaceAndPath(ID, path);
+	public static Identifier asResource(String path) {
+		return Identifier.fromNamespaceAndPath(ID, path);
 	}
 	
 	public static PotionBrewing getPotionBrewing() {
@@ -215,7 +215,7 @@ public class Create implements ModInitializer {
 		return getRegistryAccess().lookup(Registries.ENCHANTMENT).get().get(ResourceKey.create(Registries.ENCHANTMENT.location(), entry.getId())).get();
 	}
 	
-	public static Holder<Enchantment> getHolderForEnchantment(ResourceLocation entry){
+	public static Holder<Enchantment> getHolderForEnchantment(Identifier entry){
 		if(provFromDatagen != null)
 			return provFromDatagen.lookup(Registries.ENCHANTMENT).get().get(ResourceKey.create(Registries.ENCHANTMENT.location(), entry)).get();
 		return getRegistryAccess().lookup(Registries.ENCHANTMENT).get().get(ResourceKey.create(Registries.ENCHANTMENT.location(), entry)).get();

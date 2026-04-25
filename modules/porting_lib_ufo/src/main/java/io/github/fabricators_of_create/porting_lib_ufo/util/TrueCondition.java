@@ -12,10 +12,10 @@ import net.fabricmc.fabric.api.resource.conditions.v1.ResourceConditionType;
 import net.fabricmc.fabric.api.resource.conditions.v1.ResourceConditions;
 import net.fabricmc.fabric.impl.resource.conditions.conditions.TrueResourceCondition;
 import net.minecraft.core.HolderLookup.Provider;
-import net.minecraft.resources.ResourceLocation;
+import net.minecraft.resources.Identifier;
 
 public class TrueCondition implements ResourceCondition {
-	public static final ResourceLocation ID = PortingLib.id("true");
+	public static final Identifier ID = PortingLib.id("true");
 	public static final TrueCondition INSTANCE = new TrueCondition();
 	public static final MapCodec<TrueCondition> CODEC = MapCodec.unit(TrueCondition::new);
 	public static final ResourceConditionType<TrueCondition> TYPE = ResourceConditionType.create(ID, TrueCondition.CODEC);

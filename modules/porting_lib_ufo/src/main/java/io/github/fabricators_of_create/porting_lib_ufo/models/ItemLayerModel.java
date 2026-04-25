@@ -26,7 +26,7 @@ import net.minecraft.client.resources.model.ModelBaker;
 import net.minecraft.client.resources.model.ModelBakery;
 import net.minecraft.client.resources.model.ModelState;
 import net.minecraft.client.resources.model.UnbakedModel;
-import net.minecraft.resources.ResourceLocation;
+import net.minecraft.resources.Identifier;
 
 public class ItemLayerModel implements UnbakedModel {
 	private final BlockModel owner;
@@ -41,12 +41,12 @@ public class ItemLayerModel implements UnbakedModel {
 	}
 
 	@Override
-	public Collection<ResourceLocation> getDependencies() {
+	public Collection<Identifier> getDependencies() {
 		return Collections.emptyList();
 	}
 
 	@Override
-	public void resolveParents(Function<ResourceLocation, UnbakedModel> modelGetter) {}
+	public void resolveParents(Function<Identifier, UnbakedModel> modelGetter) {}
 
 	@Nullable
 	@Override

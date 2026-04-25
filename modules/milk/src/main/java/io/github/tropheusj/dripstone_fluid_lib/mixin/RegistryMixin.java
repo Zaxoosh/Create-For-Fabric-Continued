@@ -13,21 +13,21 @@ import net.fabricmc.fabric.api.particle.v1.FabricParticleTypes;
 import net.minecraft.core.Registry;
 import net.minecraft.core.particles.SimpleParticleType;
 import net.minecraft.core.registries.BuiltInRegistries;
-import net.minecraft.resources.ResourceLocation;
+import net.minecraft.resources.Identifier;
 
 @Mixin(Registry.class)
 public interface RegistryMixin {
-	@Inject(at = @At("HEAD"), method = "register(Lnet/minecraft/core/Registry;Lnet/minecraft/resources/ResourceLocation;Ljava/lang/Object;)Ljava/lang/Object;")
-	private static <V, T extends V> void dripstone_fluid_lib$register(Registry<V> registry, ResourceLocation id, T entry, CallbackInfoReturnable<T> cir) {
+	@Inject(at = @At("HEAD"), method = "register(Lnet/minecraft/core/Registry;Lnet/minecraft/resources/Identifier;Ljava/lang/Object;)Ljava/lang/Object;")
+	private static <V, T extends V> void dripstone_fluid_lib$register(Registry<V> registry, Identifier id, T entry, CallbackInfoReturnable<T> cir) {
 		if (entry instanceof DripstoneInteractingFluid interactingFluid) {
 			SimpleParticleType hang = Registry.register(BuiltInRegistries.PARTICLE_TYPE,
-					ResourceLocation.fromNamespaceAndPath(id.getNamespace(), id.getPath() + "_dripstone_lib_particle_type_hang"),
+					Identifier.fromNamespaceAndPath(id.getNamespace(), id.getPath() + "_dripstone_lib_particle_type_hang"),
 					FabricParticleTypes.simple());
 			SimpleParticleType fall = Registry.register(BuiltInRegistries.PARTICLE_TYPE,
-					ResourceLocation.fromNamespaceAndPath(id.getNamespace(), id.getPath() + "_dripstone_lib_particle_type_fall"),
+					Identifier.fromNamespaceAndPath(id.getNamespace(), id.getPath() + "_dripstone_lib_particle_type_fall"),
 					FabricParticleTypes.simple());
 			SimpleParticleType splash = Registry.register(BuiltInRegistries.PARTICLE_TYPE,
-					ResourceLocation.fromNamespaceAndPath(id.getNamespace(), id.getPath() + "_dripstone_lib_particle_type_splash"),
+					Identifier.fromNamespaceAndPath(id.getNamespace(), id.getPath() + "_dripstone_lib_particle_type_splash"),
 					FabricParticleTypes.simple());
 			Constants.FLUIDS_TO_PARTICLES.put(interactingFluid, new ParticleTypeSet(hang, fall, splash));
 		}

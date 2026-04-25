@@ -28,7 +28,7 @@ import com.simibubi.create.infrastructure.config.CClient;
 
 import io.github.fabricators_of_create.porting_lib_ufo.util.client.ScreenUtils;
 import net.minecraft.client.Minecraft;
-import net.minecraft.client.gui.GuiGraphics;
+import net.minecraft.client.gui.GuiGraphicsExtractor;
 import net.minecraft.client.multiplayer.ClientLevel;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;

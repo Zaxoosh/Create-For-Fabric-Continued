@@ -3,7 +3,7 @@ package com.simibubi.create.content.contraptions.render;
 import com.jozufozu.flywheel.backend.instancing.instancing.InstancedMaterialGroup;
 import com.jozufozu.flywheel.backend.instancing.instancing.InstancingEngine;
 
-import net.minecraft.client.renderer.RenderType;
+import net.minecraft.client.renderer.rendertype.RenderType;
 
 public class ContraptionGroup<P extends ContraptionProgram> extends InstancedMaterialGroup<P> {
 

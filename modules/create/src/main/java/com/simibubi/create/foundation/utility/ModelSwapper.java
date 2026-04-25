@@ -22,7 +22,7 @@ import net.minecraft.client.renderer.block.BlockModelShaper;
 import net.minecraft.client.resources.model.BakedModel;
 import net.minecraft.client.resources.model.ModelBakery;
 import net.minecraft.client.resources.model.ModelResourceLocation;
-import net.minecraft.resources.ResourceLocation;
+import net.minecraft.resources.Identifier;
 import net.minecraft.world.item.Item;
 import net.minecraft.world.level.block.Block;
 
@@ -31,7 +31,7 @@ public class ModelSwapper implements AfterBake {
 	protected CustomBlockModels customBlockModels = new CustomBlockModels();
 	protected CustomItemModels customItemModels = new CustomItemModels();
 
-	private Map<ResourceLocation, NonNullFunction<BakedModel, ? extends BakedModel>> swaps = null;
+	private Map<Identifier, NonNullFunction<BakedModel, ? extends BakedModel>> swaps = null;
 
 	public CustomBlockModels getCustomBlockModels() {
 		return customBlockModels;
@@ -49,7 +49,7 @@ public class ModelSwapper implements AfterBake {
 	public BakedModel modifyModelAfterBake(BakedModel model, Context context) {
 		if (swaps == null)
 			collectSwaps();
-		ResourceLocation id = context.resourceId() == null ? context.topLevelId().id() : context.resourceId();
+		Identifier id = context.resourceId() == null ? context.topLevelId().id() : context.resourceId();
 		NonNullFunction<BakedModel, ? extends BakedModel> swap = swaps.get(id);
 		//LogUtils.getLogger().info("Swap: "+id+" -> "+swap);
 		return swap != null ? swap.apply(model) : model;
@@ -65,7 +65,7 @@ public class ModelSwapper implements AfterBake {
 
 	public static List<ModelResourceLocation> getAllBlockStateModelLocations(Block block) {
 		List<ModelResourceLocation> models = new ArrayList<>();
-		ResourceLocation blockRl = RegisteredObjects.getKeyOrThrow(block);
+		Identifier blockRl = RegisteredObjects.getKeyOrThrow(block);
 		block.getStateDefinition()
 			.getPossibleStates()
 			.forEach(state -> {

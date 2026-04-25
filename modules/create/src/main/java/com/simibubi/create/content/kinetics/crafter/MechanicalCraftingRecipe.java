@@ -13,7 +13,7 @@ import com.simibubi.create.AllRecipeTypes;
 import net.minecraft.core.NonNullList;
 import net.minecraft.network.RegistryFriendlyByteBuf;
 import net.minecraft.network.codec.StreamCodec;
-import net.minecraft.resources.ResourceLocation;
+import net.minecraft.resources.Identifier;
 import net.minecraft.util.ExtraCodecs;
 import net.minecraft.world.inventory.CraftingContainer;
 import net.minecraft.world.item.ItemStack;
@@ -31,7 +31,7 @@ public class MechanicalCraftingRecipe extends ShapedRecipe {
 
 	private boolean acceptMirrored;
 
-	public MechanicalCraftingRecipe(ResourceLocation idIn, String groupIn, int recipeWidthIn, int recipeHeightIn,
+	public MechanicalCraftingRecipe(Identifier idIn, String groupIn, int recipeWidthIn, int recipeHeightIn,
 		NonNullList<Ingredient> recipeItemsIn, Optional<Data> data, ItemStack recipeOutputIn, boolean acceptMirrored) {
 		super(groupIn, CraftingBookCategory.MISC, new ShapedRecipePattern(recipeWidthIn, recipeHeightIn, recipeItemsIn, data), recipeOutputIn);
 		//super(groupIn, CraftingBookCategory.MISC, null, recipeOutputIn);
@@ -39,7 +39,7 @@ public class MechanicalCraftingRecipe extends ShapedRecipe {
 	}
 
 	public static MechanicalCraftingRecipe fromShaped(ShapedRecipe recipe, boolean acceptMirrored) {
-		return new MechanicalCraftingRecipe(ResourceLocation.parse(""), recipe.getGroup(), recipe.getWidth(), recipe.getHeight(),
+		return new MechanicalCraftingRecipe(Identifier.parse(""), recipe.getGroup(), recipe.getWidth(), recipe.getHeight(),
 			recipe.getIngredients(), recipe.pattern.data, recipe.getResultItem(null), acceptMirrored);
 	}
 

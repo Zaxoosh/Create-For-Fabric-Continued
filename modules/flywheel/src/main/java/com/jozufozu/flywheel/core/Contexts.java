@@ -9,7 +9,7 @@ import com.jozufozu.flywheel.core.source.Resolver;
 import com.jozufozu.flywheel.event.GatherContextEvent;
 import com.jozufozu.flywheel.util.ResourceUtil;
 
-import net.minecraft.resources.ResourceLocation;
+import net.minecraft.resources.Identifier;
 
 public class Contexts {
 
@@ -27,7 +27,7 @@ public class Contexts {
 	}
 
 	public static class Names {
-		public static final ResourceLocation CRUMBLING = Flywheel.rl("context/crumbling");
-		public static final ResourceLocation WORLD = Flywheel.rl("context/world");
+		public static final Identifier CRUMBLING = Flywheel.rl("context/crumbling");
+		public static final Identifier WORLD = Flywheel.rl("context/world");
 	}
 }

@@ -28,7 +28,7 @@ import net.minecraft.data.DataProvider;
 import net.minecraft.data.PackOutput;
 import net.minecraft.data.loot.LootTableProvider;
 import net.minecraft.resources.ResourceKey;
-import net.minecraft.resources.ResourceLocation;
+import net.minecraft.resources.Identifier;
 import net.minecraft.util.ProblemReporter;
 import net.minecraft.world.RandomSequence;
 import net.minecraft.world.level.levelgen.RandomSupport;
@@ -103,8 +103,8 @@ public class ModdedLootTableProvider extends LootTableProvider {
 	}
 
 	protected void validate(Map<ResourceKey<LootTable>, LootTable> map, ValidationContext validationcontext) {
-		for (ResourceKey<LootTable> resourcelocation : Sets.difference(this.requiredTables, map.keySet())) {
-			validationcontext.reportProblem("Missing built-in table: " + resourcelocation);
+		for (ResourceKey<LootTable> Identifier : Sets.difference(this.requiredTables, map.keySet())) {
+			validationcontext.reportProblem("Missing built-in table: " + Identifier);
 		}
 
 		map.forEach((id, lootTable) -> {

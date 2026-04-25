@@ -4,18 +4,18 @@ import java.util.ArrayList;
 import java.util.Collections;
 import java.util.List;
 
-import net.minecraft.resources.ResourceLocation;
+import net.minecraft.resources.Identifier;
 
 public class PonderStoryBoardEntry {
 
 	private final PonderStoryBoard board;
 	private final String namespace;
-	private final ResourceLocation schematicLocation;
-	private final ResourceLocation component;
+	private final Identifier schematicLocation;
+	private final Identifier component;
 	private final List<PonderTag> tags;
 
-	public PonderStoryBoardEntry(PonderStoryBoard board, String namespace, ResourceLocation schematicLocation,
-			ResourceLocation component) {
+	public PonderStoryBoardEntry(PonderStoryBoard board, String namespace, Identifier schematicLocation,
+			Identifier component) {
 		this.board = board;
 		this.namespace = namespace;
 		this.schematicLocation = schematicLocation;
@@ -24,8 +24,8 @@ public class PonderStoryBoardEntry {
 	}
 
 	public PonderStoryBoardEntry(PonderStoryBoard board, String namespace, String schematicPath,
-			ResourceLocation component) {
-		this(board, namespace, ResourceLocation.fromNamespaceAndPath(namespace, schematicPath), component);
+			Identifier component) {
+		this(board, namespace, Identifier.fromNamespaceAndPath(namespace, schematicPath), component);
 	}
 
 	public PonderStoryBoard getBoard() {
@@ -36,11 +36,11 @@ public class PonderStoryBoardEntry {
 		return namespace;
 	}
 
-	public ResourceLocation getSchematicLocation() {
+	public Identifier getSchematicLocation() {
 		return schematicLocation;
 	}
 
-	public ResourceLocation getComponent() {
+	public Identifier getComponent() {
 		return component;
 	}
 

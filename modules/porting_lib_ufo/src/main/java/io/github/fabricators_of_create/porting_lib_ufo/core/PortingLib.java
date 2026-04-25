@@ -5,7 +5,7 @@ import net.fabricmc.loader.api.FabricLoader;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 
-import net.minecraft.resources.ResourceLocation;
+import net.minecraft.resources.Identifier;
 
 /**
  * Core constants and utils.
@@ -17,7 +17,7 @@ public class PortingLib {
 	public static final boolean DEBUG = FabricLoader.getInstance().isDevelopmentEnvironment()
 			|| Boolean.getBoolean("portingLib.debug");
 
-	public static ResourceLocation id(String path) {
-		return ResourceLocation.fromNamespaceAndPath(ID, path);
+	public static Identifier id(String path) {
+		return Identifier.fromNamespaceAndPath(ID, path);
 	}
 }

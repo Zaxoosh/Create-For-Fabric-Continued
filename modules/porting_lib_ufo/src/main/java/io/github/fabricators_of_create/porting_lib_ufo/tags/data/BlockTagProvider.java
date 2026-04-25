@@ -10,7 +10,7 @@ import net.fabricmc.fabric.api.datagen.v1.provider.FabricTagProvider;
 import net.fabricmc.fabric.api.datagen.v1.provider.FabricTagProvider.FabricTagBuilder;
 import net.minecraft.core.HolderLookup;
 import net.minecraft.core.registries.BuiltInRegistries;
-import net.minecraft.resources.ResourceLocation;
+import net.minecraft.resources.Identifier;
 import net.minecraft.tags.BlockTags;
 import net.minecraft.tags.TagKey;
 import net.minecraft.world.item.DyeColor;
@@ -156,62 +156,62 @@ public final class BlockTagProvider extends FabricTagProvider.BlockTagProvider {
 //		tagWithOptionalLegacy(Tags.Blocks.CHESTS_ENDER);
 //		tagWithOptionalLegacy(Tags.Blocks.CHESTS_TRAPPED);
 //		tagWithOptionalLegacy(Tags.Blocks.CHESTS_WOODEN);
-		tag(Tags.Blocks.COBBLESTONES).addOptionalTag(ResourceLocation.fromNamespaceAndPath("forge", "cobblestone"));
-		tag(Tags.Blocks.COBBLESTONES_NORMAL).addOptionalTag(ResourceLocation.fromNamespaceAndPath("forge", "cobblestone/normal"));
-		tag(Tags.Blocks.COBBLESTONES_INFESTED).addOptionalTag(ResourceLocation.fromNamespaceAndPath("forge", "cobblestone/infested"));
-		tag(Tags.Blocks.COBBLESTONES_MOSSY).addOptionalTag(ResourceLocation.fromNamespaceAndPath("forge", "cobblestone/mossy"));
-		tag(Tags.Blocks.COBBLESTONES_DEEPSLATE).addOptionalTag(ResourceLocation.fromNamespaceAndPath("forge", "cobblestone/deepslate"));
+		tag(Tags.Blocks.COBBLESTONES).addOptionalTag(Identifier.fromNamespaceAndPath("forge", "cobblestone"));
+		tag(Tags.Blocks.COBBLESTONES_NORMAL).addOptionalTag(Identifier.fromNamespaceAndPath("forge", "cobblestone/normal"));
+		tag(Tags.Blocks.COBBLESTONES_INFESTED).addOptionalTag(Identifier.fromNamespaceAndPath("forge", "cobblestone/infested"));
+		tag(Tags.Blocks.COBBLESTONES_MOSSY).addOptionalTag(Identifier.fromNamespaceAndPath("forge", "cobblestone/mossy"));
+		tag(Tags.Blocks.COBBLESTONES_DEEPSLATE).addOptionalTag(Identifier.fromNamespaceAndPath("forge", "cobblestone/deepslate"));
 		tag(Tags.Blocks.DYED_BLACK)
-				.addOptionalTag(ResourceLocation.fromNamespaceAndPath("forge", "glass/black"))
-				.addOptionalTag(ResourceLocation.fromNamespaceAndPath("forge", "stained_glass/black"));
+				.addOptionalTag(Identifier.fromNamespaceAndPath("forge", "glass/black"))
+				.addOptionalTag(Identifier.fromNamespaceAndPath("forge", "stained_glass/black"));
 		tag(Tags.Blocks.DYED_BLUE)
-				.addOptionalTag(ResourceLocation.fromNamespaceAndPath("forge", "glass/blue"))
-				.addOptionalTag(ResourceLocation.fromNamespaceAndPath("forge", "stained_glass/blue"));
+				.addOptionalTag(Identifier.fromNamespaceAndPath("forge", "glass/blue"))
+				.addOptionalTag(Identifier.fromNamespaceAndPath("forge", "stained_glass/blue"));
 		tag(Tags.Blocks.DYED_BROWN)
-				.addOptionalTag(ResourceLocation.fromNamespaceAndPath("forge", "glass/brown"))
-				.addOptionalTag(ResourceLocation.fromNamespaceAndPath("forge", "stained_glass/brown"));
+				.addOptionalTag(Identifier.fromNamespaceAndPath("forge", "glass/brown"))
+				.addOptionalTag(Identifier.fromNamespaceAndPath("forge", "stained_glass/brown"));
 		tag(Tags.Blocks.DYED_CYAN)
-				.addOptionalTag(ResourceLocation.fromNamespaceAndPath("forge", "glass/cyan"))
-				.addOptionalTag(ResourceLocation.fromNamespaceAndPath("forge", "stained_glass/cyan"));
+				.addOptionalTag(Identifier.fromNamespaceAndPath("forge", "glass/cyan"))
+				.addOptionalTag(Identifier.fromNamespaceAndPath("forge", "stained_glass/cyan"));
 		tag(Tags.Blocks.DYED_GRAY)
-				.addOptionalTag(ResourceLocation.fromNamespaceAndPath("forge", "glass/gray"))
-				.addOptionalTag(ResourceLocation.fromNamespaceAndPath("forge", "stained_glass/gray"));
+				.addOptionalTag(Identifier.fromNamespaceAndPath("forge", "glass/gray"))
+				.addOptionalTag(Identifier.fromNamespaceAndPath("forge", "stained_glass/gray"));
 		tag(Tags.Blocks.DYED_GREEN)
-				.addOptionalTag(ResourceLocation.fromNamespaceAndPath("forge", "glass/green"))
-				.addOptionalTag(ResourceLocation.fromNamespaceAndPath("forge", "stained_glass/green"));
+				.addOptionalTag(Identifier.fromNamespaceAndPath("forge", "glass/green"))
+				.addOptionalTag(Identifier.fromNamespaceAndPath("forge", "stained_glass/green"));
 		tag(Tags.Blocks.DYED_LIGHT_BLUE)
-				.addOptionalTag(ResourceLocation.fromNamespaceAndPath("forge", "glass/light_blue"))
-				.addOptionalTag(ResourceLocation.fromNamespaceAndPath("forge", "stained_glass/light_blue"));
+				.addOptionalTag(Identifier.fromNamespaceAndPath("forge", "glass/light_blue"))
+				.addOptionalTag(Identifier.fromNamespaceAndPath("forge", "stained_glass/light_blue"));
 		tag(Tags.Blocks.DYED_LIGHT_GRAY)
-				.addOptionalTag(ResourceLocation.fromNamespaceAndPath("forge", "glass/light_gray"))
-				.addOptionalTag(ResourceLocation.fromNamespaceAndPath("forge", "stained_glass/light_gray"));
+				.addOptionalTag(Identifier.fromNamespaceAndPath("forge", "glass/light_gray"))
+				.addOptionalTag(Identifier.fromNamespaceAndPath("forge", "stained_glass/light_gray"));
 		tag(Tags.Blocks.DYED_LIME)
-				.addOptionalTag(ResourceLocation.fromNamespaceAndPath("forge", "glass/lime"))
-				.addOptionalTag(ResourceLocation.fromNamespaceAndPath("forge", "stained_glass/lime"));
+				.addOptionalTag(Identifier.fromNamespaceAndPath("forge", "glass/lime"))
+				.addOptionalTag(Identifier.fromNamespaceAndPath("forge", "stained_glass/lime"));
 		tag(Tags.Blocks.DYED_MAGENTA)
-				.addOptionalTag(ResourceLocation.fromNamespaceAndPath("forge", "glass/magenta"))
-				.addOptionalTag(ResourceLocation.fromNamespaceAndPath("forge", "stained_glass/magenta"));
+				.addOptionalTag(Identifier.fromNamespaceAndPath("forge", "glass/magenta"))
+				.addOptionalTag(Identifier.fromNamespaceAndPath("forge", "stained_glass/magenta"));
 		tag(Tags.Blocks.DYED_MAGENTA)
-				.addOptionalTag(ResourceLocation.fromNamespaceAndPath("forge", "glass/magenta"))
-				.addOptionalTag(ResourceLocation.fromNamespaceAndPath("forge", "stained_glass/magenta"));
+				.addOptionalTag(Identifier.fromNamespaceAndPath("forge", "glass/magenta"))
+				.addOptionalTag(Identifier.fromNamespaceAndPath("forge", "stained_glass/magenta"));
 		tag(Tags.Blocks.DYED_ORANGE)
-				.addOptionalTag(ResourceLocation.fromNamespaceAndPath("forge", "glass/orange"))
-				.addOptionalTag(ResourceLocation.fromNamespaceAndPath("forge", "stained_glass/orange"));
+				.addOptionalTag(Identifier.fromNamespaceAndPath("forge", "glass/orange"))
+				.addOptionalTag(Identifier.fromNamespaceAndPath("forge", "stained_glass/orange"));
 		tag(Tags.Blocks.DYED_PINK)
-				.addOptionalTag(ResourceLocation.fromNamespaceAndPath("forge", "glass/pink"))
-				.addOptionalTag(ResourceLocation.fromNamespaceAndPath("forge", "stained_glass/pink"));
+				.addOptionalTag(Identifier.fromNamespaceAndPath("forge", "glass/pink"))
+				.addOptionalTag(Identifier.fromNamespaceAndPath("forge", "stained_glass/pink"));
 		tag(Tags.Blocks.DYED_PURPLE)
-				.addOptionalTag(ResourceLocation.fromNamespaceAndPath("forge", "glass/purple"))
-				.addOptionalTag(ResourceLocation.fromNamespaceAndPath("forge", "stained_glass/purple"));
+				.addOptionalTag(Identifier.fromNamespaceAndPath("forge", "glass/purple"))
+				.addOptionalTag(Identifier.fromNamespaceAndPath("forge", "stained_glass/purple"));
 		tag(Tags.Blocks.DYED_RED)
-				.addOptionalTag(ResourceLocation.fromNamespaceAndPath("forge", "glass/red"))
-				.addOptionalTag(ResourceLocation.fromNamespaceAndPath("forge", "stained_glass/red"));
+				.addOptionalTag(Identifier.fromNamespaceAndPath("forge", "glass/red"))
+				.addOptionalTag(Identifier.fromNamespaceAndPath("forge", "stained_glass/red"));
 		tag(Tags.Blocks.DYED_WHITE)
-				.addOptionalTag(ResourceLocation.fromNamespaceAndPath("forge", "glass/white"))
-				.addOptionalTag(ResourceLocation.fromNamespaceAndPath("forge", "stained_glass/white"));
+				.addOptionalTag(Identifier.fromNamespaceAndPath("forge", "glass/white"))
+				.addOptionalTag(Identifier.fromNamespaceAndPath("forge", "stained_glass/white"));
 		tag(Tags.Blocks.DYED_YELLOW)
-				.addOptionalTag(ResourceLocation.fromNamespaceAndPath("forge", "glass/yellow"))
-				.addOptionalTag(ResourceLocation.fromNamespaceAndPath("forge", "stained_glass/yellow"));
+				.addOptionalTag(Identifier.fromNamespaceAndPath("forge", "glass/yellow"))
+				.addOptionalTag(Identifier.fromNamespaceAndPath("forge", "stained_glass/yellow"));
 //		tagWithOptionalLegacy(Tags.Blocks.END_STONES);
 //		tagWithOptionalLegacy(Tags.Blocks.ENDERMAN_PLACE_ON_BLACKLIST);
 //		tagWithOptionalLegacy(Tags.Blocks.FENCE_GATES);
@@ -219,14 +219,14 @@ public final class BlockTagProvider extends FabricTagProvider.BlockTagProvider {
 //		tagWithOptionalLegacy(Tags.Blocks.FENCES);
 //		tagWithOptionalLegacy(Tags.Blocks.FENCES_NETHER_BRICK);
 //		tagWithOptionalLegacy(Tags.Blocks.FENCES_WOODEN);
-		tag(Tags.Blocks.GRAVELS).addOptionalTag(ResourceLocation.fromNamespaceAndPath("forge", "gravel"));
-		tag(Tags.Blocks.GLASS_BLOCKS).addOptionalTag(ResourceLocation.fromNamespaceAndPath("forge", "glass"));
-		tag(Tags.Blocks.GLASS_BLOCKS_COLORLESS).addOptionalTag(ResourceLocation.fromNamespaceAndPath("forge", "glass_colorless"));
-		tag(Tags.Blocks.GLASS_BLOCKS_CHEAP).addOptionalTag(ResourceLocation.fromNamespaceAndPath("forge", "glass_silica"));
-		tag(Tags.Blocks.GLASS_BLOCKS_TINTED).addOptionalTag(ResourceLocation.fromNamespaceAndPath("forge", "glass_tinted"));
-		tag(Tags.Blocks.GLASS_PANES_COLORLESS).addOptionalTag(ResourceLocation.fromNamespaceAndPath("forge", "glass_panes_colorless"));
-		tag(Tags.Blocks.NETHERRACKS).addOptionalTag(ResourceLocation.fromNamespaceAndPath("forge", "netherrack"));
-		tag(Tags.Blocks.OBSIDIANS).addOptionalTag(ResourceLocation.fromNamespaceAndPath("forge", "obsidian"));
+		tag(Tags.Blocks.GRAVELS).addOptionalTag(Identifier.fromNamespaceAndPath("forge", "gravel"));
+		tag(Tags.Blocks.GLASS_BLOCKS).addOptionalTag(Identifier.fromNamespaceAndPath("forge", "glass"));
+		tag(Tags.Blocks.GLASS_BLOCKS_COLORLESS).addOptionalTag(Identifier.fromNamespaceAndPath("forge", "glass_colorless"));
+		tag(Tags.Blocks.GLASS_BLOCKS_CHEAP).addOptionalTag(Identifier.fromNamespaceAndPath("forge", "glass_silica"));
+		tag(Tags.Blocks.GLASS_BLOCKS_TINTED).addOptionalTag(Identifier.fromNamespaceAndPath("forge", "glass_tinted"));
+		tag(Tags.Blocks.GLASS_PANES_COLORLESS).addOptionalTag(Identifier.fromNamespaceAndPath("forge", "glass_panes_colorless"));
+		tag(Tags.Blocks.NETHERRACKS).addOptionalTag(Identifier.fromNamespaceAndPath("forge", "netherrack"));
+		tag(Tags.Blocks.OBSIDIANS).addOptionalTag(Identifier.fromNamespaceAndPath("forge", "obsidian"));
 //		tagWithOptionalLegacy(Tags.Blocks.ORE_BEARING_GROUND_DEEPSLATE);
 //		tagWithOptionalLegacy(Tags.Blocks.ORE_BEARING_GROUND_NETHERRACK);
 //		tagWithOptionalLegacy(Tags.Blocks.ORE_BEARING_GROUND_STONE);
@@ -247,7 +247,7 @@ public final class BlockTagProvider extends FabricTagProvider.BlockTagProvider {
 //		tagWithOptionalLegacy(Tags.Blocks.ORES_IN_GROUND_DEEPSLATE);
 //		tagWithOptionalLegacy(Tags.Blocks.ORES_IN_GROUND_NETHERRACK);
 //		tagWithOptionalLegacy(Tags.Blocks.ORES_IN_GROUND_STONE);
-		tag(Tags.Blocks.STONES).addOptionalTag(ResourceLocation.fromNamespaceAndPath("forge", "stone"));
+		tag(Tags.Blocks.STONES).addOptionalTag(Identifier.fromNamespaceAndPath("forge", "stone"));
 //		tagWithOptionalLegacy(Tags.Blocks.STORAGE_BLOCKS);
 //		tagWithOptionalLegacy(Tags.Blocks.STORAGE_BLOCKS_COAL);
 //		tagWithOptionalLegacy(Tags.Blocks.STORAGE_BLOCKS_COPPER);
@@ -262,24 +262,24 @@ public final class BlockTagProvider extends FabricTagProvider.BlockTagProvider {
 //		tagWithOptionalLegacy(Tags.Blocks.STORAGE_BLOCKS_REDSTONE);
 //		tagWithOptionalLegacy(Tags.Blocks.STORAGE_BLOCKS_NETHERITE);
 		tag(Tags.Blocks.RELOCATION_NOT_SUPPORTED)
-				.addOptionalTag(ResourceLocation.fromNamespaceAndPath("forge", "relocation_not_supported"))
-				.addOptionalTag(ResourceLocation.fromNamespaceAndPath("forge", "immovable"));
-		tag(Tags.Blocks.SANDSTONE_BLOCKS).addOptionalTag(ResourceLocation.fromNamespaceAndPath("forge", "sandstone"));
-		tag(Tags.Blocks.SANDS).addOptionalTag(ResourceLocation.fromNamespaceAndPath("forge", "sand"));
-		tag(Tags.Blocks.SANDS_COLORLESS).addOptionalTag(ResourceLocation.fromNamespaceAndPath("forge", "sand/colorless"));
-		tag(Tags.Blocks.SANDS_RED).addOptionalTag(ResourceLocation.fromNamespaceAndPath("forge", "sand/red"));
+				.addOptionalTag(Identifier.fromNamespaceAndPath("forge", "relocation_not_supported"))
+				.addOptionalTag(Identifier.fromNamespaceAndPath("forge", "immovable"));
+		tag(Tags.Blocks.SANDSTONE_BLOCKS).addOptionalTag(Identifier.fromNamespaceAndPath("forge", "sandstone"));
+		tag(Tags.Blocks.SANDS).addOptionalTag(Identifier.fromNamespaceAndPath("forge", "sand"));
+		tag(Tags.Blocks.SANDS_COLORLESS).addOptionalTag(Identifier.fromNamespaceAndPath("forge", "sand/colorless"));
+		tag(Tags.Blocks.SANDS_RED).addOptionalTag(Identifier.fromNamespaceAndPath("forge", "sand/red"));
 	}
 
 //	private FabricTagBuilder tagWithOptionalLegacy(TagKey<Block> tag) {
 //		FabricTagBuilder tagAppender = tag(tag);
-//		tagAppender.addOptionalTag(ResourceLocation.fromNamespaceAndPath("c", tag.location().getPath()));
+//		tagAppender.addOptionalTag(Identifier.fromNamespaceAndPath("c", tag.location().getPath()));
 //		return tagAppender;
 //	}
 
 	private void addColored(TagKey<Block> group, String pattern) {
 		String prefix = group.location().getPath().toUpperCase(Locale.ENGLISH) + '_';
 		for (DyeColor color : DyeColor.values()) {
-			ResourceLocation key = ResourceLocation.fromNamespaceAndPath("minecraft", pattern.replace("{color}", color.getName()));
+			Identifier key = Identifier.fromNamespaceAndPath("minecraft", pattern.replace("{color}", color.getName()));
 			TagKey<Block> tag = getForgeTag(prefix + color.getName());
 			Block block = BuiltInRegistries.BLOCK.get(key);
 			if (block == null || block == Blocks.AIR)

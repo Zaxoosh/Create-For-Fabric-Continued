@@ -6,9 +6,9 @@ import io.github.fabricators_of_create.porting_lib_ufo.extensions.extensions.Bas
 import io.github.fabricators_of_create.porting_lib_ufo.mixin.accessors.common.accessor.AbstractMinecartAccessor;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.registries.Registries;
-import net.minecraft.resources.ResourceLocation;
+import net.minecraft.resources.Identifier;
 import net.minecraft.tags.TagKey;
-import net.minecraft.world.entity.vehicle.AbstractMinecart;
+import net.minecraft.world.entity.vehicle.minecart.AbstractMinecart;
 import net.minecraft.world.level.BlockGetter;
 import net.minecraft.world.level.block.BaseRailBlock;
 import net.minecraft.world.level.block.Block;
@@ -20,7 +20,7 @@ public class MinecartAndRailUtil {
 	// rails
 
 	public static final TagKey<Block> ACTIVATOR_RAILS = TagKey.create(Registries.BLOCK,
-			ResourceLocation.fromNamespaceAndPath("c", "rails/activator"));
+			Identifier.fromNamespaceAndPath("c", "rails/activator"));
 
 	public static boolean isActivatorRail(Block rail) {
 		return rail.builtInRegistryHolder().is(ACTIVATOR_RAILS);

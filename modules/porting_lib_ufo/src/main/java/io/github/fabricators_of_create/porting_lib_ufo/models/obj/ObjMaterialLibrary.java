@@ -13,7 +13,7 @@ import joptsimple.internal.Strings;
 import net.fabricmc.fabric.api.renderer.v1.Renderer;
 import net.fabricmc.fabric.api.renderer.v1.material.MaterialFinder;
 import net.fabricmc.fabric.api.renderer.v1.material.RenderMaterial;
-import net.minecraft.resources.ResourceLocation;
+import net.minecraft.resources.Identifier;
 
 /**
  * An OBJ material library (MTL), composed of named {@link Material materials}.
@@ -38,7 +38,7 @@ public class ObjMaterialLibrary {
 					break;
 				}
 				case "texture":
-					currentMaterial.texture = ResourceLocation.parse(line[1]);
+					currentMaterial.texture = Identifier.parse(line[1]);
 					break;
 
 				case "Ka":
@@ -98,7 +98,7 @@ public class ObjMaterialLibrary {
 	public static class Material {
 		public final String name;
 		private RenderMaterial material;
-		public ResourceLocation texture;
+		public Identifier texture;
 		public Vector4f ambientColor = new Vector4f(0, 0, 0, 1);
 		public String ambientColorMap;
 		public Vector4f diffuseColor = new Vector4f(1, 1, 1, 1);

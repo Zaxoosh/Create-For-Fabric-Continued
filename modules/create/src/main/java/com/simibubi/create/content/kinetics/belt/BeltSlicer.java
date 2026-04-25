@@ -30,7 +30,7 @@ import net.minecraft.sounds.SoundEvents;
 import net.minecraft.sounds.SoundSource;
 import net.minecraft.world.InteractionHand;
 import net.minecraft.world.InteractionResult;
-import net.minecraft.world.ItemInteractionResult;
+import net.minecraft.world.InteractionResult;
 import net.minecraft.world.entity.item.ItemEntity;
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.item.DyeColor;
@@ -53,20 +53,20 @@ public class BeltSlicer {
 		ChatFormatting formatting = ChatFormatting.WHITE;
 	}
 
-	public static ItemInteractionResult useWrench(BlockState state, Level world, BlockPos pos, Player player,
+	public static InteractionResult useWrench(BlockState state, Level world, BlockPos pos, Player player,
 		InteractionHand handIn, BlockHitResult hit, Feedback feedBack) {
 		BeltBlockEntity controllerBE = BeltHelper.getControllerBE(world, pos);
 		if (controllerBE == null)
-			return ItemInteractionResult.SKIP_DEFAULT_BLOCK_INTERACTION;
+			return InteractionResult.SKIP_DEFAULT_BLOCK_INTERACTION;
 		if (state.getValue(BeltBlock.CASING) && hit.getDirection() != Direction.UP)
-			return ItemInteractionResult.SKIP_DEFAULT_BLOCK_INTERACTION;
+			return InteractionResult.SKIP_DEFAULT_BLOCK_INTERACTION;
 		if (state.getValue(BeltBlock.PART) == BeltPart.PULLEY && hit.getDirection()
 			.getAxis() != Axis.Y)
-			return ItemInteractionResult.SKIP_DEFAULT_BLOCK_INTERACTION;
+			return InteractionResult.SKIP_DEFAULT_BLOCK_INTERACTION;
 
 		int beltLength = controllerBE.beltLength;
 		if (beltLength == 2)
-			return ItemInteractionResult.FAIL;
+			return InteractionResult.FAIL;
 
 		BlockPos beltVector = BlockPos.containing(BeltHelper.getBeltVector(state));
 		BeltPart part = state.getValue(BeltBlock.PART);
@@ -76,7 +76,7 @@ public class BeltSlicer {
 		// Shorten from End
 		if (hoveringEnd(state, hit)) {
 			if (world.isClientSide)
-				return ItemInteractionResult.SUCCESS;
+				return InteractionResult.SUCCESS;
 
 			for (BlockPos blockPos : beltChain) {
 				BeltBlockEntity belt = BeltHelper.getSegmentBE(world, blockPos);
@@ -132,12 +132,12 @@ public class BeltSlicer {
 				}
 			}
 
-			return ItemInteractionResult.SUCCESS;
+			return InteractionResult.SUCCESS;
 		}
 
 		BeltBlockEntity segmentBE = BeltHelper.getSegmentBE(world, pos);
 		if (segmentBE == null)
-			return ItemInteractionResult.SKIP_DEFAULT_BLOCK_INTERACTION;
+			return InteractionResult.SKIP_DEFAULT_BLOCK_INTERACTION;
 
 		// Split in half
 		int hitSegment = segmentBE.index;
@@ -148,9 +148,9 @@ public class BeltSlicer {
 		BlockPos next = !towardPositive ? pos.subtract(beltVector) : pos.offset(beltVector);
 
 		if (hitSegment == 0 || hitSegment == 1 && !towardPositive)
-			return ItemInteractionResult.FAIL;
+			return InteractionResult.FAIL;
 		if (hitSegment == controllerBE.beltLength - 1 || hitSegment == controllerBE.beltLength - 2 && towardPositive)
-			return ItemInteractionResult.FAIL;
+			return InteractionResult.FAIL;
 
 		// Look for shafts
 		if (!creative) {
@@ -193,7 +193,7 @@ public class BeltSlicer {
 
 				if (!world.isClientSide)
 					player.getInventory().placeItemBackInInventory(AllBlocks.SHAFT.asStack(amountRetrieved));
-				return ItemInteractionResult.FAIL;
+				return InteractionResult.FAIL;
 			}
 		}
 
@@ -234,18 +234,18 @@ public class BeltSlicer {
 			}
 		}
 
-		return ItemInteractionResult.SUCCESS;
+		return InteractionResult.SUCCESS;
 	}
 
-	public static ItemInteractionResult useConnector(BlockState state, Level world, BlockPos pos, Player player,
+	public static InteractionResult useConnector(BlockState state, Level world, BlockPos pos, Player player,
 		InteractionHand handIn, BlockHitResult hit, Feedback feedBack) {
 		BeltBlockEntity controllerBE = BeltHelper.getControllerBE(world, pos);
 		if (controllerBE == null)
-			return ItemInteractionResult.SKIP_DEFAULT_BLOCK_INTERACTION;
+			return InteractionResult.SKIP_DEFAULT_BLOCK_INTERACTION;
 
 		int beltLength = controllerBE.beltLength;
 		if (beltLength == BeltConnectorItem.maxLength())
-			return ItemInteractionResult.FAIL;
+			return InteractionResult.FAIL;
 
 		BlockPos beltVector = BlockPos.containing(BeltHelper.getBeltVector(state));
 		BeltPart part = state.getValue(BeltBlock.PART);
@@ -254,7 +254,7 @@ public class BeltSlicer {
 		boolean creative = player.isCreative();
 
 		if (!hoveringEnd(state, hit))
-			return ItemInteractionResult.SKIP_DEFAULT_BLOCK_INTERACTION;
+			return InteractionResult.SKIP_DEFAULT_BLOCK_INTERACTION;
 
 		BlockPos next = part == BeltPart.START ? pos.subtract(beltVector) : pos.offset(beltVector);
 		BeltBlockEntity mergedController = null;
@@ -264,15 +264,15 @@ public class BeltSlicer {
 		BlockState nextState = world.getBlockState(next);
 		if (!nextState.canBeReplaced()) {
 			if (!AllBlocks.BELT.has(nextState))
-				return ItemInteractionResult.FAIL;
+				return InteractionResult.FAIL;
 			if (!beltStatesCompatible(state, nextState))
-				return ItemInteractionResult.FAIL;
+				return InteractionResult.FAIL;
 
 			mergedController = BeltHelper.getControllerBE(world, next);
 			if (mergedController == null)
-				return ItemInteractionResult.FAIL;
+				return InteractionResult.FAIL;
 			if (mergedController.beltLength + beltLength > BeltConnectorItem.maxLength())
-				return ItemInteractionResult.FAIL;
+				return InteractionResult.FAIL;
 
 			mergedBeltLength = mergedController.beltLength;
 
@@ -390,7 +390,7 @@ public class BeltSlicer {
 				}
 			}
 		}
-		return ItemInteractionResult.SUCCESS;
+		return InteractionResult.SUCCESS;
 	}
 
 	static boolean beltStatesCompatible(BlockState state, BlockState nextState) {

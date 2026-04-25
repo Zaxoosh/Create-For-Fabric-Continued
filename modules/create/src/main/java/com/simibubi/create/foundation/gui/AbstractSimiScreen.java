@@ -12,7 +12,7 @@ import io.github.fabricators_of_create.porting_lib_ufo.mixin.accessors.client.ac
 import io.github.fabricators_of_create.porting_lib_ufo.util.KeyBindingHelper;
 import net.fabricmc.api.EnvType;
 import net.fabricmc.api.Environment;
-import net.minecraft.client.gui.GuiGraphics;
+import net.minecraft.client.gui.GuiGraphicsExtractor;
 import net.minecraft.client.gui.components.AbstractWidget;
 import net.minecraft.client.gui.components.EditBox;
 import net.minecraft.client.gui.components.Renderable;

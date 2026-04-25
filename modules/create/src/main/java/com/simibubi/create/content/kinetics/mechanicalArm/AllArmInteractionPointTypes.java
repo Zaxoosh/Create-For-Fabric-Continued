@@ -37,9 +37,9 @@ import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
 import net.minecraft.core.Vec3i;
 import net.minecraft.core.component.DataComponents;
-import net.minecraft.resources.ResourceLocation;
+import net.minecraft.resources.Identifier;
 import net.minecraft.world.Containers;
-import net.minecraft.world.InteractionResultHolder;
+import net.minecraft.world.InteractionResult;
 import net.minecraft.world.item.Item;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.Items;
@@ -76,7 +76,7 @@ public class AllArmInteractionPointTypes {
 	public static final JukeboxType JUKEBOX = register("jukebox", JukeboxType::new);
 	public static final RespawnAnchorType RESPAWN_ANCHOR = register("respawn_anchor", RespawnAnchorType::new);
 
-	private static <T extends ArmInteractionPointType> T register(String id, Function<ResourceLocation, T> factory) {
+	private static <T extends ArmInteractionPointType> T register(String id, Function<Identifier, T> factory) {
 		T type = factory.apply(Create.asResource(id));
 		ArmInteractionPointType.register(type);
 		return type;
@@ -88,7 +88,7 @@ public class AllArmInteractionPointTypes {
 	//
 
 	public static class BasinType extends ArmInteractionPointType {
-		public BasinType(ResourceLocation id) {
+		public BasinType(Identifier id) {
 			super(id);
 		}
 
@@ -104,7 +104,7 @@ public class AllArmInteractionPointTypes {
 	}
 
 	public static class BeltType extends ArmInteractionPointType {
-		public BeltType(ResourceLocation id) {
+		public BeltType(Identifier id) {
 			super(id);
 		}
 
@@ -121,7 +121,7 @@ public class AllArmInteractionPointTypes {
 	}
 
 	public static class BlazeBurnerType extends ArmInteractionPointType {
-		public BlazeBurnerType(ResourceLocation id) {
+		public BlazeBurnerType(Identifier id) {
 			super(id);
 		}
 
@@ -137,7 +137,7 @@ public class AllArmInteractionPointTypes {
 	}
 
 	public static class ChuteType extends ArmInteractionPointType {
-		public ChuteType(ResourceLocation id) {
+		public ChuteType(Identifier id) {
 			super(id);
 		}
 
@@ -153,7 +153,7 @@ public class AllArmInteractionPointTypes {
 	}
 
 	public static class CrafterType extends ArmInteractionPointType {
-		public CrafterType(ResourceLocation id) {
+		public CrafterType(Identifier id) {
 			super(id);
 		}
 
@@ -169,7 +169,7 @@ public class AllArmInteractionPointTypes {
 	}
 
 	public static class CrushingWheelsType extends ArmInteractionPointType {
-		public CrushingWheelsType(ResourceLocation id) {
+		public CrushingWheelsType(Identifier id) {
 			super(id);
 		}
 
@@ -185,7 +185,7 @@ public class AllArmInteractionPointTypes {
 	}
 
 	public static class DeployerType extends ArmInteractionPointType {
-		public DeployerType(ResourceLocation id) {
+		public DeployerType(Identifier id) {
 			super(id);
 		}
 
@@ -201,7 +201,7 @@ public class AllArmInteractionPointTypes {
 	}
 
 	public static class DepotType extends ArmInteractionPointType {
-		public DepotType(ResourceLocation id) {
+		public DepotType(Identifier id) {
 			super(id);
 		}
 
@@ -218,7 +218,7 @@ public class AllArmInteractionPointTypes {
 	}
 
 	public static class FunnelType extends ArmInteractionPointType {
-		public FunnelType(ResourceLocation id) {
+		public FunnelType(Identifier id) {
 			super(id);
 		}
 
@@ -237,7 +237,7 @@ public class AllArmInteractionPointTypes {
 	}
 
 	public static class MillstoneType extends ArmInteractionPointType {
-		public MillstoneType(ResourceLocation id) {
+		public MillstoneType(Identifier id) {
 			super(id);
 		}
 
@@ -253,7 +253,7 @@ public class AllArmInteractionPointTypes {
 	}
 
 	public static class SawType extends ArmInteractionPointType {
-		public SawType(ResourceLocation id) {
+		public SawType(Identifier id) {
 			super(id);
 		}
 
@@ -270,7 +270,7 @@ public class AllArmInteractionPointTypes {
 	}
 
 	public static class CampfireType extends ArmInteractionPointType {
-		public CampfireType(ResourceLocation id) {
+		public CampfireType(Identifier id) {
 			super(id);
 		}
 
@@ -286,7 +286,7 @@ public class AllArmInteractionPointTypes {
 	}
 
 	public static class ComposterType extends ArmInteractionPointType {
-		public ComposterType(ResourceLocation id) {
+		public ComposterType(Identifier id) {
 			super(id);
 		}
 
@@ -302,7 +302,7 @@ public class AllArmInteractionPointTypes {
 	}
 
 	public static class JukeboxType extends ArmInteractionPointType {
-		public JukeboxType(ResourceLocation id) {
+		public JukeboxType(Identifier id) {
 			super(id);
 		}
 
@@ -318,7 +318,7 @@ public class AllArmInteractionPointTypes {
 	}
 
 	public static class RespawnAnchorType extends ArmInteractionPointType {
-		public RespawnAnchorType(ResourceLocation id) {
+		public RespawnAnchorType(Identifier id) {
 			super(id);
 		}
 

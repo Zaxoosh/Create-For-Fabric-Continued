@@ -4,7 +4,7 @@ import net.fabricmc.fabric.api.datagen.v1.FabricDataOutput;
 import net.fabricmc.fabric.api.datagen.v1.provider.FabricLanguageProvider;
 import net.minecraft.core.HolderLookup;
 import net.minecraft.core.HolderLookup.Provider;
-import net.minecraft.resources.ResourceLocation;
+import net.minecraft.resources.Identifier;
 import net.minecraft.tags.TagKey;
 import net.minecraft.world.item.Item;
 
@@ -20,7 +20,7 @@ import java.util.stream.Collectors;
 import net.fabricmc.fabric.api.datagen.v1.FabricDataOutput;
 import net.fabricmc.fabric.api.datagen.v1.provider.FabricLanguageProvider;
 import net.minecraft.core.HolderLookup;
-import net.minecraft.resources.ResourceLocation;
+import net.minecraft.resources.Identifier;
 import net.minecraft.tags.TagKey;
 import net.minecraft.world.item.Item;
 
@@ -59,7 +59,7 @@ public class ItemTagLangProvider extends FabricLanguageProvider {
 			try {
 				Object o = field.get(null);
 				if (o instanceof TagKey<?> tag) {
-					ResourceLocation id = tag.location();
+					Identifier id = tag.location();
 					String path = id.getPath().replaceAll("/", ".");
 					String key = "tag.item.%s.%s".formatted(id.getNamespace(), path);
 

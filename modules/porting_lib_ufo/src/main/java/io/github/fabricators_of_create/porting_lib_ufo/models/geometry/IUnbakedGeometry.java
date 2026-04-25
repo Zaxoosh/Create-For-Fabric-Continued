@@ -11,7 +11,7 @@ import net.minecraft.client.resources.model.Material;
 import net.minecraft.client.resources.model.ModelBaker;
 import net.minecraft.client.resources.model.ModelState;
 import net.minecraft.client.resources.model.UnbakedModel;
-import net.minecraft.resources.ResourceLocation;
+import net.minecraft.resources.Identifier;
 
 /**
  * General interface for any model that can be baked, superset of vanilla
@@ -24,14 +24,14 @@ import net.minecraft.resources.ResourceLocation;
  */
 public interface IUnbakedGeometry<T extends IUnbakedGeometry<T>> {
 	BakedModel bake(BlockModel context, ModelBaker baker, Function<Material, TextureAtlasSprite> spriteGetter,
-			ModelState modelState, ItemOverrides overrides, ResourceLocation modelLocation, boolean isGui3d);
+			ModelState modelState, ItemOverrides overrides, Identifier modelLocation, boolean isGui3d);
 
 	/**
 	 * Resolve parents of nested {@link BlockModel}s which are later used in
-	 * {@link IUnbakedGeometry#bake(BlockModel, ModelBaker, Function, ModelState, ItemOverrides, ResourceLocation, boolean)}
+	 * {@link IUnbakedGeometry#bake(BlockModel, ModelBaker, Function, ModelState, ItemOverrides, Identifier, boolean)}
 	 * via {@link BlockModel#resolveParents(Function)}
 	 */
-	default void resolveParents(Function<ResourceLocation, UnbakedModel> modelGetter, BlockModel context) {
+	default void resolveParents(Function<Identifier, UnbakedModel> modelGetter, BlockModel context) {
 
 	}
 

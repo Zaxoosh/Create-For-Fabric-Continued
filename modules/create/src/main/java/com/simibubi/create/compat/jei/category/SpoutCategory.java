@@ -36,8 +36,8 @@ import net.fabricmc.fabric.api.transfer.v1.fluid.FluidStorage;
 import net.fabricmc.fabric.api.transfer.v1.fluid.FluidVariant;
 import net.fabricmc.fabric.api.transfer.v1.item.ItemVariant;
 import net.fabricmc.fabric.api.transfer.v1.storage.Storage;
-import net.minecraft.client.gui.GuiGraphics;
-import net.minecraft.resources.ResourceLocation;
+import net.minecraft.client.gui.GuiGraphicsExtractor;
+import net.minecraft.resources.Identifier;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.Items;
 import net.minecraft.world.item.PotionItem;
@@ -88,9 +88,9 @@ public class SpoutCategory extends CreateRecipeCategory<FillingRecipe> {
 					continue;
 
 				Ingredient bucket = Ingredient.of(stack);
-				ResourceLocation itemName = RegisteredObjects.getKeyOrThrow(stack.getItem()
+				Identifier itemName = RegisteredObjects.getKeyOrThrow(stack.getItem()
 						);
-				ResourceLocation fluidName = RegisteredObjects.getKeyOrThrow(fluidCopy.getFluid()
+				Identifier fluidName = RegisteredObjects.getKeyOrThrow(fluidCopy.getFluid()
 						);
 				consumer.accept(new ProcessingRecipeBuilder<>(FillingRecipe::new,
 						Create.asResource("fill_" + itemName.getNamespace() + "_" + itemName.getPath()

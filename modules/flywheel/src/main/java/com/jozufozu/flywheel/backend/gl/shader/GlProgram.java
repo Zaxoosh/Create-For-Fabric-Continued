@@ -16,15 +16,15 @@ import com.jozufozu.flywheel.backend.Backend;
 import com.jozufozu.flywheel.backend.gl.GlObject;
 import com.mojang.blaze3d.shaders.ProgramManager;
 
-import net.minecraft.resources.ResourceLocation;
+import net.minecraft.resources.Identifier;
 
 public abstract class GlProgram extends GlObject {
 	private static final FloatBuffer floatBuffer = MemoryStack.stackGet()
 			.mallocFloat(16);
 
-	public final ResourceLocation name;
+	public final Identifier name;
 
-	protected GlProgram(ResourceLocation name, int handle) {
+	protected GlProgram(Identifier name, int handle) {
 		this.name = name;
 		setHandle(handle);
 	}
@@ -92,6 +92,6 @@ public abstract class GlProgram extends GlObject {
 	public interface Factory<P extends GlProgram> {
 
 		@Nonnull
-		P create(ResourceLocation name, int handle);
+		P create(Identifier name, int handle);
 	}
 }

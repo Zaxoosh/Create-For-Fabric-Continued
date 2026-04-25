@@ -12,15 +12,15 @@ import com.simibubi.create.foundation.utility.Couple;
 import com.simibubi.create.foundation.utility.RegisteredObjects;
 
 import net.minecraft.core.Registry;
-import net.minecraft.resources.ResourceLocation;
+import net.minecraft.resources.Identifier;
 import net.minecraft.world.level.block.Block;
 import net.neoforged.neoforge.common.ModConfigSpec.Builder;
 import net.neoforged.neoforge.common.ModConfigSpec.ConfigValue;
 
 public class CStress extends ConfigBase implements IStressValueProvider {
 
-	private final Map<ResourceLocation, ConfigValue<Double>> capacities = new HashMap<>();
-	private final Map<ResourceLocation, ConfigValue<Double>> impacts = new HashMap<>();
+	private final Map<Identifier, ConfigValue<Double>> capacities = new HashMap<>();
+	private final Map<Identifier, ConfigValue<Double>> impacts = new HashMap<>();
 
 	@Override
 	public void registerAll(Builder builder) {
@@ -46,7 +46,7 @@ public class CStress extends ConfigBase implements IStressValueProvider {
 	@Override
 	public double getImpact(Block block) {
 		block = redirectValues(block);
-		ResourceLocation key = RegisteredObjects.getKeyOrThrow(block);
+		Identifier key = RegisteredObjects.getKeyOrThrow(block);
 		ConfigValue<Double> value = getImpacts().get(key);
 		if (value != null)
 			return value.get();
@@ -56,7 +56,7 @@ public class CStress extends ConfigBase implements IStressValueProvider {
 	@Override
 	public double getCapacity(Block block) {
 		block = redirectValues(block);
-		ResourceLocation key = RegisteredObjects.getKeyOrThrow(block);
+		Identifier key = RegisteredObjects.getKeyOrThrow(block);
 		ConfigValue<Double> value = getCapacities().get(key);
 		if (value != null)
 			return value.get();
@@ -66,7 +66,7 @@ public class CStress extends ConfigBase implements IStressValueProvider {
 	@Override
 	public Couple<Integer> getGeneratedRPM(Block block) {
 		block = redirectValues(block);
-		ResourceLocation key = RegisteredObjects.getKeyOrThrow(block);
+		Identifier key = RegisteredObjects.getKeyOrThrow(block);
 		Supplier<Couple<Integer>> supplier = BlockStressDefaults.GENERATOR_SPEEDS.get(key);
 		if (supplier == null)
 			return null;
@@ -76,14 +76,14 @@ public class CStress extends ConfigBase implements IStressValueProvider {
 	@Override
 	public boolean hasImpact(Block block) {
 		block = redirectValues(block);
-		ResourceLocation key = RegisteredObjects.getKeyOrThrow(block);
+		Identifier key = RegisteredObjects.getKeyOrThrow(block);
 		return getImpacts().containsKey(key);
 	}
 
 	@Override
 	public boolean hasCapacity(Block block) {
 		block = redirectValues(block);
-		ResourceLocation key = RegisteredObjects.getKeyOrThrow(block);
+		Identifier key = RegisteredObjects.getKeyOrThrow(block);
 		return getCapacities().containsKey(key);
 	}
 
@@ -96,11 +96,11 @@ public class CStress extends ConfigBase implements IStressValueProvider {
 		return "stressValues.v" + BlockStressDefaults.FORCED_UPDATE_VERSION;
 	}
 
-	public Map<ResourceLocation, ConfigValue<Double>> getImpacts() {
+	public Map<Identifier, ConfigValue<Double>> getImpacts() {
 		return impacts;
 	}
 
-	public Map<ResourceLocation, ConfigValue<Double>> getCapacities() {
+	public Map<Identifier, ConfigValue<Double>> getCapacities() {
 		return capacities;
 	}
 

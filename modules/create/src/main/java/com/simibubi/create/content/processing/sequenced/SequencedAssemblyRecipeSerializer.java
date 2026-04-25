@@ -12,7 +12,7 @@ import com.simibubi.create.content.processing.recipe.ProcessingOutput;
 import net.minecraft.network.FriendlyByteBuf;
 import net.minecraft.network.RegistryFriendlyByteBuf;
 import net.minecraft.network.codec.StreamCodec;
-import net.minecraft.resources.ResourceLocation;
+import net.minecraft.resources.Identifier;
 import net.minecraft.world.item.crafting.Ingredient;
 import net.minecraft.world.item.crafting.Recipe;
 import net.minecraft.world.item.crafting.RecipeSerializer;
@@ -33,7 +33,7 @@ public class SequencedAssemblyRecipeSerializer implements RecipeSerializer<Seque
 //		json.addProperty("loops", recipe.loops);
 //	}
 //
-//	protected SequencedAssemblyRecipe readFromJson(ResourceLocation recipeId, JsonObject json) {
+//	protected SequencedAssemblyRecipe readFromJson(Identifier recipeId, JsonObject json) {
 //		SequencedAssemblyRecipe recipe = new SequencedAssemblyRecipe(recipeId, this);
 //		recipe.ingredient = null; //Ingredient.fromJson(json.get("ingredient"));
 //		recipe.transitionalItem = ProcessingOutput.deserialize(GsonHelper.getAsJsonObject(json, "transitionalItem"));
@@ -57,7 +57,7 @@ public class SequencedAssemblyRecipeSerializer implements RecipeSerializer<Seque
 		buffer.writeInt(recipe.loops);
 	}
 
-	protected SequencedAssemblyRecipe readFromBuffer(ResourceLocation recipeId, RegistryFriendlyByteBuf buffer) {
+	protected SequencedAssemblyRecipe readFromBuffer(Identifier recipeId, RegistryFriendlyByteBuf buffer) {
 		SequencedAssemblyRecipe recipe = new SequencedAssemblyRecipe(recipeId, this);
 		recipe.ingredient = Ingredient.CONTENTS_STREAM_CODEC.decode(buffer);
 		int size = buffer.readVarInt();
@@ -82,12 +82,12 @@ public class SequencedAssemblyRecipeSerializer implements RecipeSerializer<Seque
 //
 //	@Override
 //	public final SequencedAssemblyRecipe fromNetwork(RegistryFriendlyByteBuf buffer) {
-//		return readFromBuffer(ResourceLocation.fromNamespaceAndPath(""), buffer);
+//		return readFromBuffer(Identifier.fromNamespaceAndPath(""), buffer);
 //	}
 	
 	private SequencedAssemblyRecipe buildRecipe(Ingredient ingr, ProcessingOutput trans, List<Recipe<?>> seq, List<ProcessingOutput> res, Optional<Integer> loops) {
 		SequencedAssemblyRecipe recipe = new SequencedAssemblyRecipe(
-				ResourceLocation.parse(""), this);
+				Identifier.parse(""), this);
 		recipe.ingredient = ingr;
 		recipe.transitionalItem = trans;
 		int i = 0;
@@ -122,7 +122,7 @@ public class SequencedAssemblyRecipeSerializer implements RecipeSerializer<Seque
 
 			@Override
 			public SequencedAssemblyRecipe decode(RegistryFriendlyByteBuf buf) {
-				return readFromBuffer(ResourceLocation.parse(""), buf);
+				return readFromBuffer(Identifier.parse(""), buf);
 			}
 
 			@Override

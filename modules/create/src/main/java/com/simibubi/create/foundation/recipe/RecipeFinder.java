@@ -15,7 +15,7 @@ import com.simibubi.create.Create;
 
 import net.fabricmc.fabric.api.resource.IdentifiableResourceReloadListener;
 import net.fabricmc.fabric.api.resource.SimpleSynchronousResourceReloadListener;
-import net.minecraft.resources.ResourceLocation;
+import net.minecraft.resources.Identifier;
 import net.minecraft.server.packs.resources.ResourceManager;
 import net.minecraft.world.item.crafting.Recipe;
 import net.minecraft.world.level.Level;
@@ -63,7 +63,7 @@ public class RecipeFinder {
 
 	public static final IdentifiableResourceReloadListener LISTENER = new SimpleSynchronousResourceReloadListener() {
 		@Override
-		public ResourceLocation getFabricId() {
+		public Identifier getFabricId() {
 			return Create.asResource("recipe_finder");
 		}
 

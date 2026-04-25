@@ -18,7 +18,7 @@ import com.simibubi.create.foundation.networking.SimplePacketBase;
 import net.fabricmc.fabric.api.resource.IdentifiableResourceReloadListener;
 import net.minecraft.network.FriendlyByteBuf;
 import net.minecraft.network.RegistryFriendlyByteBuf;
-import net.minecraft.resources.ResourceLocation;
+import net.minecraft.resources.Identifier;
 import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.server.packs.resources.ResourceManager;
 import net.minecraft.server.packs.resources.SimpleJsonResourceReloadListener;
@@ -28,21 +28,21 @@ import net.minecraft.world.item.ItemStack;
 
 public class PotatoProjectileTypeManager {
 
-	private static final Map<ResourceLocation, PotatoCannonProjectileType> BUILTIN_TYPE_MAP = new HashMap<>();
-	private static final Map<ResourceLocation, PotatoCannonProjectileType> CUSTOM_TYPE_MAP = new HashMap<>();
+	private static final Map<Identifier, PotatoCannonProjectileType> BUILTIN_TYPE_MAP = new HashMap<>();
+	private static final Map<Identifier, PotatoCannonProjectileType> CUSTOM_TYPE_MAP = new HashMap<>();
 	private static final Map<Item, PotatoCannonProjectileType> ITEM_TO_TYPE_MAP = new IdentityHashMap<>();
 
-	public static void registerBuiltinType(ResourceLocation id, PotatoCannonProjectileType type) {
+	public static void registerBuiltinType(Identifier id, PotatoCannonProjectileType type) {
 		synchronized (BUILTIN_TYPE_MAP) {
 			BUILTIN_TYPE_MAP.put(id, type);
 		}
 	}
 
-	public static PotatoCannonProjectileType getBuiltinType(ResourceLocation id) {
+	public static PotatoCannonProjectileType getBuiltinType(Identifier id) {
 		return BUILTIN_TYPE_MAP.get(id);
 	}
 
-	public static PotatoCannonProjectileType getCustomType(ResourceLocation id) {
+	public static PotatoCannonProjectileType getCustomType(Identifier id) {
 		return CUSTOM_TYPE_MAP.get(id);
 	}
 
@@ -62,13 +62,13 @@ public class PotatoProjectileTypeManager {
 	}
 
 	public static void fillItemMap() {
-		for (Map.Entry<ResourceLocation, PotatoCannonProjectileType> entry : BUILTIN_TYPE_MAP.entrySet()) {
+		for (Map.Entry<Identifier, PotatoCannonProjectileType> entry : BUILTIN_TYPE_MAP.entrySet()) {
 			PotatoCannonProjectileType type = entry.getValue();
 			for (Supplier<Item> delegate : type.getItems()) {
 				ITEM_TO_TYPE_MAP.put(delegate.get(), type);
 			}
 		}
-		for (Map.Entry<ResourceLocation, PotatoCannonProjectileType> entry : CUSTOM_TYPE_MAP.entrySet()) {
+		for (Map.Entry<Identifier, PotatoCannonProjectileType> entry : CUSTOM_TYPE_MAP.entrySet()) {
 			PotatoCannonProjectileType type = entry.getValue();
 			for (Supplier<Item> delegate : type.getItems()) {
 				ITEM_TO_TYPE_MAP.put(delegate.get(), type);
@@ -79,7 +79,7 @@ public class PotatoProjectileTypeManager {
 
 	public static void toBuffer(FriendlyByteBuf buffer) {
 		buffer.writeVarInt(CUSTOM_TYPE_MAP.size());
-		for (Map.Entry<ResourceLocation, PotatoCannonProjectileType> entry : CUSTOM_TYPE_MAP.entrySet()) {
+		for (Map.Entry<Identifier, PotatoCannonProjectileType> entry : CUSTOM_TYPE_MAP.entrySet()) {
 			buffer.writeResourceLocation(entry.getKey());
 			PotatoCannonProjectileType.toBuffer(entry.getValue(), buffer);
 		}
@@ -115,13 +115,13 @@ public class PotatoProjectileTypeManager {
 		}
 
 		@Override
-		protected void apply(Map<ResourceLocation, JsonElement> map, ResourceManager resourceManager, ProfilerFiller profiler) {
+		protected void apply(Map<Identifier, JsonElement> map, ResourceManager resourceManager, ProfilerFiller profiler) {
 			clear();
 
-			for (Map.Entry<ResourceLocation, JsonElement> entry : map.entrySet()) {
+			for (Map.Entry<Identifier, JsonElement> entry : map.entrySet()) {
 				JsonElement element = entry.getValue();
 				if (element.isJsonObject()) {
-					ResourceLocation id = entry.getKey();
+					Identifier id = entry.getKey();
 					JsonObject object = element.getAsJsonObject();
 					PotatoCannonProjectileType type = PotatoCannonProjectileType.fromJson(object);
 					CUSTOM_TYPE_MAP.put(id, type);
@@ -132,7 +132,7 @@ public class PotatoProjectileTypeManager {
 		}
 
 		@Override
-		public ResourceLocation getFabricId() {
+		public Identifier getFabricId() {
 			return Create.asResource("potato_cannon_projectile_types");
 		}
 	}

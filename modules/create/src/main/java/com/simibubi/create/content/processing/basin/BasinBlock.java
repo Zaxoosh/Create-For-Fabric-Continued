@@ -28,7 +28,7 @@ import net.minecraft.sounds.SoundEvents;
 import net.minecraft.sounds.SoundSource;
 import net.minecraft.world.InteractionHand;
 import net.minecraft.world.InteractionResult;
-import net.minecraft.world.ItemInteractionResult;
+import net.minecraft.world.InteractionResult;
 import net.minecraft.world.entity.Entity;
 import net.minecraft.world.entity.item.ItemEntity;
 import net.minecraft.world.entity.player.Player;
@@ -82,36 +82,36 @@ public class BasinBlock extends Block implements IBE<BasinBlockEntity>, IWrencha
 	}
 	
 	@Override
-	protected ItemInteractionResult useItemOn(ItemStack stack, BlockState state, Level worldIn, BlockPos pos,
+	protected InteractionResult useItemOn(ItemStack stack, BlockState state, Level worldIn, BlockPos pos,
 			Player player, InteractionHand handIn, BlockHitResult hit) {
 		
 		ItemStack heldItem = player.getItemInHand(handIn);
 		if(heldItem.isEmpty())
-			return ItemInteractionResult.PASS_TO_DEFAULT_BLOCK_INTERACTION;
+			return InteractionResult.PASS_TO_DEFAULT_BLOCK_INTERACTION;
 
 		return onBlockEntityUse(worldIn, pos, be -> {
 			if (!heldItem.isEmpty()) {
 				Direction direction = hit.getDirection();
 				if (FluidHelper.tryEmptyItemIntoBE(worldIn, player, handIn, heldItem, be, direction))
-					return ItemInteractionResult.SUCCESS;
+					return InteractionResult.SUCCESS;
 				if (FluidHelper.tryFillItemFromBE(worldIn, player, handIn, heldItem, be, direction))
-					return ItemInteractionResult.SUCCESS;
+					return InteractionResult.SUCCESS;
 
 				if (GenericItemEmptying.canItemBeEmptied(worldIn, heldItem)
 						|| GenericItemFilling.canItemBeFilled(worldIn, heldItem))
-					return ItemInteractionResult.SUCCESS;
+					return InteractionResult.SUCCESS;
 				if (heldItem.getItem().equals(Items.SPONGE)) {
 					Storage<FluidVariant> storage = be.getFluidStorage(direction);
 					if (storage != null && !TransferUtil.extractAnyFluid(storage, Long.MAX_VALUE).isEmpty()) {
-						return ItemInteractionResult.SUCCESS;
+						return InteractionResult.SUCCESS;
 					}
 				}
-				return ItemInteractionResult.SKIP_DEFAULT_BLOCK_INTERACTION;
+				return InteractionResult.SKIP_DEFAULT_BLOCK_INTERACTION;
 			}
 
 			Storage<ItemVariant> inv = be.itemCapability;
 			if (inv == null)
-				return ItemInteractionResult.SKIP_DEFAULT_BLOCK_INTERACTION;
+				return InteractionResult.SKIP_DEFAULT_BLOCK_INTERACTION;
 			List<ItemStack> extracted = TransferUtil.extractAllAsStacks(inv);
 			if (extracted.size() > 0) {
 				extracted.forEach(s -> player.getInventory().placeItemBackInInventory(s));
@@ -119,7 +119,7 @@ public class BasinBlock extends Block implements IBE<BasinBlockEntity>, IWrencha
 						1f + Create.RANDOM.nextFloat());
 			}
 			be.onEmptied();
-			return ItemInteractionResult.SUCCESS;
+			return InteractionResult.SUCCESS;
 		});
 		
 	}
@@ -133,7 +133,7 @@ public class BasinBlock extends Block implements IBE<BasinBlockEntity>, IWrencha
 		return onBlockEntityUse(worldIn, pos, be -> {
 			Storage<ItemVariant> inv = be.itemCapability;
 			if (inv == null)
-				return ItemInteractionResult.SKIP_DEFAULT_BLOCK_INTERACTION;
+				return InteractionResult.SKIP_DEFAULT_BLOCK_INTERACTION;
 			List<ItemStack> extracted = TransferUtil.extractAllAsStacks(inv);
 			if (extracted.size() > 0) {
 				extracted.forEach(s -> player.getInventory().placeItemBackInInventory(s));
@@ -141,7 +141,7 @@ public class BasinBlock extends Block implements IBE<BasinBlockEntity>, IWrencha
 						1f + Create.RANDOM.nextFloat());
 			}
 			be.onEmptied();
-			return ItemInteractionResult.SUCCESS;
+			return InteractionResult.SUCCESS;
 		}).result();
 		
 	}

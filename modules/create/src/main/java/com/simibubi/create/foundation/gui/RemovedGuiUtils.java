@@ -15,7 +15,7 @@ import io.github.fabricators_of_create.porting_lib_ufo.util.client.ScreenUtils;
 import org.joml.Matrix4f;
 
 import net.minecraft.client.gui.Font;
-import net.minecraft.client.gui.GuiGraphics;
+import net.minecraft.client.gui.GuiGraphicsExtractor;
 import net.minecraft.client.gui.screens.inventory.tooltip.ClientTooltipComponent;
 import net.minecraft.client.renderer.MultiBufferSource;
 import net.minecraft.locale.Language;

@@ -19,7 +19,7 @@ import net.minecraft.MethodsReturnNonnullByDefault;
 import net.minecraft.core.HolderLookup.Provider;
 import net.minecraft.core.NonNullList;
 import net.minecraft.network.FriendlyByteBuf;
-import net.minecraft.resources.ResourceLocation;
+import net.minecraft.resources.Identifier;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.crafting.Ingredient;
 import net.minecraft.world.item.crafting.Recipe;
@@ -32,7 +32,7 @@ import net.minecraft.world.item.crafting.RecipeType;
 public abstract class ProcessingRecipe<T extends RecipeInput> implements Recipe<T> {
 
 //	public static StreamCodec<RegistryFriendlyByteBuf, ProcessingRecipe<?>> STREAM_CODEC = StreamCodec.composite(
-//		ResourceLocation.STREAM_CODEC, ProcessingRecipe::id,
+//		Identifier.STREAM_CODEC, ProcessingRecipe::id,
 //		Ingredient.CONTENTS_STREAM_CODEC.apply(ByteBufCodecs.collection(NonNullList::createWithCapacity)), ProcessingRecipe::ingredients,
 //		ProcessingOutput.STREAM_CODEC.apply(ByteBufCodecs.collection(NonNullList::createWithCapacity)), ProcessingRecipe::results,
 //		FluidIngredient.STREAM_CODEC.apply(ByteBufCodecs.collection(NonNullList::createWithCapacity)), ProcessingRecipe::fluidIngredients,
@@ -40,7 +40,7 @@ public abstract class ProcessingRecipe<T extends RecipeInput> implements Recipe<
 //		
 //	);
 	
-	protected ResourceLocation id;
+	protected Identifier id;
 	protected NonNullList<Ingredient> ingredients;
 	protected NonNullList<ProcessingOutput> results;
 	protected NonNullList<FluidIngredient> fluidIngredients;
@@ -93,7 +93,7 @@ public abstract class ProcessingRecipe<T extends RecipeInput> implements Recipe<
 
 	//
 
-	private void validate(ResourceLocation recipeTypeId) {
+	private void validate(Identifier recipeTypeId) {
 		String messageHeader = "Your custom " + recipeTypeId + " recipe (" + id.toString() + ")";
 		Logger logger = Create.LOGGER;
 		int ingredientCount = ingredients.size();
@@ -207,7 +207,7 @@ public abstract class ProcessingRecipe<T extends RecipeInput> implements Recipe<
 	}
 
 	/*@Override
-	public ResourceLocation getId() {
+	public Identifier getId() {
 		return id;
 	}*/
 

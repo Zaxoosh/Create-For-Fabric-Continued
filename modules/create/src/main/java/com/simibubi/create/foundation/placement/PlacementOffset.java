@@ -10,7 +10,7 @@ import net.minecraft.sounds.SoundSource;
 import net.minecraft.stats.Stats;
 import net.minecraft.world.InteractionHand;
 import net.minecraft.world.InteractionResult;
-import net.minecraft.world.ItemInteractionResult;
+import net.minecraft.world.InteractionResult;
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.item.BlockItem;
 import net.minecraft.world.item.ItemStack;
@@ -102,21 +102,21 @@ public class PlacementOffset {
 		return world.getBlockState(new BlockPos(pos)).canBeReplaced();
 	}
 
-	public ItemInteractionResult placeInWorld(Level world, BlockItem blockItem, Player player, InteractionHand hand,
+	public InteractionResult placeInWorld(Level world, BlockItem blockItem, Player player, InteractionHand hand,
 			BlockHitResult ray) {
 
 		if (!isReplaceable(world))
-			return ItemInteractionResult.SKIP_DEFAULT_BLOCK_INTERACTION;
+			return InteractionResult.SKIP_DEFAULT_BLOCK_INTERACTION;
 
 		if (world.isClientSide)
-			return ItemInteractionResult.SUCCESS;
+			return InteractionResult.SUCCESS;
 
 		UseOnContext context = new UseOnContext(player, hand, ray);
 		BlockPos newPos = new BlockPos(pos);
 		ItemStack stackBefore = player.getItemInHand(hand).copy();
 
 		if (!world.mayInteract(player, newPos))
-			return ItemInteractionResult.SKIP_DEFAULT_BLOCK_INTERACTION;
+			return InteractionResult.SKIP_DEFAULT_BLOCK_INTERACTION;
 
 		BlockState state = stateTransform.apply(blockItem.getBlock().defaultBlockState());
 		if (state.hasProperty(BlockStateProperties.WATERLOGGED)) {
@@ -147,6 +147,6 @@ public class PlacementOffset {
 		if (!player.isCreative())
 			context.getItemInHand().shrink(1);
 
-		return ItemInteractionResult.SUCCESS;
+		return InteractionResult.SUCCESS;
 	}
 }

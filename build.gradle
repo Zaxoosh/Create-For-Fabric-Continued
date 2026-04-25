@@ -2,19 +2,22 @@ import io.github.fabricators_of_create.porting_lib_build.tasks.FmjExpander
 import io.github.fabricators_of_create.porting_lib_build.PortingLibBuildPlugin
 
 plugins {
-    id "fabric-loom"
-    id "io.github.p03w.machete" version "1.1.4" // automatic jar compressing on build
-
+    id "net.fabricmc.fabric-loom"
+    id "java"
     id "com.modrinth.minotaur" version "2.+" // modrinth publishing
     id "com.matthewprenger.cursegradle" version "1.+" // curseforge publishing
     id "maven-publish" // maven publishing
 }
 
 
-sourceCompatibility = JavaVersion.VERSION_21
-targetCompatibility = JavaVersion.VERSION_21
+java {
+    sourceCompatibility = JavaVersion.VERSION_25
+    targetCompatibility = JavaVersion.VERSION_25
+}
 
-archivesBaseName = "create-for-fabric-continued"
+base {
+    archivesName = "create-for-fabric-continued"
+}
 group = project.maven_group
 
 String runNumber = "37483"
@@ -32,7 +35,6 @@ repositories {
         content { includeGroupAndSubgroups("com.github") }
     }
     maven { url = "https://maven.dblsaiko.net/" }
-    maven { url = "https://maven.vram.io/" }
     maven { url = "https://raw.githubusercontent.com/Fuzss/modresources/main/maven/" } // Forge Config API Port
     maven { url = "https://maven.tterrag.com/" } // Flywheel
     maven { url = "https://maven.shedaniel.me/" } // REI and deps
@@ -51,53 +53,41 @@ repositories {
 
 // actual dependencies for Create
 def dependencies(DependencyHandler deps) {
-        deps.modImplementation("net.fabricmc.fabric-api:fabric-api:$fabric_version")
+        deps.implementation("net.fabricmc.fabric-api:fabric-api:$fabric_version")
 
-	deps.modApi(deps.include("com.electronwill.night-config:core:$night_config_version"))
-    	deps.modApi(deps.include("com.electronwill.night-config:toml:$night_config_version"))
-    	deps.modCompileOnly("fuzs.forgeconfigapiport:forgeconfigapiport-fabric:$forge_config_api_port_version")
+	deps.api(deps.include("com.electronwill.night-config:core:$night_config_version"))
+    	deps.api(deps.include("com.electronwill.night-config:toml:$night_config_version"))
+    	deps.compileOnly("fuzs.forgeconfigapiport:forgeconfigapiport-fabric:$forge_config_api_port_version")
     	deps.api(deps.include("com.google.code.findbugs:jsr305:$jsr305_version"))
 }
 
 // initial project setup
 def setup(DependencyHandler deps) {
         deps.minecraft("com.mojang:minecraft:$minecraft_version")
-        deps.mappings(loom.layered {
-            it.mappings("org.quiltmc:quilt-mappings:$minecraft_version+build.$qm_version:intermediary-v2")
-            it.officialMojangMappings { nameSyntheticMembers = false }
-        })
-        deps.modImplementation("net.fabricmc:fabric-loader:$loader_version")
+        deps.implementation("net.fabricmc:fabric-loader:$loader_version")
 }
 
 // setup mods that enhance development
 def devEnv(DependencyHandler deps) {
         //deps.modLocalRuntime("com.terraformersmc:modmenu:$modmenu_version")
         // have deprecated modules present at runtime only
-        deps.modLocalRuntime("net.fabricmc.fabric-api:fabric-api-deprecated:$fabric_version")
+        deps.runtimeOnly("net.fabricmc.fabric-api:fabric-api-deprecated:$fabric_version")
 }
 
 // setup mods that are available for compatibility reasons
 def compat(DependencyHandler deps) {
-
-        deps.modCompileOnly("com.terraformersmc:modmenu:$modmenu_version")
-        deps.modCompileOnly("maven.modrinth:sodium:$sodium_version")
-        deps.modCompileOnly("maven.modrinth:indium:$indium_version")
-        deps.modCompileOnly("maven.modrinth:iris:$iris_version")
-
-        recipeViewers(deps)
+        // Optional compat dependencies are re-enabled after the core port compiles.
 }
 
 // setup the three recipe viewer mods
 def recipeViewers(DependencyHandler deps) {
-        deps.modCompileOnly("mezz.jei:jei-$minecraft_version-fabric:$jei_version") { transitive = false }
-
-        deps.modLocalRuntime("mezz.jei:jei-$minecraft_version-fabric:$jei_version")
+        // Optional recipe viewer integrations are re-enabled after the core port compiles.
 }
 
 allprojects {
 	if (name == "buildSrc") return
 
-	apply plugin: "fabric-loom"
+	apply plugin: "net.fabricmc.fabric-loom"
 	apply plugin: PortingLibBuildPlugin
 
 	group = "io.github.fabricators_of_create.Porting-Lib"
@@ -113,7 +103,6 @@ allprojects {
        			content { includeGroupAndSubgroups("com.github") }
     		}
     		maven { url = "https://maven.dblsaiko.net/" }
-    		maven { url = "https://maven.vram.io/" }
     		maven { url = "https://raw.githubusercontent.com/Fuzss/modresources/main/maven/" } // Forge Config API Port
     		maven { url = "https://maven.tterrag.com/" } // Flywheel
     		maven { url = "https://api.modrinth.com/maven" } // LazyDFU, Sodium, Sandwichable
@@ -146,7 +135,7 @@ allprojects {
 				loader_version: loader_version,
 				fabric_version: fabric_version,
 				minecraft_dependency: minecraft_dependency,
-				java_version: sourceCompatibility
+				java_version: JavaVersion.VERSION_25
 		]
 
 		properties.forEach(inputs::property)
@@ -161,14 +150,16 @@ allprojects {
 	}
 
 	tasks.withType(JavaCompile).configureEach {
-    		it.options.release.set(21)
+    		it.options.release.set(25)
 	}
 }
 
 subprojects {
 	apply plugin: "maven-publish"
 
-	archivesBaseName = name
+	base {
+		archivesName = name
+	}
 
 	loom {
 		File aw = file("src/main/resources/${project.name}.accesswidener")
@@ -176,20 +167,18 @@ subprojects {
 	}
 
 	tasks.withType(JavaCompile).configureEach {
-    		it.options.release.set(21)
+    		it.options.release.set(25)
 	}
 }
 
 subprojects.each {
-	remapJar.dependsOn("${it.path}:remapJar")
+	jar.dependsOn("${it.path}:jar")
 }
 
-remapJar {
+jar {
 	afterEvaluate {
 		subprojects.each {
-			nestedJars.from project("${it.path}").tasks.named("remapJar")
+			from project("${it.path}").tasks.named("jar")
 		}
 	}
 }
-
-remapSourcesJar.enabled = false

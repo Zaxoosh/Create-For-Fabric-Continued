@@ -6,8 +6,8 @@ import org.lwjgl.opengl.GL32;
 
 import com.mojang.blaze3d.systems.RenderSystem;
 
-import net.minecraft.client.renderer.RenderType;
-import net.minecraft.resources.ResourceLocation;
+import net.minecraft.client.renderer.rendertype.RenderType;
+import net.minecraft.resources.Identifier;
 
 /**
  * Helper class to keep track of what texture atlases are bound to what texture
@@ -19,14 +19,14 @@ import net.minecraft.resources.ResourceLocation;
  */
 public class Textures {
 
-	private static final ResourceLocation[] shaderTextures = new ResourceLocation[12];
+	private static final Identifier[] shaderTextures = new Identifier[12];
 
 	@Nullable
-	public static ResourceLocation getShaderTexture(int pShaderTexture) {
+	public static Identifier getShaderTexture(int pShaderTexture) {
 		return shaderTextures[pShaderTexture];
 	}
 
-	public static void _setShaderTexture(int pShaderTexture, ResourceLocation pTextureId) {
+	public static void _setShaderTexture(int pShaderTexture, Identifier pTextureId) {
 		shaderTextures[pShaderTexture] = pTextureId;
 	}
 

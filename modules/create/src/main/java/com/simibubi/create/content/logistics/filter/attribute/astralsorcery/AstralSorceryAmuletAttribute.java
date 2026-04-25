@@ -11,7 +11,7 @@ import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.nbt.CompoundTag;
 import net.minecraft.nbt.ListTag;
 import net.minecraft.nbt.Tag;
-import net.minecraft.resources.ResourceLocation;
+import net.minecraft.resources.Identifier;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.enchantment.Enchantment;
 
@@ -57,7 +57,7 @@ public class AstralSorceryAmuletAttribute {}
 //    public Object[] getTranslationParameters() {
 //        String something = "";
 //
-//        Enchantment enchant = BuiltInRegistries.ENCHANTMENT.get(ResourceLocation.tryParse(enchName));
+//        Enchantment enchant = BuiltInRegistries.ENCHANTMENT.get(Identifier.tryParse(enchName));
 //        if(enchant != null) {
 //            something = Components.translatable(enchant.getDescriptionId()).getString();
 //        }

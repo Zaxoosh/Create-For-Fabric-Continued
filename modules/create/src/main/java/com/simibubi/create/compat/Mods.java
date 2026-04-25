@@ -8,7 +8,7 @@ import com.simibubi.create.foundation.utility.Lang;
 import net.fabricmc.loader.api.FabricLoader;
 import net.minecraft.core.Registry;
 import net.minecraft.core.registries.BuiltInRegistries;
-import net.minecraft.resources.ResourceLocation;
+import net.minecraft.resources.Identifier;
 import net.minecraft.world.level.block.Block;
 
 /**
@@ -49,8 +49,8 @@ public enum Mods {
 		return id;
 	}
 
-	public ResourceLocation rl(String path) {
-		return ResourceLocation.fromNamespaceAndPath(id, path);
+	public Identifier rl(String path) {
+		return Identifier.fromNamespaceAndPath(id, path);
 	}
 
 	public Block getBlock(String id) {

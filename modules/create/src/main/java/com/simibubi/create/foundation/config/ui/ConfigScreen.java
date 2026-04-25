@@ -24,7 +24,7 @@ import com.simibubi.create.foundation.utility.animation.PhysicalFloat;
 import com.simibubi.create.infrastructure.gui.CreateMainMenuScreen;
 
 import net.minecraft.client.Minecraft;
-import net.minecraft.client.gui.GuiGraphics;
+import net.minecraft.client.gui.GuiGraphicsExtractor;
 import net.minecraft.client.gui.screens.Screen;
 import net.minecraft.core.Direction;
 import net.minecraft.world.level.block.state.BlockState;

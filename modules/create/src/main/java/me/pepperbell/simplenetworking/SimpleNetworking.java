@@ -22,14 +22,14 @@ import net.minecraft.network.RegistryFriendlyByteBuf;
 import net.minecraft.network.codec.ByteBufCodecs;
 import net.minecraft.network.codec.StreamCodec;
 import net.minecraft.network.protocol.common.custom.CustomPacketPayload;
-import net.minecraft.resources.ResourceLocation;
+import net.minecraft.resources.Identifier;
 import net.minecraft.server.MinecraftServer;
 
 public class SimpleNetworking implements ModInitializer {
 	
 	private static MinecraftServer currentServer;
-	private final static ResourceLocation GLOBAL_C2S = ResourceLocation.fromNamespaceAndPath("simple_networking", "global_type_c2s");
-	public static BiMap<ResourceLocation, SimpleChannel> channels = HashBiMap.create();
+	private final static Identifier GLOBAL_C2S = Identifier.fromNamespaceAndPath("simple_networking", "global_type_c2s");
+	public static BiMap<Identifier, SimpleChannel> channels = HashBiMap.create();
 	
 	private C2SHandler c2sHandler;
 	
@@ -72,11 +72,11 @@ public class SimpleNetworking implements ModInitializer {
 	}
 	
 	
-	public record SimplePayloadC2S(ResourceLocation chanel, byte[] data) implements CustomPacketPayload{
+	public record SimplePayloadC2S(Identifier chanel, byte[] data) implements CustomPacketPayload{
 		
 		public static final Type<SimplePayloadC2S> PACKET_ID = new Type<>(GLOBAL_C2S);
 	    public static final StreamCodec<RegistryFriendlyByteBuf, SimplePayloadC2S> STREAM_CODEC = StreamCodec.composite(
-	    		ResourceLocation.STREAM_CODEC, SimplePayloadC2S::chanel,
+	    		Identifier.STREAM_CODEC, SimplePayloadC2S::chanel,
 	    		ByteBufCodecs.BYTE_ARRAY, SimplePayloadC2S::data, 
 	    		SimplePayloadC2S::new);
 		

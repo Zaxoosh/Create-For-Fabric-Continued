@@ -10,7 +10,7 @@ import com.simibubi.create.foundation.networking.SimplePacketBase;
 import com.simibubi.create.foundation.utility.Components;
 
 import net.minecraft.network.RegistryFriendlyByteBuf;
-import net.minecraft.resources.ResourceLocation;
+import net.minecraft.resources.Identifier;
 import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.world.level.Level;
 
@@ -18,9 +18,9 @@ public class TrainEditPacket extends SimplePacketBase {
 
 	private String name;
 	private UUID id;
-	private ResourceLocation iconType;
+	private Identifier iconType;
 
-	public TrainEditPacket(UUID id, String name, ResourceLocation iconType) {
+	public TrainEditPacket(UUID id, String name, Identifier iconType) {
 		this.name = name;
 		this.id = id;
 		this.iconType = iconType;
@@ -63,7 +63,7 @@ public class TrainEditPacket extends SimplePacketBase {
 			super(buffer);
 		}
 
-		public TrainEditReturnPacket(UUID id, String name, ResourceLocation iconType) {
+		public TrainEditReturnPacket(UUID id, String name, Identifier iconType) {
 			super(id, name, iconType);
 		}
 

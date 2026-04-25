@@ -22,7 +22,7 @@ import com.simibubi.create.foundation.utility.Couple;
 
 import io.github.fabricators_of_create.porting_lib_ufo.extensions.extensions.RenderTargetExtensions;
 import net.minecraft.client.Minecraft;
-import net.minecraft.client.gui.GuiGraphics;
+import net.minecraft.client.gui.GuiGraphicsExtractor;
 import net.minecraft.client.renderer.GameRenderer;
 
 public class UIRenderHelper {

@@ -10,7 +10,7 @@ import com.simibubi.create.foundation.utility.RegisteredObjects;
 
 import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.network.RegistryFriendlyByteBuf;
-import net.minecraft.resources.ResourceLocation;
+import net.minecraft.resources.Identifier;
 import net.minecraft.world.item.crafting.Ingredient;
 import net.minecraft.world.item.crafting.Recipe;
 import net.minecraft.world.item.crafting.RecipeSerializer;
@@ -42,9 +42,9 @@ public class SequencedRecipe<T extends ProcessingRecipe<?>> {
 //	}
 //
 //	public static SequencedRecipe<?> fromJson(JsonObject json, SequencedAssemblyRecipe parent, int index) {
-//		ResourceLocation parentId = ResourceLocation.fromNamespaceAndPath(""); //parent.getId();
+//		Identifier parentId = Identifier.fromNamespaceAndPath(""); //parent.getId();
 //		RecipeHolder<?> recipe = null; //RecipeManager.fromJson(
-//			//ResourceLocation.fromNamespaceAndPath(parentId.getNamespace(), parentId.getPath() + "_step_" + index), json);
+//			//Identifier.fromNamespaceAndPath(parentId.getNamespace(), parentId.getPath() + "_step_" + index), json);
 //		if (recipe.value() instanceof ProcessingRecipe<?> && recipe.value() instanceof IAssemblyRecipe) {
 //			ProcessingRecipe<?> processingRecipe = (ProcessingRecipe<?>) recipe.value();
 //			IAssemblyRecipe assemblyRecipe = (IAssemblyRecipe) recipe.value();
@@ -85,12 +85,12 @@ public class SequencedRecipe<T extends ProcessingRecipe<?>> {
 	}
 
 	public static SequencedRecipe<?> readFromBuffer(RegistryFriendlyByteBuf buffer) {
-		ResourceLocation resourcelocation = buffer.readResourceLocation();
-		RecipeSerializer<?> serializer = BuiltInRegistries.RECIPE_SERIALIZER.get(resourcelocation);
+		Identifier Identifier = buffer.readResourceLocation();
+		RecipeSerializer<?> serializer = BuiltInRegistries.RECIPE_SERIALIZER.get(Identifier);
 		if (!(serializer instanceof ProcessingRecipeSerializer))
 			throw new JsonParseException("Not a supported recipe type");
 		@SuppressWarnings("rawtypes")
-		ProcessingRecipe recipe = (ProcessingRecipe) ((ProcessingRecipeSerializer)serializer).readFromBuffer(ResourceLocation.parse(""), buffer);
+		ProcessingRecipe recipe = (ProcessingRecipe) ((ProcessingRecipeSerializer)serializer).readFromBuffer(Identifier.parse(""), buffer);
 		return new SequencedRecipe<>(recipe);
 	}
 

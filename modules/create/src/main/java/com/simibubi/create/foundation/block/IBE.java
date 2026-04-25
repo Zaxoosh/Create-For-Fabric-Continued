@@ -11,7 +11,7 @@ import com.simibubi.create.foundation.blockEntity.SmartBlockEntityTicker;
 
 import net.minecraft.core.BlockPos;
 import net.minecraft.world.InteractionResult;
-import net.minecraft.world.ItemInteractionResult;
+import net.minecraft.world.InteractionResult;
 import net.minecraft.world.level.BlockGetter;
 import net.minecraft.world.level.Level;
 import net.minecraft.world.level.block.EntityBlock;
@@ -30,9 +30,9 @@ public interface IBE<T extends BlockEntity> extends EntityBlock {
 		getBlockEntityOptional(world, pos).ifPresent(action);
 	}
 
-	default ItemInteractionResult onBlockEntityUse(BlockGetter world, BlockPos pos, Function<T, ItemInteractionResult> action) {
+	default InteractionResult onBlockEntityUse(BlockGetter world, BlockPos pos, Function<T, InteractionResult> action) {
 		return getBlockEntityOptional(world, pos).map(action)
-			.orElse(ItemInteractionResult.SKIP_DEFAULT_BLOCK_INTERACTION);
+			.orElse(InteractionResult.SKIP_DEFAULT_BLOCK_INTERACTION);
 	}
 
 	/**

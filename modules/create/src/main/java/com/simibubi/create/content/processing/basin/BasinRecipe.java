@@ -30,7 +30,7 @@ import net.fabricmc.fabric.api.transfer.v1.storage.Storage;
 import net.fabricmc.fabric.api.transfer.v1.storage.StorageView;
 import net.fabricmc.fabric.api.transfer.v1.transaction.Transaction;
 import net.minecraft.core.NonNullList;
-import net.minecraft.resources.ResourceLocation;
+import net.minecraft.resources.Identifier;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.crafting.CraftingInput;
 import net.minecraft.world.item.crafting.CraftingRecipe;
@@ -164,7 +164,7 @@ public class BasinRecipe extends ProcessingRecipe<SmartInventory> {
 
 	public static BasinRecipe convertShapeless(Recipe<?> recipe) {
 		BasinRecipe basinRecipe =
-				new ProcessingRecipeBuilder<>(BasinRecipe::new, ResourceLocation.parse("")).withItemIngredients(recipe.getIngredients())
+				new ProcessingRecipeBuilder<>(BasinRecipe::new, Identifier.parse("")).withItemIngredients(recipe.getIngredients())
 					.withSingleItemOutput(recipe.getResultItem(Create.getRegistryAccess()))
 					.build();
 		return basinRecipe;

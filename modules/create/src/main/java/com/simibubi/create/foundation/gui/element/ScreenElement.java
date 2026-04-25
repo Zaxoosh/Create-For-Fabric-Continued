@@ -2,7 +2,7 @@ package com.simibubi.create.foundation.gui.element;
 
 import net.fabricmc.api.EnvType;
 import net.fabricmc.api.Environment;
-import net.minecraft.client.gui.GuiGraphics;
+import net.minecraft.client.gui.GuiGraphicsExtractor;
 
 public interface ScreenElement {
 

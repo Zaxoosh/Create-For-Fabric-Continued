@@ -34,7 +34,7 @@ import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.core.registries.Registries;
 import net.minecraft.nbt.CompoundTag;
 import net.minecraft.network.chat.MutableComponent;
-import net.minecraft.resources.ResourceLocation;
+import net.minecraft.resources.Identifier;
 import net.minecraft.tags.ItemTags;
 import net.minecraft.tags.TagKey;
 import net.minecraft.world.Container;
@@ -267,7 +267,7 @@ public interface ItemAttribute {
 		@Override
 		public ItemAttribute readNBT(CompoundTag nbt) {
 			return new InTag(TagKey.create(Registries.ITEM,
-					ResourceLocation.fromNamespaceAndPath(nbt.getString("space"), nbt.getString("path"))));
+					Identifier.fromNamespaceAndPath(nbt.getString("space"), nbt.getString("path"))));
 		}
 
 	}

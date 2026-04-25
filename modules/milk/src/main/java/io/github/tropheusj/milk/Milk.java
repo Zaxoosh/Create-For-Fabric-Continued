@@ -29,7 +29,7 @@ import net.minecraft.core.Registry;
 import net.minecraft.core.cauldron.CauldronInteraction;
 import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.core.registries.Registries;
-import net.minecraft.resources.ResourceLocation;
+import net.minecraft.resources.Identifier;
 import net.minecraft.tags.TagKey;
 import net.minecraft.world.effect.MobEffectInstance;
 import net.minecraft.world.entity.EntityDimensions;
@@ -77,7 +77,7 @@ public class Milk implements ModInitializer {
 	// all milk fluids.
 	public static final TagKey<Fluid> MILK_FLUID_TAG = ConventionalFluidTags.MILK;
 	// all milk bottles.
-	public static final TagKey<Item> MILK_BOTTLE_TAG = TagKey.create(Registries.ITEM, ResourceLocation.fromNamespaceAndPath("c", "milk_bottles"));
+	public static final TagKey<Item> MILK_BOTTLE_TAG = TagKey.create(Registries.ITEM, Identifier.fromNamespaceAndPath("c", "milk_bottles"));
 	// all milk buckets.
 	public static final TagKey<Item> MILK_BUCKET_TAG = ConventionalItemTags.MILK_BUCKETS;
 
@@ -304,7 +304,7 @@ public class Milk implements ModInitializer {
 		});
 	}
 
-	public static ResourceLocation id(String path) {
-		return ResourceLocation.fromNamespaceAndPath(MOD_ID, path);
+	public static Identifier id(String path) {
+		return Identifier.fromNamespaceAndPath(MOD_ID, path);
 	}
 }

@@ -16,7 +16,7 @@ import com.simibubi.create.foundation.utility.BlockHelper;
 
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.registries.BuiltInRegistries;
-import net.minecraft.resources.ResourceLocation;
+import net.minecraft.resources.Identifier;
 import net.minecraft.world.level.Level;
 import net.minecraft.world.level.block.Block;
 import net.minecraft.world.level.block.state.BlockState;
@@ -26,7 +26,7 @@ public class BoilerHeaters {
 			BuiltInRegistries.BLOCK);
 	private static final List<HeaterProvider> GLOBAL_HEATERS = new ArrayList<>();
 
-	public static void registerHeater(ResourceLocation block, Heater heater) {
+	public static void registerHeater(Identifier block, Heater heater) {
 		BLOCK_HEATERS.register(block, heater);
 	}
 

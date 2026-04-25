@@ -23,7 +23,7 @@ import com.jozufozu.flywheel.util.WeakHashSet;
 import com.mojang.logging.LogUtils;
 
 import net.minecraft.client.Camera;
-import net.minecraft.client.renderer.RenderType;
+import net.minecraft.client.renderer.rendertype.RenderType;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Vec3i;
 import net.minecraft.util.Mth;

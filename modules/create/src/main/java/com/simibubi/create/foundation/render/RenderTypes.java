@@ -13,9 +13,9 @@ import net.fabricmc.fabric.api.client.rendering.v1.CoreShaderRegistrationCallbac
 import net.fabricmc.fabric.api.client.rendering.v1.CoreShaderRegistrationCallback.RegistrationContext;
 
 import net.minecraft.client.renderer.RenderStateShard;
-import net.minecraft.client.renderer.RenderType;
+import net.minecraft.client.renderer.rendertype.RenderType;
 import net.minecraft.client.renderer.ShaderInstance;
-import net.minecraft.resources.ResourceLocation;
+import net.minecraft.resources.Identifier;
 import net.minecraft.world.inventory.InventoryMenu;
 
 // TODO 1.17: use custom shaders instead of vanilla ones
@@ -37,7 +37,7 @@ public class RenderTypes extends RenderStateShard {
 		return OUTLINE_SOLID;
 	}
 
-	public static RenderType getOutlineTranslucent(ResourceLocation texture, boolean cull) {
+	public static RenderType getOutlineTranslucent(Identifier texture, boolean cull) {
 		return RenderTypeAccessor.port_lib$create(createLayerName("outline_translucent" + (cull ? "_cull" : "")),
 			DefaultVertexFormat.NEW_ENTITY, VertexFormat.Mode.QUADS, 256, false, true, RenderType.CompositeState.builder()
 				.setShaderState(cull ? RENDERTYPE_ENTITY_TRANSLUCENT_CULL_SHADER : RENDERTYPE_ENTITY_TRANSLUCENT_SHADER)
@@ -50,7 +50,7 @@ public class RenderTypes extends RenderStateShard {
 				.createCompositeState(false));
 	}
 
-	public static RenderType getGlowingSolid(ResourceLocation texture) {
+	public static RenderType getGlowingSolid(Identifier texture) {
 		return RenderTypeAccessor.port_lib$create(createLayerName("glowing_solid"), DefaultVertexFormat.NEW_ENTITY, VertexFormat.Mode.QUADS, 256,
 			true, false, RenderType.CompositeState.builder()
 				.setShaderState(GLOWING_SHADER)
@@ -67,7 +67,7 @@ public class RenderTypes extends RenderStateShard {
 		return GLOWING_SOLID_DEFAULT;
 	}
 
-	public static RenderType getGlowingTranslucent(ResourceLocation texture) {
+	public static RenderType getGlowingTranslucent(Identifier texture) {
 		return RenderTypeAccessor.port_lib$create(createLayerName("glowing_translucent"), DefaultVertexFormat.NEW_ENTITY, VertexFormat.Mode.QUADS,
 			256, true, true, RenderType.CompositeState.builder()
 				.setShaderState(GLOWING_SHADER)

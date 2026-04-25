@@ -3,14 +3,14 @@ package com.simibubi.create.content.equipment.blueprint;
 import com.simibubi.create.foundation.networking.SimplePacketBase;
 
 import net.minecraft.network.RegistryFriendlyByteBuf;
-import net.minecraft.resources.ResourceLocation;
+import net.minecraft.resources.Identifier;
 import net.minecraft.server.level.ServerPlayer;
 
 public class BlueprintAssignCompleteRecipePacket extends SimplePacketBase {
 
-	private ResourceLocation recipeID;
+	private Identifier recipeID;
 
-	public BlueprintAssignCompleteRecipePacket(ResourceLocation recipeID) {
+	public BlueprintAssignCompleteRecipePacket(Identifier recipeID) {
 		this.recipeID = recipeID;
 	}
 

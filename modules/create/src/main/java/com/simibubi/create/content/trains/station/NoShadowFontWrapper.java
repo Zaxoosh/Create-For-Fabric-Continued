@@ -11,7 +11,7 @@ import net.minecraft.client.gui.font.FontSet;
 import net.minecraft.client.renderer.MultiBufferSource;
 import net.minecraft.network.chat.Component;
 import net.minecraft.network.chat.FormattedText;
-import net.minecraft.resources.ResourceLocation;
+import net.minecraft.resources.Identifier;
 import net.minecraft.util.FormattedCharSequence;
 
 public class NoShadowFontWrapper extends Font {
@@ -23,7 +23,7 @@ public class NoShadowFontWrapper extends Font {
 		this.wrapped = wrapped;
 	}
 
-	public FontSet getFontSet(ResourceLocation pFontLocation) {
+	public FontSet getFontSet(Identifier pFontLocation) {
 		return ((FontAccessor) wrapped).port_lib$getFontSet(pFontLocation);
 	}
 

@@ -6,14 +6,14 @@ import com.jozufozu.flywheel.backend.gl.GlObject;
 import com.jozufozu.flywheel.backend.gl.versioned.GlCompat;
 import com.jozufozu.flywheel.core.source.ShaderLoadingException;
 
-import net.minecraft.resources.ResourceLocation;
+import net.minecraft.resources.Identifier;
 
 public class GlShader extends GlObject {
 
-	public final ResourceLocation name;
+	public final Identifier name;
 	public final ShaderType type;
 
-	public GlShader(ResourceLocation name, ShaderType type, String source) {
+	public GlShader(Identifier name, ShaderType type, String source) {
 		this.name = name;
 		this.type = type;
 		int handle = GL20.glCreateShader(type.glEnum);

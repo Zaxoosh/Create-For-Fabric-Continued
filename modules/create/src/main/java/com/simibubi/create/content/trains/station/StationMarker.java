@@ -18,13 +18,13 @@ import com.simibubi.create.foundation.utility.NbtFixer;
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.gui.Font;
 import net.minecraft.client.renderer.MultiBufferSource;
-import net.minecraft.client.renderer.RenderType;
+import net.minecraft.client.renderer.rendertype.RenderType;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Holder;
 import net.minecraft.nbt.CompoundTag;
 import net.minecraft.nbt.NbtUtils;
 import net.minecraft.network.chat.Component;
-import net.minecraft.resources.ResourceLocation;
+import net.minecraft.resources.Identifier;
 import net.minecraft.world.level.BlockGetter;
 import net.minecraft.world.level.saveddata.maps.MapDecoration;
 import net.minecraft.world.level.saveddata.maps.MapDecorationType;
@@ -110,7 +110,7 @@ public class StationMarker {
 	}
 
 	public static class Decoration extends MapDecoration implements CustomRenderedMapDecoration {
-		private static final ResourceLocation TEXTURE = Create.asResource("textures/gui/station_map_icon.png");
+		private static final Identifier TEXTURE = Create.asResource("textures/gui/station_map_icon.png");
 
 		public Decoration(byte x, byte y, Component name) {
 			super(TYPE, x, y, (byte) 0, Optional.ofNullable(name));

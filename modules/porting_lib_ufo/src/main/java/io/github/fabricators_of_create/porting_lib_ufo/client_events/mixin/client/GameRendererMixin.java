@@ -2,7 +2,7 @@ package io.github.fabricators_of_create.porting_lib_ufo.client_events.mixin.clie
 
 import net.minecraft.client.renderer.GameRenderer;
 
-import net.minecraft.resources.ResourceLocation;
+import net.minecraft.resources.Identifier;
 import net.minecraft.world.entity.Entity;
 
 import org.spongepowered.asm.mixin.Mixin;
@@ -16,7 +16,7 @@ import io.github.fabricators_of_create.porting_lib_ufo.client_events.EntityShade
 @Mixin(GameRenderer.class)
 public abstract class GameRendererMixin {
 	@Shadow
-	abstract void loadEffect(ResourceLocation resourceLocation);
+	abstract void loadEffect(Identifier Identifier);
 
 	@Inject(method = "checkEntityPostEffect", at = @At("TAIL"))
 	private void addCustomShader(Entity entity, CallbackInfo ci) {

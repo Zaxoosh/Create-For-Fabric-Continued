@@ -71,9 +71,9 @@ public final class ToolActionsLootTableProvider extends LootTableProvider {
 	}
 
 	private LootTableSubProvider replaceAndFilterChangesOnly(LootTableSubProvider subProvider) {
-		return (bicons) -> subProvider.generate((resourceLocation, builder) -> {
+		return (bicons) -> subProvider.generate((Identifier, builder) -> {
 			if (findAndReplaceInLootTableBuilder(builder, Items.SHEARS, ToolActions.SHEARS_DIG)) {
-				bicons.accept(resourceLocation, builder);
+				bicons.accept(Identifier, builder);
 			}
 		});
 	}

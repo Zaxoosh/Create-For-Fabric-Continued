@@ -14,7 +14,7 @@ import net.fabricmc.fabric.api.event.registry.FabricRegistryBuilder;
 import net.minecraft.core.Registry;
 import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.resources.ResourceKey;
-import net.minecraft.resources.ResourceLocation;
+import net.minecraft.resources.Identifier;
 import net.minecraft.tags.TagKey;
 import net.minecraft.world.level.block.Block;
 
@@ -41,7 +41,7 @@ public class LazyRegistrar<T> {
 		return new LazyRegistrar<>(registry, id);
 	}
 
-	public static <B> LazyRegistrar<B> create(ResourceLocation registryName, String id) {
+	public static <B> LazyRegistrar<B> create(Identifier registryName, String id) {
 		return new LazyRegistrar<>(ResourceKey.createRegistryKey(registryName), id);
 	}
 
@@ -54,10 +54,10 @@ public class LazyRegistrar<T> {
 	}
 
 	public <R extends T> RegistryObject<R> register(String id, Supplier<? extends R> entry) {
-		return register(ResourceLocation.fromNamespaceAndPath(modId, id), entry);
+		return register(Identifier.fromNamespaceAndPath(modId, id), entry);
 	}
 
-	public <R extends T> RegistryObject<R> register(ResourceLocation id, final Supplier<? extends R> entry) {
+	public <R extends T> RegistryObject<R> register(Identifier id, final Supplier<? extends R> entry) {
 		RegistryObject<R> obj = new RegistryObject<>(id, ResourceKey.create(getRegistryKey(), id));
 		if (entries.putIfAbsent((RegistryObject<T>) obj, entry) != null) {
 			throw new IllegalArgumentException("Duplicate registration " + id);
@@ -80,16 +80,16 @@ public class LazyRegistrar<T> {
 
 	/**
 	 * Creates a tag key based on the current modId and provided path as the location and the registry name linked to this DeferredRegister.
-	 * To control the namespace, use {@link #createTagKey(ResourceLocation)}.
+	 * To control the namespace, use {@link #createTagKey(Identifier)}.
 	 *
 	 * @throws IllegalStateException If the registry name was not set.
-	 * Use the factories that take {@link #create(ResourceLocation, String) a registry name}}.
-	 * @see #createTagKey(ResourceLocation)
+	 * Use the factories that take {@link #create(Identifier, String) a registry name}}.
+	 * @see #createTagKey(Identifier)
 	 */
 	@NotNull
 	public TagKey<T> createTagKey(@NotNull String path) {
 		Objects.requireNonNull(path);
-		return createTagKey(ResourceLocation.fromNamespaceAndPath(this.modId, path));
+		return createTagKey(Identifier.fromNamespaceAndPath(this.modId, path));
 	}
 
 	/**
@@ -97,11 +97,11 @@ public class LazyRegistrar<T> {
 	 * To use the current modid as the namespace, use {@link #createTagKey(String)}.
 	 *
 	 * @throws IllegalStateException If the registry name was not set.
-	 * Use the factories that take {@link #create(ResourceLocation, String) a registry name}}.
+	 * Use the factories that take {@link #create(Identifier, String) a registry name}}.
 	 * @see #createTagKey(String)
 	 */
 	@NotNull
-	public TagKey<T> createTagKey(@NotNull ResourceLocation location) {
+	public TagKey<T> createTagKey(@NotNull Identifier location) {
 		if (this.registryKey == null)
 			throw new IllegalStateException("The registry name was not set, cannot create a tag key");
 		Objects.requireNonNull(location);

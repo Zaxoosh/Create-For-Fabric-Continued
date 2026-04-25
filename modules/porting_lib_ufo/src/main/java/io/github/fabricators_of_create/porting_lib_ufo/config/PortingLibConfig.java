@@ -18,7 +18,7 @@ import net.fabricmc.fabric.api.event.lifecycle.v1.ServerLifecycleEvents;
 import net.fabricmc.fabric.api.networking.v1.PacketByteBufs;
 import net.fabricmc.fabric.api.networking.v1.ServerLoginConnectionEvents;
 import net.minecraft.network.FriendlyByteBuf;
-import net.minecraft.resources.ResourceLocation;
+import net.minecraft.resources.Identifier;
 import net.minecraft.server.MinecraftServer;
 import net.minecraft.world.level.storage.LevelResource;
 
@@ -32,7 +32,7 @@ public class PortingLibConfig implements ModInitializer {
 		return serverConfig;
 	}
 
-	public static final ResourceLocation CONFIG_SYNC = ResourceLocation.fromNamespaceAndPath("porting_lib_config", "config_sync");
+	public static final Identifier CONFIG_SYNC = Identifier.fromNamespaceAndPath("porting_lib_config", "config_sync");
 
 	@Override
 	public void onInitialize() {

@@ -17,7 +17,7 @@ import net.minecraft.ResourceLocationException;
 import net.minecraft.core.Registry;
 import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.network.FriendlyByteBuf;
-import net.minecraft.resources.ResourceLocation;
+import net.minecraft.resources.Identifier;
 import net.minecraft.world.item.Item;
 import net.minecraft.world.level.ItemLike;
 import net.minecraft.world.level.LevelAccessor;
@@ -112,7 +112,7 @@ public class PotatoCannonProjectileType {
 						JsonPrimitive primitive = element.getAsJsonPrimitive();
 						if (primitive.isString()) {
 							try {
-								BuiltInRegistries.ITEM.getOptional(ResourceLocation.parse(primitive.getAsString()))
+								BuiltInRegistries.ITEM.getOptional(Identifier.parse(primitive.getAsString()))
 										.ifPresent(item -> type.items.add(() -> item));
 							} catch (ResourceLocationException e) {
 								//
@@ -186,10 +186,10 @@ public class PotatoCannonProjectileType {
 
 	public static class Builder {
 
-		protected ResourceLocation id;
+		protected Identifier id;
 		protected PotatoCannonProjectileType result;
 
-		public Builder(ResourceLocation id) {
+		public Builder(Identifier id) {
 			this.id = id;
 			this.result = new PotatoCannonProjectileType();
 		}

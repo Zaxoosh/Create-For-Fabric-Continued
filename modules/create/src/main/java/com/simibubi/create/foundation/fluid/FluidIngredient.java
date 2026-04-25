@@ -338,7 +338,7 @@ public abstract class FluidIngredient implements Predicate<FluidStack> {
 //
 //		@Override
 //		protected void readInternal(JsonObject json) {
-//			ResourceLocation name = ResourceLocation.fromNamespaceAndPath(GsonHelper.getAsString(json, "fluidTag"));
+//			Identifier name = Identifier.fromNamespaceAndPath(GsonHelper.getAsString(json, "fluidTag"));
 //			tag = TagKey.create(Registries.FLUID, name);
 //		}
 //

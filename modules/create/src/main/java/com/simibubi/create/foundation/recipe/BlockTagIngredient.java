@@ -18,7 +18,7 @@ import net.minecraft.core.registries.Registries;
 import net.minecraft.network.FriendlyByteBuf;
 import net.minecraft.network.RegistryFriendlyByteBuf;
 import net.minecraft.network.codec.StreamCodec;
-import net.minecraft.resources.ResourceLocation;
+import net.minecraft.resources.Identifier;
 import net.minecraft.tags.TagKey;
 import net.minecraft.util.GsonHelper;
 import net.minecraft.world.item.ItemStack;
@@ -65,25 +65,25 @@ public class BlockTagIngredient implements CustomIngredient {
 	}
 
 	public static class Serializer implements CustomIngredientSerializer<BlockTagIngredient> {
-		public static final ResourceLocation ID = Create.asResource("block_tag_ingredient");
+		public static final Identifier ID = Create.asResource("block_tag_ingredient");
 		public static final Serializer INSTANCE = new Serializer();
 		
 		public static final MapCodec<BlockTagIngredient> CODEC = RecordCodecBuilder.mapCodec(instance -> instance
 				.group((TagKey.codec(Registries.BLOCK).fieldOf("tag")).forGetter(entry -> entry.tag))
 				.apply(instance, BlockTagIngredient::new));
 		public static final StreamCodec<RegistryFriendlyByteBuf, BlockTagIngredient> STREAM_CODEC = StreamCodec.composite(
-				ResourceLocation.STREAM_CODEC, bti -> bti.tag.location(),
+				Identifier.STREAM_CODEC, bti -> bti.tag.location(),
 				loc -> new BlockTagIngredient(TagKey.create(Registries.BLOCK, loc))
 		);
 
 		@Override
-		public ResourceLocation getIdentifier() {
+		public Identifier getIdentifier() {
 			return ID;
 		}
 
 		/*
-		 * @Override public BlockTagIngredient read(JsonObject json) { ResourceLocation
-		 * rl = ResourceLocation.fromNamespaceAndPath(GsonHelper.getAsString(json, "tag")); TagKey<Block>
+		 * @Override public BlockTagIngredient read(JsonObject json) { Identifier
+		 * rl = Identifier.fromNamespaceAndPath(GsonHelper.getAsString(json, "tag")); TagKey<Block>
 		 * tag = TagKey.create(Registries.BLOCK, rl); return new
 		 * BlockTagIngredient(tag); }
 		 * 
@@ -93,7 +93,7 @@ public class BlockTagIngredient implements CustomIngredient {
 
 //		@Override
 //		public BlockTagIngredient read(FriendlyByteBuf buffer) {
-//			ResourceLocation rl = buffer.readResourceLocation();
+//			Identifier rl = buffer.readResourceLocation();
 //			TagKey<Block> tag = TagKey.create(Registries.BLOCK, rl);
 //			return new BlockTagIngredient(tag);
 //		}

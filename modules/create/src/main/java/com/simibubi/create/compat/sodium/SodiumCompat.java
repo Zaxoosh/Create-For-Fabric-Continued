@@ -19,14 +19,14 @@ import net.minecraft.network.chat.ClickEvent;
 import net.minecraft.network.chat.ComponentUtils;
 import net.minecraft.network.chat.HoverEvent;
 import net.minecraft.network.chat.MutableComponent;
-import net.minecraft.resources.ResourceLocation;
+import net.minecraft.resources.Identifier;
 import net.minecraft.world.inventory.InventoryMenu;
 
 /**
  * Fixes the Mechanical Saw's sprite and lets players know when Indium isn't installed.
  */
 public class SodiumCompat {
-	public static final ResourceLocation SAW_TEXTURE = Create.asResource("block/saw_reversed");
+	public static final Identifier SAW_TEXTURE = Create.asResource("block/saw_reversed");
 
 	public static void init() {
 		if (!Mods.INDIUM.isLoaded()) {
@@ -36,7 +36,7 @@ public class SodiumCompat {
 		if (spriteUtilWorks()) {
 			Minecraft mc = Minecraft.getInstance();
 			WorldRenderEvents.START.register(ctx -> {
-				Function<ResourceLocation, TextureAtlasSprite> atlas = mc.getTextureAtlas(InventoryMenu.BLOCK_ATLAS);
+				Function<Identifier, TextureAtlasSprite> atlas = mc.getTextureAtlas(InventoryMenu.BLOCK_ATLAS);
 				TextureAtlasSprite sawSprite = atlas.apply(SAW_TEXTURE);
 				SpriteUtil.markSpriteActive(sawSprite);
 			});

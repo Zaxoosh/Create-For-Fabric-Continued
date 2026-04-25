@@ -6,7 +6,7 @@ import java.util.function.Consumer;
 import com.simibubi.create.foundation.ponder.PonderStoryBoardEntry.PonderStoryBoard;
 import com.tterrag.registrate.util.entry.ItemProviderEntry;
 
-import net.minecraft.resources.ResourceLocation;
+import net.minecraft.resources.Identifier;
 
 public class PonderRegistrationHelper {
 
@@ -16,7 +16,7 @@ public class PonderRegistrationHelper {
 		this.namespace = namespace;
 	}
 
-	public PonderStoryBoardEntry addStoryBoard(ResourceLocation component, ResourceLocation schematicLocation,
+	public PonderStoryBoardEntry addStoryBoard(Identifier component, Identifier schematicLocation,
 			PonderStoryBoard storyBoard, PonderTag... tags) {
 		PonderStoryBoardEntry entry = this.createStoryBoardEntry(storyBoard, schematicLocation, component);
 		entry.highlightTags(tags);
@@ -24,12 +24,12 @@ public class PonderRegistrationHelper {
 		return entry;
 	}
 
-	public PonderStoryBoardEntry addStoryBoard(ResourceLocation component, String schematicPath,
+	public PonderStoryBoardEntry addStoryBoard(Identifier component, String schematicPath,
 			PonderStoryBoard storyBoard, PonderTag... tags) {
 		return addStoryBoard(component, asLocation(schematicPath), storyBoard, tags);
 	}
 
-	public PonderStoryBoardEntry addStoryBoard(ItemProviderEntry<?> component, ResourceLocation schematicLocation,
+	public PonderStoryBoardEntry addStoryBoard(ItemProviderEntry<?> component, Identifier schematicLocation,
 			PonderStoryBoard storyBoard, PonderTag... tags) {
 		return addStoryBoard(component.getId(), schematicLocation, storyBoard, tags);
 	}
@@ -47,13 +47,13 @@ public class PonderRegistrationHelper {
 		return new MultiSceneBuilder(components);
 	}
 
-	public PonderStoryBoardEntry createStoryBoardEntry(PonderStoryBoard storyBoard, ResourceLocation schematicLocation,
-			ResourceLocation component) {
+	public PonderStoryBoardEntry createStoryBoardEntry(PonderStoryBoard storyBoard, Identifier schematicLocation,
+			Identifier component) {
 		return new PonderStoryBoardEntry(storyBoard, namespace, schematicLocation, component);
 	}
 
 	public PonderStoryBoardEntry createStoryBoardEntry(PonderStoryBoard storyBoard, String schematicPath,
-			ResourceLocation component) {
+			Identifier component) {
 		return createStoryBoardEntry(storyBoard, asLocation(schematicPath), component);
 	}
 
@@ -65,8 +65,8 @@ public class PonderRegistrationHelper {
 		return PonderChapter.of(asLocation(name));
 	}
 
-	public ResourceLocation asLocation(String path) {
-		return ResourceLocation.fromNamespaceAndPath(namespace, path);
+	public Identifier asLocation(String path) {
+		return Identifier.fromNamespaceAndPath(namespace, path);
 	}
 
 	public class MultiSceneBuilder {
@@ -77,17 +77,17 @@ public class PonderRegistrationHelper {
 			this.components = components;
 		}
 
-		public MultiSceneBuilder addStoryBoard(ResourceLocation schematicLocation, PonderStoryBoard storyBoard) {
+		public MultiSceneBuilder addStoryBoard(Identifier schematicLocation, PonderStoryBoard storyBoard) {
 			return addStoryBoard(schematicLocation, storyBoard, $ -> {
 			});
 		}
 
-		public MultiSceneBuilder addStoryBoard(ResourceLocation schematicLocation, PonderStoryBoard storyBoard,
+		public MultiSceneBuilder addStoryBoard(Identifier schematicLocation, PonderStoryBoard storyBoard,
 				PonderTag... tags) {
 			return addStoryBoard(schematicLocation, storyBoard, sb -> sb.highlightTags(tags));
 		}
 
-		public MultiSceneBuilder addStoryBoard(ResourceLocation schematicLocation, PonderStoryBoard storyBoard,
+		public MultiSceneBuilder addStoryBoard(Identifier schematicLocation, PonderStoryBoard storyBoard,
 				Consumer<PonderStoryBoardEntry> extras) {
 			components.forEach(
 					c -> extras.accept(PonderRegistrationHelper.this.addStoryBoard(c, schematicLocation, storyBoard)));

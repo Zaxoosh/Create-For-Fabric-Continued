@@ -75,7 +75,7 @@ import net.fabricmc.loader.api.ModContainer;
 import net.minecraft.commands.CommandBuildContext;
 import net.minecraft.commands.CommandSourceStack;
 import net.minecraft.commands.Commands;
-import net.minecraft.resources.ResourceLocation;
+import net.minecraft.resources.Identifier;
 import net.minecraft.server.MinecraftServer;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.server.level.ServerPlayer;
@@ -208,7 +208,7 @@ public class CommonEvents {
 	public static void addPackFinders() {
 		ModContainer create = FabricLoader.getInstance().getModContainer(Create.ID)
 				.orElseThrow(() -> new IllegalStateException("Create's ModContainer couldn't be found!"));
-		ResourceLocation packId = Create.asResource("legacy_copper");
+		Identifier packId = Create.asResource("legacy_copper");
 		ResourceManagerHelper.registerBuiltinResourcePack(packId, create, "Create Legacy Copper", ResourcePackActivationType.NORMAL);
 	}
 

@@ -13,10 +13,10 @@ import com.simibubi.create.foundation.ponder.PonderScene.SceneTransform;
 import com.simibubi.create.foundation.ponder.ui.PonderUI;
 import com.simibubi.create.foundation.utility.Color;
 
-import net.minecraft.client.gui.GuiGraphics;
+import net.minecraft.client.gui.GuiGraphicsExtractor;
 import net.minecraft.network.chat.FormattedText;
 import net.minecraft.network.chat.Style;
-import net.minecraft.resources.ResourceLocation;
+import net.minecraft.resources.Identifier;
 import net.minecraft.util.Mth;
 import net.minecraft.world.phys.Vec2;
 import net.minecraft.world.phys.Vec3;
@@ -66,13 +66,13 @@ public class TextWindowElement extends AnimatedOverlayElement {
 			return this;
 		}
 
-		public Builder sharedText(ResourceLocation key) {
+		public Builder sharedText(Identifier key) {
 			textGetter = () -> PonderLocalization.getShared(key);
 			return this;
 		}
 
 		public Builder sharedText(String key) {
-			return sharedText(ResourceLocation.fromNamespaceAndPath(scene.getNamespace(), key));
+			return sharedText(Identifier.fromNamespaceAndPath(scene.getNamespace(), key));
 		}
 
 		public Builder placeNearTarget() {

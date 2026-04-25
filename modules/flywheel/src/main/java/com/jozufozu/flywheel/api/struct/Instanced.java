@@ -2,7 +2,7 @@ package com.jozufozu.flywheel.api.struct;
 
 import com.jozufozu.flywheel.backend.gl.buffer.VecBuffer;
 
-import net.minecraft.resources.ResourceLocation;
+import net.minecraft.resources.Identifier;
 
 public interface Instanced<S> extends StructType<S> {
 	/**
@@ -12,6 +12,6 @@ public interface Instanced<S> extends StructType<S> {
 	 */
 	StructWriter<S> getWriter(VecBuffer backing);
 
-	ResourceLocation getProgramSpec();
+	Identifier getProgramSpec();
 
 }

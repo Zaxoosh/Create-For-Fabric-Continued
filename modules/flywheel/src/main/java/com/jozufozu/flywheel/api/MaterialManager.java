@@ -2,7 +2,7 @@ package com.jozufozu.flywheel.api;
 
 import com.jozufozu.flywheel.backend.RenderLayer;
 
-import net.minecraft.client.renderer.RenderType;
+import net.minecraft.client.renderer.rendertype.RenderType;
 import net.minecraft.core.Vec3i;
 
 public interface MaterialManager {

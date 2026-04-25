@@ -6,7 +6,7 @@ import com.mojang.logging.LogUtils;
 
 import io.github.fabricators_of_create.porting_lib_ufo.item.ArmorTextureItem;
 import net.minecraft.core.Holder;
-import net.minecraft.resources.ResourceLocation;
+import net.minecraft.resources.Identifier;
 import net.minecraft.world.entity.Entity;
 import net.minecraft.world.entity.EquipmentSlot;
 import net.minecraft.world.item.ArmorItem;
@@ -14,10 +14,10 @@ import net.minecraft.world.item.ArmorMaterial;
 import net.minecraft.world.item.ItemStack;
 
 public class BaseArmorItem extends ArmorItem implements ArmorTextureItem {
-	protected final ResourceLocation textureLoc;
+	protected final Identifier textureLoc;
 
 	public BaseArmorItem(Holder<ArmorMaterial> armorMaterial, ArmorItem.Type type, Properties properties,
-			ResourceLocation textureLoc) {
+			Identifier textureLoc) {
 		super(armorMaterial, type, properties.stacksTo(1));
 		this.textureLoc = textureLoc;
 	}

@@ -12,7 +12,7 @@ import io.github.fabricators_of_create.porting_lib_ufo.core.PortingLib;
 import io.github.fabricators_of_create.porting_lib_ufo.models.geometry.GeometryLoaderManager;
 import io.github.fabricators_of_create.porting_lib_ufo.models.geometry.IGeometryLoader;
 import io.github.fabricators_of_create.porting_lib_ufo.models.geometry.IUnbakedGeometry;
-import net.minecraft.resources.ResourceLocation;
+import net.minecraft.resources.Identifier;
 
 import org.jetbrains.annotations.Nullable;
 import org.spongepowered.asm.mixin.Mixin;
@@ -65,7 +65,7 @@ public abstract class BlockModelDeserializerMixin {
 		if (loaderId == null)
 			return null;
 
-		ResourceLocation name = ResourceLocation.parse(loaderId);
+		Identifier name = Identifier.parse(loaderId);
 		IGeometryLoader<?> loader = GeometryLoaderManager.get(name);
 		if (loader == null) {
 			if (!GeometryLoaderManager.KNOWN_MISSING_LOADERS.contains(name)) {

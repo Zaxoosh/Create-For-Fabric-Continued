@@ -8,7 +8,7 @@ import com.google.common.collect.MultimapBuilder;
 import com.jozufozu.flywheel.core.source.parse.ShaderFunction;
 import com.jozufozu.flywheel.core.source.parse.ShaderStruct;
 
-import net.minecraft.resources.ResourceLocation;
+import net.minecraft.resources.Identifier;
 
 /**
  * Indexes many shader source definitions to allow for error fix suggestions.
@@ -23,7 +23,7 @@ public class Index {
 			.hashSetValues()
 			.build();
 
-	public Index(Map<ResourceLocation, SourceFile> sources) {
+	public Index(Map<Identifier, SourceFile> sources) {
 		Collection<SourceFile> files = sources.values();
 
 		for (SourceFile file : files) {

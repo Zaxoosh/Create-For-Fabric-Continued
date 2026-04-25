@@ -9,7 +9,7 @@ import com.simibubi.create.foundation.utility.Components;
 import net.minecraft.nbt.CompoundTag;
 import net.minecraft.nbt.ListTag;
 import net.minecraft.nbt.Tag;
-import net.minecraft.resources.ResourceLocation;
+import net.minecraft.resources.Identifier;
 import net.minecraft.world.item.ItemStack;
 
 public class AstralSorceryPerkGemAttribute {}
@@ -47,7 +47,7 @@ public class AstralSorceryPerkGemAttribute {}
 //
 //    @Override
 //    public Object[] getTranslationParameters() {
-//        ResourceLocation traitResource = ResourceLocation.fromNamespaceAndPath(traitName);
+//        Identifier traitResource = Identifier.fromNamespaceAndPath(traitName);
 //        String something = Components.translatable(String.format("perk.attribute.%s.%s.name", traitResource.getNamespace(), traitResource.getPath())).getString();
 //        return new Object[] { something };
 //    }

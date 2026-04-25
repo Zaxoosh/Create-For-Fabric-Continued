@@ -51,7 +51,7 @@ import net.minecraft.network.RegistryFriendlyByteBuf;
 import net.minecraft.network.codec.ByteBufCodecs;
 import net.minecraft.network.codec.StreamCodec;
 import net.minecraft.network.protocol.common.custom.CustomPacketPayload;
-import net.minecraft.resources.ResourceLocation;
+import net.minecraft.resources.Identifier;
 import net.minecraft.server.MinecraftServer;
 import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.server.network.ServerGamePacketListenerImpl;
@@ -68,26 +68,26 @@ import net.minecraft.world.level.block.state.BlockState;
 
 public class TierSortingRegistry {
 	private static final Logger LOGGER = LogManager.getLogger();
-	private static final ResourceLocation ITEM_TIER_ORDERING_JSON = ResourceLocation.fromNamespaceAndPath("port_lib", "item_tier_ordering.json");
-	private static final BiMap<ResourceLocation, Tier> tiers = HashBiMap.create();
-	private static final Map<ResourceLocation, List<TagKey<Block>>> tagList = new HashMap<ResourceLocation, List<TagKey<Block>>>();
-	private static final BiMap<Tier, ResourceLocation> locations = HashBiMap.create();
-	private static final Multimap<ResourceLocation, ResourceLocation> edges = HashMultimap.create();
-	private static final Multimap<ResourceLocation, ResourceLocation> vanillaEdges = HashMultimap.create();
+	private static final Identifier ITEM_TIER_ORDERING_JSON = Identifier.fromNamespaceAndPath("port_lib", "item_tier_ordering.json");
+	private static final BiMap<Identifier, Tier> tiers = HashBiMap.create();
+	private static final Map<Identifier, List<TagKey<Block>>> tagList = new HashMap<Identifier, List<TagKey<Block>>>();
+	private static final BiMap<Tier, Identifier> locations = HashBiMap.create();
+	private static final Multimap<Identifier, Identifier> edges = HashMultimap.create();
+	private static final Multimap<Identifier, Identifier> vanillaEdges = HashMultimap.create();
 	private static final List<Tier> sortedTiers = new ArrayList<>();
 	private static final List<Tier> sortedTiersUnmodifiable = Collections.unmodifiableList(sortedTiers);
-	private static final ResourceLocation CHANNEL_NAME = ResourceLocation.parse("port_lib:tier_sorting");
+	private static final Identifier CHANNEL_NAME = Identifier.parse("port_lib:tier_sorting");
 	private static final String PROTOCOL_VERSION = "1.0";
 
 	private static boolean hasCustomTiers = false;
 
 	static {
-		var wood = ResourceLocation.parse("wood");
-		var stone = ResourceLocation.parse("stone");
-		var iron = ResourceLocation.parse("iron");
-		var diamond = ResourceLocation.parse("diamond");
-		var netherite = ResourceLocation.parse("netherite");
-		var gold = ResourceLocation.parse("gold");
+		var wood = Identifier.parse("wood");
+		var stone = Identifier.parse("stone");
+		var iron = Identifier.parse("iron");
+		var diamond = Identifier.parse("diamond");
+		var netherite = Identifier.parse("netherite");
+		var gold = Identifier.parse("gold");
 		processTier(Tiers.WOOD, wood, List.of(), List.of());
 		processTier(Tiers.GOLD, gold, List.of(wood), List.of(stone));
 		processTier(Tiers.STONE, stone, List.of(wood), List.of(iron));
@@ -105,7 +105,7 @@ public class TierSortingRegistry {
 	 * @param after  List of tiers to place this tier after (the tiers in the list will be considered lesser tiers)
 	 * @param before List of tiers to place this tier before (the tiers in the list will be considered better tiers)
 	 */
-	public static synchronized Tier registerTier(Tier tier, ResourceLocation name, List<Object> after, List<Object> before) {
+	public static synchronized Tier registerTier(Tier tier, Identifier name, List<Object> after, List<Object> before) {
 		if (tiers.containsKey(name))
 			throw new IllegalStateException("Duplicate tier name " + name);
 
@@ -132,7 +132,7 @@ public class TierSortingRegistry {
 	 * @return The tier, or null if not registered
 	 */
 	@Nullable
-	public static Tier byName(ResourceLocation name) {
+	public static Tier byName(Identifier name) {
 		return tiers.get(name);
 	}
 
@@ -143,7 +143,7 @@ public class TierSortingRegistry {
 	 * @return The name for the tier, or null if not registered
 	 */
 	@Nullable
-	public static ResourceLocation getName(Tier tier) {
+	public static Identifier getName(Tier tier) {
 		return tiers.inverse().get(tier);
 	}
 
@@ -195,23 +195,23 @@ public class TierSortingRegistry {
 		return !state.is(tier.getIncorrectBlocksForDrops());
 	}
 
-	private static void processTier(Tier tier, ResourceLocation name, List<Object> afters, List<Object> befores) {
+	private static void processTier(Tier tier, Identifier name, List<Object> afters, List<Object> befores) {
 		tiers.put(name, tier);
 		locations.put(tier, name);
 		for (Object after : afters) {
-			ResourceLocation other = getTierName(after);
+			Identifier other = getTierName(after);
 			edges.put(other, name);
 		}
 		for (Object before : befores) {
-			ResourceLocation other = getTierName(before);
+			Identifier other = getTierName(before);
 			edges.put(name, other);
 		}
 	}
 
-	private static ResourceLocation getTierName(Object entry) {
+	private static Identifier getTierName(Object entry) {
 		if (entry instanceof String s)
-			return ResourceLocation.parse(s);
-		if (entry instanceof ResourceLocation rl)
+			return Identifier.parse(s);
+		if (entry instanceof Identifier rl)
 			return rl;
 		if (entry instanceof Tier t)
 			return Objects.requireNonNull(getName(t), "Can't have sorting dependencies for tiers not registered in the TierSortingRegistry");
@@ -256,7 +256,7 @@ public class TierSortingRegistry {
 						JsonArray order = GsonHelper.getAsJsonArray(data, "order");
 						List<Tier> customOrder = new ArrayList<>();
 						for (JsonElement entry : order) {
-							ResourceLocation id = ResourceLocation.parse(entry.getAsString());
+							Identifier id = Identifier.parse(entry.getAsString());
 							Tier tier = byName(id);
 							if (tier == null) throw new IllegalStateException("Tier not found with name " + id);
 							customOrder.add(tier);
@@ -281,7 +281,7 @@ public class TierSortingRegistry {
 	public static void registerTags(Object inp) {
 		BlockTagProvider prov = (BlockTagProvider)inp;
 		recalculateItemTiers();
-		for(Entry<ResourceLocation, List<TagKey<Block>>> en : tagList.entrySet()) {
+		for(Entry<Identifier, List<TagKey<Block>>> en : tagList.entrySet()) {
 			Tier tier = tiers.get(en.getKey());
 			FabricTagProvider<Block>.FabricTagBuilder bui = prov.getOrCreateTagBuilder(tier.getIncorrectBlocksForDrops());
 			for(TagKey<Block> tag : en.getValue()) {
@@ -314,9 +314,9 @@ public class TierSortingRegistry {
 			
 			for(int i=sortedTiers.size()-1;i>=0;i--) {
 				Tier tier = sortedTiers.get(i);
-				ResourceLocation loc = locations.get(tier);
+				Identifier loc = locations.get(tier);
 				tagList.putIfAbsent(loc, new ArrayList<TagKey<Block>>());
-				for(ResourceLocation childLoc : edges.get(loc)) {
+				for(Identifier childLoc : edges.get(loc)) {
 					tagList.get(loc).add(tiers.get(childLoc).getIncorrectBlocksForDrops());
 				}
 			}
@@ -349,7 +349,7 @@ public class TierSortingRegistry {
 
 	private static SyncPacket receive(FriendlyByteBuf buffer) {
 		int count = buffer.readVarInt();
-		List<ResourceLocation> list = new ArrayList<>();
+		List<Identifier> list = new ArrayList<>();
 		for (int i = 0; i < count; i++)
 			list.add(buffer.readResourceLocation());
 		return new SyncPacket(list);
@@ -359,11 +359,11 @@ public class TierSortingRegistry {
 		setTierOrder(packet.tiers.stream().map(TierSortingRegistry::byName).toList());
 	}
 
-	public record SyncPacket(List<ResourceLocation> tiers) implements CustomPacketPayload {
+	public record SyncPacket(List<Identifier> tiers) implements CustomPacketPayload {
 		
 		public static final Type<SyncPacket> PACKET_ID = new Type<>(CHANNEL_NAME);
 	    public static final StreamCodec<RegistryFriendlyByteBuf, SyncPacket> STREAM_CODEC = StreamCodec.composite(
-	    		ResourceLocation.STREAM_CODEC.apply(ByteBufCodecs.list()), SyncPacket::tiers,
+	    		Identifier.STREAM_CODEC.apply(ByteBufCodecs.list()), SyncPacket::tiers,
 	    		SyncPacket::new);
 
 		@Override

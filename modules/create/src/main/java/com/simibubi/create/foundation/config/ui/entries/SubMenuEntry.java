@@ -9,7 +9,7 @@ import com.simibubi.create.foundation.gui.element.DelegatedStencilElement;
 import com.simibubi.create.foundation.gui.widget.BoxWidget;
 
 import io.github.fabricators_of_create.porting_lib_ufo.mixin.accessors.client.accessor.AbstractWidgetAccessor;
-import net.minecraft.client.gui.GuiGraphics;
+import net.minecraft.client.gui.GuiGraphicsExtractor;
 import net.neoforged.neoforge.common.ModConfigSpec;
 
 public class SubMenuEntry extends ConfigScreenList.LabeledEntry {

@@ -13,7 +13,7 @@ import com.mojang.blaze3d.vertex.VertexFormat;
 import com.simibubi.create.foundation.utility.Color;
 import com.simibubi.create.foundation.utility.Couple;
 
-import net.minecraft.client.gui.GuiGraphics;
+import net.minecraft.client.gui.GuiGraphicsExtractor;
 import net.minecraft.client.renderer.GameRenderer;
 
 public class BoxElement extends RenderElement {

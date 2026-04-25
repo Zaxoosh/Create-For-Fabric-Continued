@@ -34,7 +34,7 @@ import net.minecraft.client.resources.model.Material;
 import net.minecraft.client.resources.model.ModelBaker;
 import net.minecraft.client.resources.model.ModelState;
 import net.minecraft.core.registries.BuiltInRegistries;
-import net.minecraft.resources.ResourceLocation;
+import net.minecraft.resources.Identifier;
 import net.minecraft.util.GsonHelper;
 import net.minecraft.world.entity.LivingEntity;
 import net.minecraft.world.item.ItemStack;
@@ -87,7 +87,7 @@ public class DynamicFluidContainerModel implements IUnbakedGeometry<DynamicFluid
 	}
 
 	@Override
-	public BakedModel bake(BlockModel context, ModelBaker baker, Function<Material, TextureAtlasSprite> spriteGetter, ModelState modelState, ItemOverrides overrides, ResourceLocation modelLocation, boolean isGui3d) {
+	public BakedModel bake(BlockModel context, ModelBaker baker, Function<Material, TextureAtlasSprite> spriteGetter, ModelState modelState, ItemOverrides overrides, Identifier modelLocation, boolean isGui3d) {
 		if (deprecatedLoader)
 			LOGGER.warn("Model \"" + modelLocation + "\" is using the deprecated loader \"forge:bucket\" instead of \"forge:fluid_container\". This loader will be removed in 1.20.");
 		for (var entry : deprecationWarnings.entrySet())
@@ -169,7 +169,7 @@ public class DynamicFluidContainerModel implements IUnbakedGeometry<DynamicFluid
 			if (!jsonObject.has("fluid"))
 				throw new RuntimeException("Bucket model requires 'fluid' value.");
 
-			ResourceLocation fluidName = ResourceLocation.parse(jsonObject.get("fluid").getAsString());
+			Identifier fluidName = Identifier.parse(jsonObject.get("fluid").getAsString());
 
 			Fluid fluid = BuiltInRegistries.FLUID.get(fluidName);
 
@@ -222,7 +222,7 @@ public class DynamicFluidContainerModel implements IUnbakedGeometry<DynamicFluid
 
 						if (!cache.containsKey(name)) {
 							DynamicFluidContainerModel unbaked = this.parent.withFluid(fluid);
-							BakedModel bakedModel = unbaked.bake(owner, baker, Material::sprite, BlockModelRotation.X0_Y0, this, ResourceLocation.parse("forge:bucket_override"), false);
+							BakedModel bakedModel = unbaked.bake(owner, baker, Material::sprite, BlockModelRotation.X0_Y0, this, Identifier.parse("forge:bucket_override"), false);
 							cache.put(name, bakedModel);
 							return bakedModel;
 						}

@@ -2,7 +2,7 @@ package io.github.fabricators_of_create.porting_lib_ufo.extensions;
 
 import net.minecraft.core.BlockPos;
 import net.minecraft.tags.BlockTags;
-import net.minecraft.util.FastColor.ARGB32;
+import net.minecraft.util.ARGB;
 import net.minecraft.world.entity.Entity;
 import net.minecraft.world.entity.boss.enderdragon.EnderDragon;
 import net.minecraft.world.entity.boss.wither.WitherBoss;
@@ -46,7 +46,7 @@ public interface BaseBlockStateExtension {
 			return beaconColorMultiplierBlock.getBeaconColorMultiplier((BlockState) this, level, pos, beacon);
 		if (block instanceof BeaconBeamBlock beamBlock) {
 			int color = beamBlock.getColor().getTextureDiffuseColor();
-			float[] arr = {ARGB32.red(color), ARGB32.green(color), ARGB32.blue(color)};
+			float[] arr = {ARGB.red(color), ARGB.green(color), ARGB.blue(color)};
 			return color;
 		}
 		return 0;

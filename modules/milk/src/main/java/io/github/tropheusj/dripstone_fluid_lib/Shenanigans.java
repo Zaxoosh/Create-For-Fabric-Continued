@@ -1,7 +1,7 @@
 package io.github.tropheusj.dripstone_fluid_lib;
 
 import net.fabricmc.loader.api.FabricLoader;
-import net.minecraft.resources.ResourceLocation;
+import net.minecraft.resources.Identifier;
 
 import java.lang.reflect.Constructor;
 import java.lang.reflect.InvocationTargetException;
@@ -19,15 +19,15 @@ public class Shenanigans {
 	static {
 		try {
 			clazz = Class.forName(mapped);
-			constructor = clazz.getDeclaredConstructor(ResourceLocation.class, Optional.class);
+			constructor = clazz.getDeclaredConstructor(Identifier.class, Optional.class);
 			constructor.setAccessible(true);
 		} catch (ClassNotFoundException | NoSuchMethodException e) {
 			throw new RuntimeException("DripstoneFluidLib: Could not set up particle sprites", e);
 		}
 	}
 
-	public static Object createReloadResult(ResourceLocation id, List<ResourceLocation> sprites) {
-		Optional<List<ResourceLocation>> optional = Optional.of(sprites);
+	public static Object createReloadResult(Identifier id, List<Identifier> sprites) {
+		Optional<List<Identifier>> optional = Optional.of(sprites);
 		try {
 			return constructor.newInstance(id, optional);
 		} catch (InstantiationException | IllegalAccessException | InvocationTargetException e) {

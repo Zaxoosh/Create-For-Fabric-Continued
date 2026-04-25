@@ -9,7 +9,7 @@ import io.github.fabricators_of_create.porting_lib_ufo.models.generators.item.It
 import io.github.fabricators_of_create.porting_lib_ufo.models.generators.item.ItemModelProvider;
 import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.data.PackOutput;
-import net.minecraft.resources.ResourceLocation;
+import net.minecraft.resources.Identifier;
 import net.minecraft.world.level.ItemLike;
 import net.fabricmc.api.EnvType;
 
@@ -45,7 +45,7 @@ public class RegistrateItemModelProvider extends ItemModelProvider implements Re
         return BuiltInRegistries.ITEM.getKey(item.get().asItem()).getPath();
     }
 
-    public ResourceLocation itemTexture(NonNullSupplier<? extends ItemLike> item) {
+    public Identifier itemTexture(NonNullSupplier<? extends ItemLike> item) {
         return modLoc("item/" + name(item));
     }
 
@@ -54,18 +54,18 @@ public class RegistrateItemModelProvider extends ItemModelProvider implements Re
     }
 
     public ItemModelBuilder blockItem(NonNullSupplier<? extends ItemLike> block, String suffix) {
-        return withExistingParent(name(block), ResourceLocation.fromNamespaceAndPath(modid(block), "block/" + name(block) + suffix));
+        return withExistingParent(name(block), Identifier.fromNamespaceAndPath(modid(block), "block/" + name(block) + suffix));
     }
 
     public ItemModelBuilder blockWithInventoryModel(NonNullSupplier<? extends ItemLike> block) {
-        return withExistingParent(name(block), ResourceLocation.fromNamespaceAndPath(modid(block), "block/" + name(block) + "_inventory"));
+        return withExistingParent(name(block), Identifier.fromNamespaceAndPath(modid(block), "block/" + name(block) + "_inventory"));
     }
 
     public ItemModelBuilder blockSprite(NonNullSupplier<? extends ItemLike> block) {
         return blockSprite(block, modLoc("block/" + name(block)));
     }
 
-    public ItemModelBuilder blockSprite(NonNullSupplier<? extends ItemLike> block, ResourceLocation texture) {
+    public ItemModelBuilder blockSprite(NonNullSupplier<? extends ItemLike> block, Identifier texture) {
         return generated(() -> block.get().asItem(), texture);
     }
 
@@ -73,7 +73,7 @@ public class RegistrateItemModelProvider extends ItemModelProvider implements Re
         return generated(item, itemTexture(item));
     }
 
-    public ItemModelBuilder generated(NonNullSupplier<? extends ItemLike> item, ResourceLocation... layers) {
+    public ItemModelBuilder generated(NonNullSupplier<? extends ItemLike> item, Identifier... layers) {
         ItemModelBuilder ret = getBuilder(name(item)).parent(new UncheckedModelFile("item/generated"));
         for (int i = 0; i < layers.length; i++) {
             ret = ret.texture("layer" + i, layers[i]);
@@ -85,7 +85,7 @@ public class RegistrateItemModelProvider extends ItemModelProvider implements Re
         return handheld(item, itemTexture(item));
     }
 
-    public ItemModelBuilder handheld(NonNullSupplier<? extends ItemLike> item, ResourceLocation texture) {
+    public ItemModelBuilder handheld(NonNullSupplier<? extends ItemLike> item, Identifier texture) {
         return withExistingParent(name(item), "item/handheld").texture("layer0", texture);
     }
 }

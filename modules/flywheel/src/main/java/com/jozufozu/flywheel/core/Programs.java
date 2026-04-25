@@ -2,9 +2,9 @@ package com.jozufozu.flywheel.core;
 
 import com.jozufozu.flywheel.Flywheel;
 
-import net.minecraft.resources.ResourceLocation;
+import net.minecraft.resources.Identifier;
 
 public class Programs {
-	public static final ResourceLocation TRANSFORMED = Flywheel.rl("model");
-	public static final ResourceLocation ORIENTED = Flywheel.rl("oriented");
+	public static final Identifier TRANSFORMED = Flywheel.rl("model");
+	public static final Identifier ORIENTED = Flywheel.rl("oriented");
 }

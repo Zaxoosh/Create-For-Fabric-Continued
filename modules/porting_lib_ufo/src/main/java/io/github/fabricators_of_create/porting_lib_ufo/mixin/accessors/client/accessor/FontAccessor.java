@@ -7,11 +7,11 @@ import net.fabricmc.api.EnvType;
 import net.fabricmc.api.Environment;
 import net.minecraft.client.gui.Font;
 import net.minecraft.client.gui.font.FontSet;
-import net.minecraft.resources.ResourceLocation;
+import net.minecraft.resources.Identifier;
 
 @Environment(EnvType.CLIENT)
 @Mixin(Font.class)
 public interface FontAccessor {
 	@Invoker("getFontSet")
-	FontSet port_lib$getFontSet(ResourceLocation resourceLocation);
+	FontSet port_lib$getFontSet(Identifier Identifier);
 }

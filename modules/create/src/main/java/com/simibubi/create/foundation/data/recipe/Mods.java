@@ -2,7 +2,7 @@ package com.simibubi.create.foundation.data.recipe;
 
 import java.util.function.Consumer;
 
-import net.minecraft.resources.ResourceLocation;
+import net.minecraft.resources.Identifier;
 
 public enum Mods {
 
@@ -58,24 +58,24 @@ public enum Mods {
 		this.id = id;
 	}
 
-	public ResourceLocation ingotOf(String type) {
-		return ResourceLocation.fromNamespaceAndPath(id, reversedMetalPrefix ? "ingot_" + type : type + "_ingot");
+	public Identifier ingotOf(String type) {
+		return Identifier.fromNamespaceAndPath(id, reversedMetalPrefix ? "ingot_" + type : type + "_ingot");
 	}
 
-	public ResourceLocation nuggetOf(String type) {
-		return ResourceLocation.fromNamespaceAndPath(id, reversedMetalPrefix ? "nugget_" + type : type + "_nugget");
+	public Identifier nuggetOf(String type) {
+		return Identifier.fromNamespaceAndPath(id, reversedMetalPrefix ? "nugget_" + type : type + "_nugget");
 	}
 
-	public ResourceLocation oreOf(String type) {
-		return ResourceLocation.fromNamespaceAndPath(id, reversedMetalPrefix ? "ore_" + type : type + "_ore");
+	public Identifier oreOf(String type) {
+		return Identifier.fromNamespaceAndPath(id, reversedMetalPrefix ? "ore_" + type : type + "_ore");
 	}
 
-	public ResourceLocation deepslateOreOf(String type) {
-		return ResourceLocation.fromNamespaceAndPath(id, reversedMetalPrefix ? "deepslate_ore_" + type : "deepslate_" + type + "_ore");
+	public Identifier deepslateOreOf(String type) {
+		return Identifier.fromNamespaceAndPath(id, reversedMetalPrefix ? "deepslate_ore_" + type : "deepslate_" + type + "_ore");
 	}
 
-	public ResourceLocation asResource(String id) {
-		return ResourceLocation.fromNamespaceAndPath(this.id, id);
+	public Identifier asResource(String id) {
+		return Identifier.fromNamespaceAndPath(this.id, id);
 	}
 
 	public String recipeId(String id) {

@@ -12,12 +12,12 @@ import java.util.stream.Stream;
 
 import net.minecraft.core.Registry;
 import net.minecraft.core.registries.BuiltInRegistries;
-import net.minecraft.resources.ResourceLocation;
+import net.minecraft.resources.Identifier;
 
 public class RegistryObject<T> implements Supplier<T> {
 	private static RegistryObject<?> EMPTY = new RegistryObject<>();
 
-	private final ResourceLocation id;
+	private final Identifier id;
 	@Nullable
 	private T object;
 
@@ -26,18 +26,18 @@ public class RegistryObject<T> implements Supplier<T> {
 	}
 
 	@SuppressWarnings("unchecked")
-	private RegistryObject(ResourceLocation id, Registry<? super T> registry) {
+	private RegistryObject(Identifier id, Registry<? super T> registry) {
 		Objects.requireNonNull(registry);
 		this.id = id;
 		object = (T) registry.get(this.id);
 	}
 
-	public static <T> RegistryObject<T> of(ResourceLocation id, Registry<? super T> registry) {
+	public static <T> RegistryObject<T> of(Identifier id, Registry<? super T> registry) {
 		return new RegistryObject<>(id, registry);
 	}
 
-	public static <T, U extends T> RegistryObject<U> create(final ResourceLocation name,
-			final ResourceLocation registryName, String modid) {
+	public static <T, U extends T> RegistryObject<U> create(final Identifier name,
+			final Identifier registryName, String modid) {
 		// noinspection unchecked
 		return new RegistryObject<>(name, (Registry<U>) BuiltInRegistries.REGISTRY.get(registryName));
 	}
@@ -54,7 +54,7 @@ public class RegistryObject<T> implements Supplier<T> {
 		return object;
 	}
 
-	public ResourceLocation getId() {
+	public Identifier getId() {
 		return id;
 	}
 

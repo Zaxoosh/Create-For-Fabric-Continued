@@ -30,7 +30,7 @@ import net.minecraft.client.player.LocalPlayer;
 import net.minecraft.network.RegistryFriendlyByteBuf;
 import net.minecraft.network.chat.Component;
 import net.minecraft.network.chat.MutableComponent;
-import net.minecraft.resources.ResourceLocation;
+import net.minecraft.resources.Identifier;
 import net.neoforged.fml.config.ModConfig;
 
 public class SConfigureConfigPacket extends SimplePacketBase {
@@ -192,7 +192,7 @@ public class SConfigureConfigPacket extends SimplePacketBase {
 				return;
 			}
 
-			ResourceLocation id = ResourceLocation.parse(value);
+			Identifier id = Identifier.parse(value);
 			if (!PonderRegistry.ALL.containsKey(id)) {
 				Create.LOGGER.error("Could not find ponder scenes for item: " + id);
 				return;

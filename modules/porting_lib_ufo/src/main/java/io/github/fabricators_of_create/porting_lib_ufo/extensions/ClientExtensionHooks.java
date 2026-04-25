@@ -1,7 +1,7 @@
 package io.github.fabricators_of_create.porting_lib_ufo.extensions;
 
 import net.minecraft.client.renderer.ItemBlockRenderTypes;
-import net.minecraft.client.renderer.RenderType;
+import net.minecraft.client.renderer.rendertype.RenderType;
 import net.minecraft.world.level.block.state.BlockState;
 
 import org.jetbrains.annotations.ApiStatus;

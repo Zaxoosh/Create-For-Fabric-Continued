@@ -83,7 +83,7 @@ import net.minecraft.core.registries.Registries;
 import net.minecraft.network.chat.Component;
 import net.minecraft.network.chat.MutableComponent;
 import net.minecraft.resources.ResourceKey;
-import net.minecraft.resources.ResourceLocation;
+import net.minecraft.resources.Identifier;
 import net.minecraft.tags.TagKey;
 import net.minecraft.world.entity.Entity;
 import net.minecraft.world.entity.EntityType.EntityFactory;
@@ -127,14 +127,14 @@ public abstract class AbstractRegistrate<S extends AbstractRegistrate<S>> {
 	private static final Logger log = LogManager.getLogger(AbstractRegistrate.class);
 
     private class Registration<R, T extends R> {
-    	private final ResourceLocation name;
+    	private final Identifier name;
     	private final ResourceKey<? extends Registry<R>> type;
     	private final NonNullSupplier<? extends T> creator;
     	private final RegistryEntry<T> delegate;
 
     	private final List<NonNullConsumer<? super T>> callbacks = new ArrayList<>();
 
-        public ResourceLocation getName() {
+        public Identifier getName() {
 			return name;
 		}
 
@@ -154,7 +154,7 @@ public abstract class AbstractRegistrate<S extends AbstractRegistrate<S>> {
 			return callbacks;
 		}
 
-		public Registration(ResourceLocation name, ResourceKey<? extends Registry<R>> type,
+		public Registration(Identifier name, ResourceKey<? extends Registry<R>> type,
 				NonNullSupplier<? extends T> creator, RegistryEntry<T> delegate) {
 			this.name = name;
 			this.type = type;
@@ -162,7 +162,7 @@ public abstract class AbstractRegistrate<S extends AbstractRegistrate<S>> {
 			this.delegate = delegate;
 		}
 
-		Registration(ResourceLocation name, ResourceKey<? extends Registry<R>> type, NonNullSupplier<? extends T> creator, NonNullFunction<RegistryObject<T>, ? extends RegistryEntry<T>> entryFactory) {
+		Registration(Identifier name, ResourceKey<? extends Registry<R>> type, NonNullSupplier<? extends T> creator, NonNullFunction<RegistryObject<T>, ? extends RegistryEntry<T>> entryFactory) {
             this.name = name;
             this.type = type;
             this.creator =  creator.lazy();
@@ -618,34 +618,34 @@ public abstract class AbstractRegistrate<S extends AbstractRegistrate<S>> {
     });
 
     /**
-     * Add a custom translation mapping using the vanilla style of ResourceLocation -&gt; translation key conversion.
+     * Add a custom translation mapping using the vanilla style of Identifier -&gt; translation key conversion.
      *
      * @param type
      *            Type of the object, this is used as a prefix (e.g. {@code ["block", "mymod:myblock"] -> "block.mymod.myblock"})
      * @param id
-     *            ID of the object, which will be converted to a lang key via {@link Util#makeDescriptionId(String, ResourceLocation)}
+     *            ID of the object, which will be converted to a lang key via {@link Util#makeDescriptionId(String, Identifier)}
      * @param localizedName
      *            (English) translation value
      * @return A {@link MutableComponent} representing the translated text
      */
-    public MutableComponent addLang(String type, ResourceLocation id, String localizedName) {
+    public MutableComponent addLang(String type, Identifier id, String localizedName) {
         return addRawLang(Util.makeDescriptionId(type, id), localizedName);
     }
 
     /**
-     * Add a custom translation mapping using the vanilla style of ResourceLocation -&gt; translation key conversion. Also appends a suffix to the key.
+     * Add a custom translation mapping using the vanilla style of Identifier -&gt; translation key conversion. Also appends a suffix to the key.
      *
      * @param type
      *            Type of the object, this is used as a prefix (e.g. {@code ["block", "mymod:myblock"] -> "block.mymod.myblock"})
      * @param id
-     *            ID of the object, which will be converted to a lang key via {@link Util#makeDescriptionId(String, ResourceLocation)}
+     *            ID of the object, which will be converted to a lang key via {@link Util#makeDescriptionId(String, Identifier)}
      * @param suffix
      *            A suffix which will be appended to the generated key (separated by a dot)
      * @param localizedName
      *            (English) translation value
      * @return A {@link MutableComponent} representing the translated text
      */
-    public MutableComponent addLang(String type, ResourceLocation id, String suffix, String localizedName) {
+    public MutableComponent addLang(String type, Identifier id, String suffix, String localizedName) {
         return addRawLang(Util.makeDescriptionId(type, id) + "." + suffix, localizedName);
     }
 
@@ -894,7 +894,7 @@ public abstract class AbstractRegistrate<S extends AbstractRegistrate<S>> {
      * @return A {@link RegistryEntry} that will hold the created entry after registration is complete
      */
     protected <R, T extends R> RegistryEntry<T> accept(String name, ResourceKey<? extends Registry<R>> type, Builder<R, T, ?, ?> builder, NonNullSupplier<? extends T> creator, NonNullFunction<RegistryObject<T>, ? extends RegistryEntry<T>> entryFactory) {
-        Registration<R, T> reg = new Registration<>(ResourceLocation.fromNamespaceAndPath(modid, name), type, creator, entryFactory);
+        Registration<R, T> reg = new Registration<>(Identifier.fromNamespaceAndPath(modid, name), type, creator, entryFactory);
         log.debug(DebugMarkers.REGISTER, "Captured registration for entry {} of type {}", name, type.location());
         registerCallbacks.removeAll(Pair.of(name, type)).forEach(callback -> {
             @SuppressWarnings({ "unchecked", "null" })
@@ -914,7 +914,7 @@ public abstract class AbstractRegistrate<S extends AbstractRegistrate<S>> {
     @Beta
     public <R> ResourceKey<Registry<R>> makeRegistry(String name) {
         FabricRegistryBuilder<R, MappedRegistry<R>> builder = FabricRegistryBuilder.createSimple(
-                ResourceKey.createRegistryKey(ResourceLocation.fromNamespaceAndPath(getModid(), name))
+                ResourceKey.createRegistryKey(Identifier.fromNamespaceAndPath(getModid(), name))
         );
         return makeRegistry(builder);
     }
@@ -922,7 +922,7 @@ public abstract class AbstractRegistrate<S extends AbstractRegistrate<S>> {
     @Beta
     public <R> ResourceKey<Registry<R>> makeRegistry(String name, RegistryAttribute... attributes) {
         FabricRegistryBuilder<R, MappedRegistry<R>> builder = FabricRegistryBuilder
-                .createSimple(ResourceKey.createRegistryKey(ResourceLocation.fromNamespaceAndPath(getModid(), name)));
+                .createSimple(ResourceKey.createRegistryKey(Identifier.fromNamespaceAndPath(getModid(), name)));
         for (RegistryAttribute attribute : attributes) {
             builder.attribute(attribute);
         }
@@ -931,19 +931,19 @@ public abstract class AbstractRegistrate<S extends AbstractRegistrate<S>> {
 
     @Beta
     public <R> ResourceKey<Registry<R>> makeRegistry(String name, String defaultName) {
-        return makeRegistry(name, ResourceLocation.fromNamespaceAndPath(getModid(), defaultName));
+        return makeRegistry(name, Identifier.fromNamespaceAndPath(getModid(), defaultName));
     }
 
     @Beta
-    public <R> ResourceKey<Registry<R>> makeRegistry(String name, ResourceLocation defaultId) {
-        ResourceKey<Registry<R>> key = ResourceKey.createRegistryKey(ResourceLocation.fromNamespaceAndPath(getModid(), name));
+    public <R> ResourceKey<Registry<R>> makeRegistry(String name, Identifier defaultId) {
+        ResourceKey<Registry<R>> key = ResourceKey.createRegistryKey(Identifier.fromNamespaceAndPath(getModid(), name));
         FabricRegistryBuilder<R, DefaultedMappedRegistry<R>> builder = FabricRegistryBuilder.createDefaulted(key, defaultId);
         return makeRegistry(builder);
     }
 
     @Beta
-    public <R> ResourceKey<Registry<R>> makeRegistry(String name, ResourceLocation defaultId, RegistryAttribute... attributes) {
-        ResourceKey<Registry<R>> key = ResourceKey.createRegistryKey(ResourceLocation.fromNamespaceAndPath(getModid(), name));
+    public <R> ResourceKey<Registry<R>> makeRegistry(String name, Identifier defaultId, RegistryAttribute... attributes) {
+        ResourceKey<Registry<R>> key = ResourceKey.createRegistryKey(Identifier.fromNamespaceAndPath(getModid(), name));
         FabricRegistryBuilder<R, DefaultedMappedRegistry<R>> builder = FabricRegistryBuilder.createDefaulted(key, defaultId);
         for (RegistryAttribute attribute : attributes) {
             builder.attribute(attribute);
@@ -1066,11 +1066,11 @@ public abstract class AbstractRegistrate<S extends AbstractRegistrate<S>> {
         return fluid(self());
     }
 
-    public FluidBuilder<SimpleFlowableFluid.Flowing, S> fluid(ResourceLocation stillTexture, ResourceLocation flowingTexture) {
+    public FluidBuilder<SimpleFlowableFluid.Flowing, S> fluid(Identifier stillTexture, Identifier flowingTexture) {
         return fluid(self(), stillTexture, flowingTexture);
     }
 
-    public <T extends SimpleFlowableFluid> FluidBuilder<T, S> fluid(ResourceLocation stillTexture, ResourceLocation flowingTexture,
+    public <T extends SimpleFlowableFluid> FluidBuilder<T, S> fluid(Identifier stillTexture, Identifier flowingTexture,
             NonNullFunction<SimpleFlowableFluid.Properties, T> fluidFactory) {
         return fluid(self(), stillTexture, flowingTexture, fluidFactory);
     }
@@ -1079,11 +1079,11 @@ public abstract class AbstractRegistrate<S extends AbstractRegistrate<S>> {
         return fluid(self(), name);
     }
 
-    public FluidBuilder<SimpleFlowableFluid.Flowing, S> fluid(String name, ResourceLocation stillTexture, ResourceLocation flowingTexture) {
+    public FluidBuilder<SimpleFlowableFluid.Flowing, S> fluid(String name, Identifier stillTexture, Identifier flowingTexture) {
         return fluid(self(), name, stillTexture, flowingTexture);
     }
 
-    public <T extends SimpleFlowableFluid> FluidBuilder<T, S> fluid(String name, ResourceLocation stillTexture, ResourceLocation flowingTexture,
+    public <T extends SimpleFlowableFluid> FluidBuilder<T, S> fluid(String name, Identifier stillTexture, Identifier flowingTexture,
         NonNullFunction<SimpleFlowableFluid.Properties, T> fluidFactory) {
         return fluid(self(), name, stillTexture, flowingTexture, fluidFactory);
     }
@@ -1092,24 +1092,24 @@ public abstract class AbstractRegistrate<S extends AbstractRegistrate<S>> {
         return fluid(parent, currentName());
     }
 
-    public <P> FluidBuilder<SimpleFlowableFluid.Flowing, P> fluid(P parent, ResourceLocation stillTexture, ResourceLocation flowingTexture) {
+    public <P> FluidBuilder<SimpleFlowableFluid.Flowing, P> fluid(P parent, Identifier stillTexture, Identifier flowingTexture) {
         return fluid(parent, currentName(), stillTexture, flowingTexture);
     }
 
-    public <T extends SimpleFlowableFluid, P> FluidBuilder<T, P> fluid(P parent, ResourceLocation stillTexture, ResourceLocation flowingTexture,
+    public <T extends SimpleFlowableFluid, P> FluidBuilder<T, P> fluid(P parent, Identifier stillTexture, Identifier flowingTexture,
         NonNullFunction<SimpleFlowableFluid.Properties, T> fluidFactory) {
         return fluid(parent, currentName(), stillTexture, flowingTexture, fluidFactory);
     }
 
     public <P> FluidBuilder<SimpleFlowableFluid.Flowing, P> fluid(P parent, String name) {
-        return fluid(parent, name, ResourceLocation.fromNamespaceAndPath(getModid(), "block/" + currentName() + "_still"), ResourceLocation.fromNamespaceAndPath(getModid(), "block/" + currentName() + "_flow"));
+        return fluid(parent, name, Identifier.fromNamespaceAndPath(getModid(), "block/" + currentName() + "_still"), Identifier.fromNamespaceAndPath(getModid(), "block/" + currentName() + "_flow"));
     }
 
-    public <P> FluidBuilder<SimpleFlowableFluid.Flowing, P> fluid(P parent, String name, ResourceLocation stillTexture, ResourceLocation flowingTexture) {
+    public <P> FluidBuilder<SimpleFlowableFluid.Flowing, P> fluid(P parent, String name, Identifier stillTexture, Identifier flowingTexture) {
         return entry(name, callback -> FluidBuilder.create(this, parent, name, callback, stillTexture, flowingTexture));
     }
 
-    public <T extends SimpleFlowableFluid, P> FluidBuilder<T, P> fluid(P parent, String name, ResourceLocation stillTexture, ResourceLocation flowingTexture,
+    public <T extends SimpleFlowableFluid, P> FluidBuilder<T, P> fluid(P parent, String name, Identifier stillTexture, Identifier flowingTexture,
         NonNullFunction<SimpleFlowableFluid.Properties, T> fluidFactory) {
         return entry(name, callback -> FluidBuilder.create(this, parent, name, callback, stillTexture, flowingTexture, fluidFactory));
     }
@@ -1197,7 +1197,7 @@ public abstract class AbstractRegistrate<S extends AbstractRegistrate<S>> {
     }
 
     public <P> NoConfigBuilder<CreativeModeTab, CreativeModeTab, P> defaultCreativeTab(P parent, String name, Consumer<CreativeModeTab.Builder> config) {
-        this.defaultCreativeModeTab = ResourceKey.create(Registries.CREATIVE_MODE_TAB, ResourceLocation.fromNamespaceAndPath(this.modid, name));
+        this.defaultCreativeModeTab = ResourceKey.create(Registries.CREATIVE_MODE_TAB, Identifier.fromNamespaceAndPath(this.modid, name));
         return this.generic(parent, name, Registries.CREATIVE_MODE_TAB, () -> {
             var builder = FabricItemGroup.builder()
                     .icon(() -> getAll(Registries.ITEM).stream().findFirst().map(ItemEntry::cast).map(ItemEntry::asStack).orElse(new ItemStack(Items.AIR)))

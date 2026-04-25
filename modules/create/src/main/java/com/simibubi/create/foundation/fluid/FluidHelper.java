@@ -25,7 +25,7 @@ import net.minecraft.core.Registry;
 import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.nbt.CompoundTag;
 import net.minecraft.nbt.TagParser;
-import net.minecraft.resources.ResourceLocation;
+import net.minecraft.resources.Identifier;
 import net.minecraft.sounds.SoundEvent;
 import net.minecraft.tags.TagKey;
 import net.minecraft.util.GsonHelper;
@@ -122,7 +122,7 @@ public class FluidHelper {
 	public static FluidStack deserializeFluidStack(JsonObject json) {
 		return FluidStack.CODEC.decode(JsonOps.INSTANCE, json).getOrThrow().getFirst();
 		
-//		ResourceLocation id = ResourceLocation.fromNamespaceAndPath(GsonHelper.getAsString(json, "fluid"));
+//		Identifier id = Identifier.fromNamespaceAndPath(GsonHelper.getAsString(json, "fluid"));
 //		Fluid fluid = BuiltInRegistries.FLUID.get(id);
 //		if (fluid == null)
 //			throw new JsonSyntaxException("Unknown fluid '" + id + "'");
